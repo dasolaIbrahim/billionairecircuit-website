@@ -18,19 +18,17 @@
  },
  "type": {
   "display": {
-   "family": "Archivo",
+   "family": "Sora",
    "weight": 800,
-   "width": 125,
    "case": "uppercase",
-   "tracking_em": -0.005
+   "tracking_em": 0
   },
   "text": {
-   "family": "Inter Tight",
-   "weights": [
-    400,
-    500,
-    600
-   ]
+   "family": "Sora",
+   "weights": {
+    "regular": 400,
+    "emphasis": 600
+   }
   },
   "scale_px": [
    14,

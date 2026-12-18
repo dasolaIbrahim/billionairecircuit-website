@@ -1,3 +1,5 @@
+@font-face { font-family: "Sora"; src: url("../fonts/sora/Sora.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
 :root {
   /* ARENA is dark first: Black is the default ground */
   --arena-black: #0A0B0A;
@@ -13,11 +15,12 @@
   --arena-status-full: #F5A524;
   --arena-status-ask: #8A918D;
   --arena-status-closed: #E5484D;
-  --arena-font-display: "Archivo", system-ui, sans-serif; /* wght 800, wdth 125, uppercase */
-  --arena-font-text: "Inter Tight", system-ui, sans-serif;
+  --arena-font-display: "Sora", system-ui, sans-serif; /* weight 800, uppercase */
+  --arena-font-text: "Sora", system-ui, sans-serif; /* 400 text, 600 emphasis */
   --arena-radius-tile: 16px;
   --arena-radius-panel: 24px;
   --arena-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --arena-pulse: 2000ms;
 }
-.arena-display { font-family: var(--arena-font-display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.005em; }
+.arena-display { font-family: var(--arena-font-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0; }
+.arena-text { font-family: var(--arena-font-text); font-weight: 400; }

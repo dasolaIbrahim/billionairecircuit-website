@@ -16,7 +16,7 @@ Trademark: the logo has not been through a trademark search. A search and regist
 | `pins/` | 98 |
 | `icons/` | 207 |
 | `tokens/` | 2 |
-| `fonts/` | 4 |
+| `fonts/` | 3 |
 
 ## logos/
 
@@ -167,7 +167,7 @@ The four logo files in each colourway. `transparent/` is trimmed to the logo; `o
 
 ## app-icon/
 
-App icons for iOS, Android and the web, all from one master: Night ground, chalk pin, Live green dot.
+App icons for iOS, Android and the web, all from one master: Night ground, Chalk pin, Signal dot.
 
 | File | What it is | When to use it |
 |---|---|---|
@@ -616,11 +616,10 @@ Colour, status, type, radius and motion values for code and design tools.
 
 ## fonts/
 
-Both typefaces are free and open source under the SIL Open Font License 1.1.
+Sora is ARENA's one typeface, for display and text. It is free and open source under the SIL Open Font License 1.1.
 
 | File | What it is | When to use it |
 |---|---|---|
-| `fonts/archivo/Archivo[wdth,wght].ttf` | Archivo, variable (width 62 to 125, weight 100 to 900) | Display: set wdth 125, wght 800, capitals |
-| `fonts/archivo/OFL.txt` | SIL Open Font License 1.1 | Keep it next to the font when you share the font file |
-| `fonts/inter-tight/InterTight[wght].ttf` | Inter Tight, variable (weight 100 to 900) | All text: 400 body, 500 UI, 600 emphasis |
-| `fonts/inter-tight/OFL.txt` | SIL Open Font License 1.1 | Keep it next to the font when you share the font file |
+| `fonts/sora/Sora[wght].ttf` | Sora, variable (weight 100 to 800), ARENA's one typeface | Design files and apps: 800 capitals for display, 400 for text, 600 for emphasis |
+| `fonts/sora/Sora.woff2` | Sora, variable, for the web | Websites and web apps, with tokens/arena-tokens.css |
+| `fonts/sora/OFL.txt` | SIL Open Font License 1.1 | Keep it next to the font when you share the font file |

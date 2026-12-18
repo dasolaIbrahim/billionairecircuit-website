@@ -5,7 +5,7 @@ existing brand elements; nothing is drawn by hand.
 
 Folders: logos/ (mark, lockup, stacked, wordmark; colourways; SVG + PNG 512/1024/2048; transparent and on grounds),
 app-icon/ (iOS, Android adaptive and legacy, web), status/ (six badges, the mark carrying each status), pins/ (seven
-sports), icons/ (32 icons, SVG + PNG), tokens/ (CSS and JSON), fonts/ (both OFL faces with their licences), README.md.
+sports), icons/ (32 icons, SVG + PNG), tokens/ (CSS and JSON), fonts/ (Sora, TTF and WOFF2, with its OFL licence), README.md.
 """
 import io
 import json
@@ -275,8 +275,8 @@ def tokens():
     data = {
         "colour": pal,
         "status": st,
-        "type": {"display": {"family": "Archivo", "weight": 800, "width": 125, "case": "uppercase", "tracking_em": -0.005},
-                 "text": {"family": "Inter Tight", "weights": [400, 500, 600]},
+        "type": {"display": {"family": "Sora", "weight": 800, "case": "uppercase", "tracking_em": 0},
+                 "text": {"family": "Sora", "weights": {"regular": 400, "emphasis": 600}},
                  "scale_px": [14, 17, 20, 24, 40, 56]},
         "radius_px": {"thumbnail": 8, "tile": 16, "panel": 24, "poster_frame_at_1200": 36, "pill": "half the height"},
         "motion": {"live_pulse_period_ms": 2000, "ease": "cubic-bezier(0.22, 1, 0.36, 1)", "durations_ms": [150, 250, 400]},
@@ -287,28 +287,33 @@ def tokens():
     css = [":root {", "  /* ARENA is dark first: Black is the default ground */"]
     css += [f"  --arena-{k}: {v};" for k, v in pal.items()]
     css += [f"  --arena-status-{k}: {v};" for k, v in st.items()]
-    css += ['  --arena-font-display: "Archivo", system-ui, sans-serif; /* wght 800, wdth 125, uppercase */',
-            '  --arena-font-text: "Inter Tight", system-ui, sans-serif;',
+    css = ['@font-face { font-family: "Sora"; src: url("../fonts/sora/Sora.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }', ""] + css
+    css += ['  --arena-font-display: "Sora", system-ui, sans-serif; /* weight 800, uppercase */',
+            '  --arena-font-text: "Sora", system-ui, sans-serif; /* 400 text, 600 emphasis */',
             "  --arena-radius-tile: 16px;", "  --arena-radius-panel: 24px;",
             "  --arena-ease: cubic-bezier(0.22, 1, 0.36, 1);", "  --arena-pulse: 2000ms;", "}",
-            ".arena-display { font-family: var(--arena-font-display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.005em; }"]
+            ".arena-display { font-family: var(--arena-font-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0; }",
+            ".arena-text { font-family: var(--arena-font-text); font-weight: 400; }"]
     p = write(os.path.join(base, "arena-tokens.css"), "\n".join(css) + "\n")
     note(p, "Design tokens as CSS custom properties", "Web builds")
 
 
 def fonts():
     base = os.path.join(OUT, "fonts")
-    for src, nm in ((F.FONT_DISPLAY, "Archivo[wdth,wght].ttf"), (F.FONT_TEXT, "InterTight[wght].ttf")):
-        fam = "archivo" if "Archivo" in nm else "inter-tight"
-        p = os.path.join(base, fam, nm)
-        os.makedirs(os.path.dirname(p), exist_ok=True)
-        shutil.copy(src, p)
-        note(p, f"{'Archivo, variable (width 62 to 125, weight 100 to 900)' if fam == 'archivo' else 'Inter Tight, variable (weight 100 to 900)'}",
-             "Display: set wdth 125, wght 800, capitals" if fam == "archivo" else "All text: 400 body, 500 UI, 600 emphasis")
-        lic = os.path.join(os.path.dirname(src), "OFL.txt")
-        q = os.path.join(base, fam, "OFL.txt")
-        shutil.copy(lic, q)
-        note(q, "SIL Open Font License 1.1", "Keep it next to the font when you share the font file")
+    from fontTools.ttLib import TTFont
+    fam = "sora"
+    p = os.path.join(base, fam, "Sora[wght].ttf")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    shutil.copy(F.FONT, p)
+    note(p, "Sora, variable (weight 100 to 800), ARENA's one typeface", "Design files and apps: 800 capitals for display, 400 for text, 600 for emphasis")
+    f = TTFont(F.FONT)
+    f.flavor = "woff2"
+    q = os.path.join(base, fam, "Sora.woff2")
+    f.save(q)
+    note(q, "Sora, variable, for the web", "Websites and web apps, with tokens/arena-tokens.css")
+    r = os.path.join(base, fam, "OFL.txt")
+    shutil.copy(F.FONT_LICENCE, r)
+    note(r, "SIL Open Font License 1.1", "Keep it next to the font when you share the font file")
 
 
 def readme():
@@ -318,12 +323,12 @@ def readme():
         groups.setdefault(top, []).append((path, what, when))
     intro = {
         "logos": "The four logo files in each colourway. `transparent/` is trimmed to the logo; `on-ground/` adds 2X clear space on an approved ground. PNGs are 512, 1024 and 2048 px on the long side. The wordmark has no live dot, so its colour version is the black or chalk file.",
-        "app-icon": "App icons for iOS, Android and the web, all from one master: Night ground, chalk pin, Live green dot.",
+        "app-icon": "App icons for iOS, Android and the web, all from one master: Night ground, Chalk pin, Signal dot.",
         "status": "The six status badges, and the mark carrying each status at the live dot's place.",
         "pins": "The pin for each sport: the same pin with its court drawn inside.",
         "icons": "The 32-icon set on a 24 px grid: 1.75 stroke, round caps and joins, corner radius 2.",
         "tokens": "Colour, status, type, radius and motion values for code and design tools.",
-        "fonts": "Both typefaces are free and open source under the SIL Open Font License 1.1.",
+        "fonts": "Sora is ARENA's one typeface, for display and text. It is free and open source under the SIL Open Font License 1.1.",
     }
     lines = ["# ARENA final assets", "",
              "Generated by `tools/final_assets.py` from the Live Pin build files (04_Directions/R2/builds/D4_LivePin_4.2/build) "

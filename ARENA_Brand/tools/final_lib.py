@@ -8,6 +8,7 @@ Used by final_assets.py (the asset package) and final_doc.py (the PDF and the we
 import base64
 import io
 import math
+import json
 import os
 import re
 import sys
@@ -26,12 +27,14 @@ POSTERS = os.path.join(BR, "08_Mockups", "Final", "posters")
 STILLS = os.path.join(BR, "06_Brand_Elements", "motion", "launch_videos", "out", "arena-final", "stills")
 VIDEOS = os.path.join(BR, "06_Brand_Elements", "motion", "launch_videos", "out", "arena-final")
 ASSETS = os.path.join(BR, "07_Final_Assets")
-FONT_DISPLAY = os.path.expanduser("~/.cache/make-logo/fonts/archivo/Archivo[wdth,wght].ttf")
-FONT_TEXT = os.path.expanduser("~/.cache/make-logo/fonts/intertight/InterTight[wght].ttf")
+FONT = os.path.expanduser("~/.cache/make-logo/fonts/sora/Sora[wght].ttf")  # ARENA's one typeface, display and text
+FONT_LICENCE = os.path.join(os.path.dirname(FONT), "OFL.txt")
+FONT_DISPLAY = FONT_TEXT = FONT
 CREDIT_SVG = open(os.path.join(BR, "00_Process", "assets", "prodoktiv-logo-white.svg")).read()
 
 # ------------------------------------------------------------------------------------------------ brand tokens
 BLACK, NIGHT, PITCH, LIVE, CHALK, MINT, STONE = T.BLACK, T.NIGHT, T.PITCH, T.LIVE, T.CHALK, T.MINT, T.STONE
+SIGNAL = LIVE  # the client's name for the main brand green, #22E27A
 PALETTE = [  # name, hex, role, text colour on it
     ("Black", BLACK, "The base. The default ground for the app, posters, video and the logo", CHALK),
     ("Night", NIGHT, "The second ground. Cards, panels, maps and the app icon", CHALK),
@@ -80,6 +83,7 @@ MARK = paths_of(os.path.join(BUILD, "mark-colour.svg"))          # body, dot
 LOCKUP = paths_of(os.path.join(BUILD, "lockup-colour.svg"))       # body, dot, wordmark
 STACKED = paths_of(os.path.join(BUILD, "lockup-stacked-colour.svg"))
 WORDMARK = paths_of(os.path.join(BUILD, "wordmark-colour.svg"))   # wordmark
+WORD_CAP = float(json.load(open(os.path.join(BUILD, "build.json")))["wordmark"]["cap"])  # cap height of the wordmark, in file units
 GRID_VB = [0, 0, 48, 48]                                           # mark-grid.svg: the mark on its 48-unit grid
 DOT = (40.5, 5.5, 4.25)                                            # live dot centre and radius, grid units (recipe.json)
 HALO = 2.25                                                        # the cut ring around the dot
@@ -88,9 +92,10 @@ ROLES = {"mark": ("body", "dot"), "lockup": ("body", "dot", "word"), "stacked": 
 
 
 def logo_svg(kind="mark", scheme="colour-on-dark", w=None, h=None, pad=0.0, bg=None, nodot=False, xmlns=False,
-             style="display:block", fills=None, vb=None, extra=""):
+             style="display:block", fills=None, vb=None, extra="", ring=None):
     """A logo as SVG text, recoloured from the build file. `pad` adds clear space as a fraction of the logo's height.
-    `fills` overrides (body, dot, word). `nodot` drops the live dot (the cut stays) so a status badge can sit there."""
+    `fills` overrides (body, dot, word). `nodot` drops the live dot (the cut stays) so a status badge can sit there.
+    `ring` draws a ring in that colour around the dot, inside its cut: the rule for a Signal dot on a Signal ground."""
     box, ps = LOGOS[kind]
     body, dot, word = fills or SCHEMES[scheme]
     col = {"body": body, "dot": dot, "word": word}
@@ -107,6 +112,10 @@ def logo_svg(kind="mark", scheme="colour-on-dark", w=None, h=None, pad=0.0, bg=N
     for role, (_, d) in zip(ROLES[kind], ps):
         if role == "dot" and nodot:
             continue
+        if role == "dot" and ring:
+            x0_, y0_, x1_, y1_ = bounds(kind, "dot")
+            r_ = (x1_ - x0_) / 2
+            inner += (f'<circle cx="{(x0_ + x1_) / 2:.3f}" cy="{(y0_ + y1_) / 2:.3f}" r="{r_ * (1 + 1.3 / 4.25):.3f}" fill="{ring}"/>')
         inner += f'<path fill="{col[role]}" d="{d}"/>'
     ns = ' xmlns="http://www.w3.org/2000/svg"' if xmlns else ""
     st = f' style="{style}"' if style else ""

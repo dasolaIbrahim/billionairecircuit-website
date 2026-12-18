@@ -46,12 +46,12 @@ def furl(p):
 
 
 CSS = f"""
-@font-face{{font-family:D;src:url("{furl(F.FONT_DISPLAY)}");font-stretch:62% 125%;font-weight:100 900}}
-@font-face{{font-family:T;src:url("{furl(F.FONT_TEXT)}");font-weight:100 900}}
+@font-face{{font-family:D;src:url("{furl(F.FONT)}");font-weight:100 800}}
+@font-face{{font-family:T;src:url("{furl(F.FONT)}");font-weight:100 800}}
 *{{box-sizing:border-box;margin:0;padding:0}}
 html,body{{overflow:hidden;background:transparent}}
 body{{font-family:T;-webkit-font-smoothing:antialiased}}
-.d{{font-family:D;font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.005em;line-height:.96}}
+.d{{font-family:D;font-weight:800;text-transform:uppercase;letter-spacing:0;line-height:.96}}
 .abs{{position:absolute}}
 """
 
