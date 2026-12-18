@@ -22,15 +22,15 @@ export type Direction = {
   blur?: (f: number) => number;
 };
 
-const chalkEnd: Paint = {ground: C.chalk, ink: C.black, live: C.live};
+const chalkEnd: Paint = {ground: C.chalk, ink: C.black, live: C.live, dot: C.pitch};
 const onNight: Paint = {ground: C.night, ink: C.chalk, live: C.live};
 const onBlack: Paint = {ground: C.black, ink: C.chalk, live: C.live};
 
 export const DIRECTIONS: Direction[] = [
   {id: 'd1', n: 1, name: 'Court Lines', word: true, hero: onNight, end: chalkEnd, Hero: HEROES.CourtLines,
     line: 'ARENA drawn in court lines. The A is the painted key, the E’s middle arm a lane line.'},
-  {id: 'd2', n: 2, name: 'Match Day', word: true, hero: {ground: C.pitch, ink: C.black, live: C.live}, end: chalkEnd, Hero: HEROES.MatchDay, blur: matchDayBlur,
-    line: 'Set big and heavy like a match-day poster, with a proper two-storey a.'},
+  {id: 'd2', n: 2, name: 'Match Day', word: true, hero: {ground: C.black, ink: C.chalk, live: C.live, dot: C.live}, end: chalkEnd, Hero: HEROES.MatchDay, blur: matchDayBlur,
+    line: 'Set big and heavy like a match-day poster: a two-storey a and a green full stop. Game on.'},
   {id: 'd3', n: 3, name: 'Pixel Scoreboard', word: false, hero: {ground: C.black, ink: C.pixel, live: C.pixel}, pixel: true, Hero: HEROES.PixelScoreboard,
     end: {ground: C.black, ink: C.chalk, live: C.pixel, mark: {ground: C.black, ink: C.pixel, live: C.pixel}},
     line: 'A map pin made of scoreboard pixels. It changes face for each status in the app.'},

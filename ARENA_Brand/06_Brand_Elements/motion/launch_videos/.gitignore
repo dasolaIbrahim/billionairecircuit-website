@@ -1,3 +1,6 @@
 node_modules/
 .remotion/
 out/**/frames/
+out/**/stills/
+out/**/review.mp4
+src/**/audio/*.wav

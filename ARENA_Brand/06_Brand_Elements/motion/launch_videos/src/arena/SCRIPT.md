@@ -34,7 +34,7 @@ signature move change, so the founding team compares like with like.
 | | Direction | Mark scene ground | Move |
 |-|-|-|-|
 | 1 | Court Lines | dark green | Court lines draw across the frame, the letters draw on as chalk outlines along them, fill, and the E's lane line turns live green on the drop. |
-| 2 | Match Day | pitch green | Poster slam: a r e n a slam in on the half beats, the poster shakes on each; match details and a rule set in. |
+| 2 | Match Day | black poster | Poster slam: a r e n a slam in on the half beats, the poster shakes on each; match details and a rule set in; the green full stop slams down on the drop. |
 | 3 | Pixel Scoreboard | black LED board | The pin scans on row by row like an LED board, each LED flashing hot as it lights; the live pixels blink on the drop; the LED gaps close into the mark. |
 | 4 | Live Pin | dark green | A city map zooms in, the pin drops into a court, the court lights, the live light switches on at the pin's shoulder. |
 | 5 | Convergence Crest | black | Four team bars draw, semis join them, the final converges left to right, the winner's dot lights. |
@@ -43,11 +43,14 @@ signature move change, so the founding team compares like with like.
 
 ## Every word on screen
 
+Display type (captions, titles, the direction's name, the poster's first lines) is set in capitals in Archivo
+Expanded; the words below are written in sentence case for reading.
+
 1. You want a game tonight (caption, 0 to b2.6)
 2. There's one on near you (caption, b3 to b5.5)
 3. Live card: Yaba Court / Live now · 1.2 km away / 5…8 / playing
 4. Match Day only, poster details: Saturday / 7 pm kick-off; Yaba / Lagos; Five a side / Pitch 2; 10 v 10 / Bring a friend
-5. See who's playing and book a slot (caption, b14.3 to b19.3)
+5. See who's on and book a slot (caption, b14.3 to b19.3)
 6. App: Games near you / Yaba, Lagos · Tonight; Yaba Court, Basketball · 1.2 km, 8 playing; Surulere Five-a-side,
    Football · 2.4 km, Book 7 pm → Booked, You're in at 7 pm; Lekki Padel Club, Padel · 5.1 km, Full today; Ikeja Tennis
    Courts, Tennis · 6.8 km, Ask the owner; Onikan Pool, Swimming · 3.0 km, Closed today
@@ -64,7 +67,7 @@ thump (end card). Nobody listened: the track is checked by measurement only (`np
 
 ## Before posting
 
-- Fonts: Outfit and Inter Tight, both SIL OFL (licences in `public/fonts/`).
+- Fonts: Archivo Expanded (display: wdth 125, wght 800) and Inter Tight (text), both SIL OFL (licences in `public/fonts/`).
 - Photo: "Basketball Court" by Nick Jio, CC0 1.0 (stocksnap.io), graded to the brand greens.
 - Remotion licence: free for individuals and companies of up to 3 people; larger companies need a company licence.
 - The sound was never heard by a person, only measured.

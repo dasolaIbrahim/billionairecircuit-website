@@ -19,6 +19,8 @@ export const THEME: VideoTheme = resolve(themeJson as Parameters<typeof resolve>
 const T = THEME;
 const settle = bezier(T.motion.ease.settle), glide = bezier(T.motion.ease.glide), resolveE = bezier(T.motion.ease.resolve);
 const DISPLAY = stack(T.font.display), TEXT = stack(T.font.text);
+/** The display face: Archivo Expanded, 125 wide at 800, tracking left at 0, always in capitals. */
+const WIDE: React.CSSProperties = {fontVariationSettings: "'wdth' 125, 'wght' 800", fontWeight: 800, letterSpacing: 0, textTransform: 'uppercase'};
 const TILE = 360;
 
 // ---------- hook: a game is on near you ----------
@@ -44,7 +46,7 @@ function Roll({frame, ticks, first, style}: {frame: number; ticks: readonly numb
   const p = ramp(frame, [last, last + 12], [0, 1], settle);
   const size = Number(style.fontSize);
   return (
-    <span style={{position: 'relative', display: 'inline-block', width: '0.62em', height: '1.1em', overflow: 'hidden', verticalAlign: 'bottom', ...style}}>
+    <span style={{position: 'relative', display: 'inline-block', width: '0.84em', height: '1.1em', overflow: 'hidden', verticalAlign: 'bottom', ...style}}>
       {n > 0 && <span style={{position: 'absolute', left: 0, top: 0, transform: `translateY(${-p * size}px)`, opacity: 1 - p}}>{first + n - 1}</span>}
       <span style={{position: 'absolute', left: 0, top: 0, transform: `translateY(${n > 0 ? (1 - p) * size : 0}px)`, opacity: n > 0 ? p : 1}}>{first + n}</span>
     </span>
@@ -67,7 +69,7 @@ function Hook({frame}: {frame: number}) {
         </div>
       </Push>
       <div style={{position: 'absolute', left: 0, top: 0, width: W, height: 360, background: `linear-gradient(${C.black}cc, ${C.black}00)`}}/>
-      {CAPTIONS.hook.map(c => <Caption key={c.text} theme={T} {...c} frame={frame} x={96} y={96} color={d.ink}/>)}
+      {CAPTIONS.hook.map(c => <Caption key={c.text} theme={T} {...c} frame={frame} x={96} y={96} color={d.ink} style={WIDE}/>)}
       {/* The live card: someone near you is playing, the count ticks up on the beat. */}
       <div style={{position: 'absolute', left: 96, top: H - 96 - 176, width: 760, height: 176, borderRadius: 32, background: C.chalk, display: 'flex', alignItems: 'center',
         padding: '0 44px', gap: 32, opacity: ramp(frame, [CARD_AT, CARD_AT + 8], [0, 1]), transform: `translateY(${(1 - cardP) * 80}px)`}}>
@@ -76,11 +78,11 @@ function Hook({frame}: {frame: number}) {
           <Badge status="live" size={72}/>
         </div>
         <div style={{flex: 1}}>
-          <div style={{fontFamily: DISPLAY, fontWeight: 600, fontSize: 44, color: C.black, letterSpacing: '-0.015em', lineHeight: 1.1}}>Yaba Court</div>
+          <div style={{fontFamily: DISPLAY, ...WIDE, fontSize: 36, color: C.black, lineHeight: 1.15}}>Yaba Court</div>
           <div style={{fontFamily: TEXT, fontSize: 28, color: T.color.muted, marginTop: 6}}>Live now · 1.2 km away</div>
         </div>
         <div style={{textAlign: 'right'}}>
-          <Roll frame={frame} ticks={COUNT_AT} first={5} style={{fontFamily: DISPLAY, fontWeight: 600, fontSize: 64, color: C.black, fontVariantNumeric: 'tabular-nums', lineHeight: 1.1}}/>
+          <Roll frame={frame} ticks={COUNT_AT} first={5} style={{fontFamily: DISPLAY, ...WIDE, fontSize: 56, color: C.black, fontVariantNumeric: 'tabular-nums', lineHeight: 1.1}}/>
           <div style={{fontFamily: TEXT, fontSize: 26, color: T.color.muted}}>playing</div>
         </div>
       </div>
@@ -97,23 +99,27 @@ function MarkScene({frame, dir}: {frame: number; dir: Direction}) {
   const from = {x: -520, y: -40, w: W + 1040, h: H + 80, r: 0};
   const to = {x: W / 2 - TILE / 2, y: H / 2 - TILE / 2, w: TILE, h: TILE, r: TILE * 0.225};
   const g = (a: number, z: number) => a + (z - a) * k;
-  const cam = ramp(frame, [BUILD[0], SHRINK[0]], [1.07, 1.0], resolveE);
+  // The camera pushes in steadily through the build and the hold, so the scene never stands still.
+  const cam = ramp(frame, [BUILD[0] - 10, SHRINK[0]], [1.0, 1.14], LINEAR);
   const iconScale = (TILE * 0.54) / HERO;
-  const scale = dir.word ? cam : cam * (1 + (iconScale - 1) * k);
+  const scale = dir.word ? cam : cam + (iconScale - cam) * k;
   const fade = 1 - ramp(frame, [SHRINK[0], SHRINK[0] + 16], [0, 1], LINEAR);
   const lifting = dir.word && frame >= SHRINK[0];
   const Hero = dir.Hero;
   let lifted = null;
   if (lifting) {
     const L = data(dir.id).lockup, g0 = L.glyphs[0], hw = heroWord(dir.id), vb = glyphVB(g0);
-    const a = {k: hw.k, left: hw.left + (g0.box[0] - L.viewBox[0]) * hw.k, top: hw.top + (g0.box[1] - L.viewBox[1]) * hw.k};
+    // Where glyph 0 sits on screen as the shrink starts, under the camera's push about the centre.
+    const c0 = ramp(SHRINK[0], [BUILD[0] - 10, SHRINK[0]], [1.0, 1.14], LINEAR);
+    const gl = hw.left + (g0.box[0] - L.viewBox[0]) * hw.k, gt = hw.top + (g0.box[1] - L.viewBox[1]) * hw.k;
+    const a = {k: hw.k * c0, left: W / 2 + (gl - W / 2) * c0, top: H / 2 + (gt - H / 2) * c0};
     const z = fit(vb, W / 2, H / 2, TILE * 0.54, TILE * 0.54);
     lifted = <Placed vb={vb} k={a.k + (z.k - a.k) * k} left={a.left + (z.left - a.left) * k} top={a.top + (z.top - a.top) * k}><GlyphPaths g={g0} paint={p}/></Placed>;
   }
   return (
     <AbsoluteFill style={{background: T.color.paper}}>
       <div style={{position: 'absolute', left: g(from.x, to.x), top: g(from.y, to.y), width: g(from.w, to.w), height: g(from.h, to.h), borderRadius: g(from.r, to.r), background: p.ground}}/>
-      <Push scale={scale} max={1.07} origin={[W / 2, H / 2]} style={{left: 0, top: 0}}>
+      <Push scale={scale} max={1.14} origin={[W / 2, H / 2]} style={{left: 0, top: 0}}>
         <div style={{position: 'relative', width: W, height: H}}><Hero frame={frame} paint={p} fade={fade} hideFirst={lifting}/></div>
       </Push>
       {lifted}
@@ -151,13 +157,13 @@ function AppScene({frame, dir}: {frame: number; dir: Direction}) {
   const icon = (s: Status, size: number) => (dir.pixel ? <PoseIcon status={s} size={size}/> : <Badge status={s} size={size}/>);
   return (
     <AbsoluteFill>
-      <Caption theme={T} {...CAPTIONS.app} frame={frame} x={96} y={82} color={g.ink}/>
+      <Caption theme={T} {...CAPTIONS.app} frame={frame} x={96} y={90} color={g.ink} style={WIDE}/>
       <Push scale={push} max={1.07} origin={[btnX - PANEL.x, btnY - PANEL.y]} style={{left: PANEL.x, top: PANEL.y}}>
         <div style={{position: 'relative', width: PANEL.w, height: PANEL.h, background: surface, borderRadius: T.shape.radius.panel, border: `2px solid ${g.hair}`, overflow: 'hidden'}}>
           <div style={{display: 'flex', alignItems: 'center', gap: 28, height: HEAD, padding: '0 40px', borderBottom: `2px solid ${g.hair}`}}>
             <IconTile id={dir.id} size={104} paint={iconPaint}/>
             <div style={{flex: 1}}>
-              <div style={{fontFamily: DISPLAY, fontWeight: 600, fontSize: 46, color: g.ink, letterSpacing: '-0.015em', lineHeight: 1.1}}>Games near you</div>
+              <div style={{fontFamily: DISPLAY, ...WIDE, fontSize: 36, color: g.ink, lineHeight: 1.15}}>Games near you</div>
               <div style={{fontFamily: TEXT, fontSize: 26, color: g.muted, marginTop: 6}}>Yaba, Lagos · Tonight</div>
             </div>
           </div>
@@ -208,14 +214,14 @@ function EndCard({frame, dir}: {frame: number; dir: Direction}) {
   const L = data(dir.id).lockup;
   const f = fit(L.viewBox, 0, 0, 980, 230);
   const left = 120, top = 340 - f.h / 2;
-  const cam = ramp(frame, [END - 10, FRAMES], [1.0, 1.06], resolveE);
+  const cam = ramp(frame, [END - 10, FRAMES], [1.0, 1.1], LINEAR);
   const rise = (at: number) => ({opacity: ramp(frame, [at, at + 10], [0, 1], LINEAR), transform: `translateY(${(1 - ramp(frame, [at, at + 26], [0, 1], settle)) * 34}px)`});
   const rule = ramp(frame, [INFO_AT - 10, INFO_AT + 26], [0, 1], resolveE);
   // The live light pulses on the end card too, wherever the lockup has a round one.
   const lights = L.glyphs.flatMap(g => g.parts.filter(q => q.fill.toUpperCase() === '#22E27A' && Math.abs((q.box[2] - q.box[0]) - (q.box[3] - q.box[1])) < 0.2 * (q.box[2] - q.box[0])));
   return (
     <AbsoluteFill style={{background: p.ground}}>
-      <Push scale={cam} max={1.06} origin={[W * 0.3, H * 0.45]} style={{left: 0, top: 0}}>
+      <Push scale={cam} max={1.1} origin={[W * 0.36, H * 0.42]} style={{left: 0, top: 0}}>
         <div style={{position: 'relative', width: W, height: H}}>
           <Placed vb={L.viewBox} k={f.k} left={left} top={top}>
             {L.glyphs.map((g, i) => {
@@ -239,7 +245,7 @@ function EndCard({frame, dir}: {frame: number; dir: Direction}) {
             <div style={{fontFamily: TEXT, fontSize: 30, color: muted}}>Direction {dir.n}</div>
           </div>
           <div style={{position: 'absolute', left, top: 680, ...rise(INFO_AT + 5)}}>
-            <div style={{fontFamily: DISPLAY, fontWeight: 600, fontSize: 80, color: ink, letterSpacing: '-0.025em', lineHeight: 1.05}}>{dir.name}</div>
+            <div style={{fontFamily: DISPLAY, ...WIDE, fontSize: 64, color: ink, lineHeight: 1.1}}>{dir.name}</div>
           </div>
           <div style={{position: 'absolute', left, top: 790, width: 1000, ...rise(INFO_AT + 10)}}>
             <div style={{fontFamily: TEXT, fontSize: 30, lineHeight: 1.4, color: muted}}>{dir.line}</div>

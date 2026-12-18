@@ -1,1 +1,1 @@
-export * from '../arena/timing.ts';
+export * from '../product/timing.ts';

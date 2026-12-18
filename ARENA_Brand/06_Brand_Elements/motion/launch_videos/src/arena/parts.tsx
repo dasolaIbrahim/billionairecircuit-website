@@ -23,9 +23,14 @@ const M = marksJson as unknown as Record<string, DirData> & {poses: Record<strin
 export const data = (id: string) => M[id] as DirData;
 export const POSES = M.poses;
 
-/** Colours for drawing a build SVG: its black becomes `ink`, its live green becomes `live`. */
-export type Paint = {ink: string; live: string; ground: string};
-export const paintOf = (fill: string, p: Paint) => (fill.toUpperCase() === '#22E27A' ? p.live : p.ink);
+/** Colours for drawing a build SVG: its black becomes `ink`, its live green `live`, its pitch green `dot`. */
+export type Paint = {ink: string; live: string; ground: string; dot?: string};
+export const paintOf = (fill: string, p: Paint) => {
+  const f = fill.toUpperCase();
+  // Match Day's full stop is pitch green on light grounds and live green on dark ones.
+  if (f === '#1F9D63') return p.dot ?? p.live;
+  return f === '#22E27A' ? p.live : p.ink;
+};
 
 /** One glyph's parts, grouped by colour so holes keep their winding. */
 export function GlyphPaths({g, paint, style, only}: {g: Glyph; paint: Paint; style?: CSSProperties; only?: 'ink' | 'live'}) {
@@ -125,3 +130,4 @@ export function springPos(t: number, {freq = 2.2, damping = 0.55, fps = 60} = {}
 export const shake = (t: number, amp: number, freq = 9, decay = 7) => (t <= 0 ? 0 : amp * Math.sin(2 * Math.PI * freq * (t / 60)) * Math.exp(-decay * (t / 60)));
 
 export const easeInCubic = Easing.bezier(0.55, 0, 0.9, 0.45);
+export const RAW = M as any;

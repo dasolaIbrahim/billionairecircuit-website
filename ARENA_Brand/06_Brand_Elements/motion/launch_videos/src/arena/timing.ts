@@ -27,7 +27,7 @@ export const CAPTIONS = {
     {text: 'You want a game tonight', from: -10, to: b(2.6)},
     {text: "There's one on near you", from: b(3), to: b(5.5)},
   ],
-  app: {text: "See who's playing and book a slot", from: b(14.3), to: b(19.3)},
+  app: {text: "See who's on and book a slot", from: b(14.3), to: b(19.3)},
 };
 
 // Hook: the live card rises, its player count ticks up on the beat, the live ring pulses every beat.

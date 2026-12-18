@@ -49,7 +49,7 @@ export function CourtLines({frame, paint, fade, hideFirst}: SigProps) {
       <svg width={W} height={H} style={{position: 'absolute', left: 0, top: 0}}>
         {lines.map((y, i) => {
           const g = ramp(frame, [b(6) + i * 8, b(7.4) + i * 8], [0, 1], glide);
-          return <line key={i} x1={-20} x2={-20 + (W + 40) * g} y1={y} y2={y} stroke={paint.ink} strokeWidth={3} opacity={0.42 * guideOut * fade * (guide > 0 ? 1 : 0)}/>;
+          return <line key={i} x1={-20} x2={-20 + (W + 40) * g} y1={y} y2={y} stroke={paint.ink} strokeWidth={4} opacity={0.5 * guideOut * fade * (guide > 0 ? 1 : 0)}/>;
         })}
       </svg>
       <Placed vb={vb} k={f.k} left={f.left} top={f.top}>
@@ -57,17 +57,17 @@ export function CourtLines({frame, paint, fade, hideFirst}: SigProps) {
           if (i === 0 && hideFirst) return null;
           const at = b(6.4) + i * 9;
           const draw = ramp(frame, [at, at + 44], [0, 1], resolveE);
-          const fill = ramp(frame, [b(8.6) + i * 4, b(8.6) + i * 4 + 18], [0, 1], LINEAR);
+          const fill = ramp(frame, [b(8.4) + i * 8, b(8.4) + i * 8 + 30], [0, 1], LINEAR);
           const ink = g.parts.filter(p => p.fill.toUpperCase() !== '#22E27A').map(p => p.d).join('');
           const arm = g.parts.find(p => p.fill.toUpperCase() === '#22E27A');
           const lit = ramp(frame, [DROP - 3, DROP + 6], [0, 1], LINEAR);
           return (
             <g key={i} opacity={i === 0 ? 1 : fade}>
               <path d={ink} fill={paint.ink} fillOpacity={fill}/>
-              <path d={ink} fill="none" stroke={paint.ink} strokeWidth={1.2} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - draw} opacity={1 - fill}/>
+              <path d={ink} fill="none" stroke={paint.ink} strokeWidth={2} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - draw} opacity={1 - fill}/>
               {arm && <>
                 <path d={arm.d} style={{fill: mix(paint.ink as Hex, paint.live as Hex, lit)}} fillOpacity={fill}/>
-                <path d={arm.d} fill="none" stroke={paint.ink} strokeWidth={1.2} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - draw} opacity={1 - fill}/>
+                <path d={arm.d} fill="none" stroke={paint.ink} strokeWidth={2} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - draw} opacity={1 - fill}/>
               </>}
             </g>
           );
@@ -79,7 +79,8 @@ export function CourtLines({frame, paint, fade, hideFirst}: SigProps) {
 
 // ---- 2 · Match Day: the letters slam onto the poster one by one, the poster shakes on each ----
 
-export const SLAMS = [0, 1, 2, 3, 4].map(i => b(6.5) + i * 15);
+// The five letters slam on the half beats; the full stop slams down on the drop.
+export const SLAMS = [...[0, 1, 2, 3, 4].map(i => b(6.5) + i * 15), DROP];
 
 export function MatchDay({frame, paint, fade, hideFirst}: SigProps) {
   const L = data('d2').lockup, f = heroWord('d2');
@@ -89,19 +90,19 @@ export function MatchDay({frame, paint, fade, hideFirst}: SigProps) {
     const p = ramp(frame, [at, at + 22], [0, 1], settle);
     return (
       <div style={{position: 'absolute', left: align === 'left' ? x : undefined, right: align === 'right' ? W - x : undefined, top: y, textAlign: align,
-        fontFamily: '"Inter Tight (video)", sans-serif', fontWeight: 700, fontSize: 34, lineHeight: 1.15, color: paint.ink, letterSpacing: '-0.01em',
+        fontFamily: '"Inter Tight (video)", sans-serif', fontWeight: 500, fontSize: 30, lineHeight: 1.3, color: paint.ink,
         opacity: ramp(frame, [at, at + 8], [0, 1]) * fade, transform: `translateY(${(1 - p) * 30}px)`}}>
-        <div>{a}</div><div style={{fontWeight: 500}}>{bb}</div>
+        <div style={{fontFamily: '"Archivo (video)", sans-serif', fontVariationSettings: "'wdth' 125, 'wght' 800", fontWeight: 800, textTransform: 'uppercase'}}>{a}</div><div>{bb}</div>
       </div>
     );
   };
   const rule = ramp(frame, [b(9.2), b(10)], [0, 1], resolveE);
   return (
     <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px)`}}>
-      {tag(b(8.7), 96, 96, 'left', 'Saturday', '7 pm kick-off')}
-      {tag(b(8.9), W - 96, 96, 'right', 'Yaba', 'Lagos')}
-      {tag(b(9.1), 96, H - 96 - 78, 'left', 'Five a side', 'Pitch 2')}
-      {tag(b(9.3), W - 96, H - 96 - 78, 'right', '10 v 10', 'Bring a friend')}
+      {tag(b(8.7), 150, 140, 'left', 'Saturday', '7 pm kick-off')}
+      {tag(b(8.9), W - 150, 140, 'right', 'Yaba', 'Lagos')}
+      {tag(b(9.1), 150, H - 140 - 78, 'left', 'Five a side', 'Pitch 2')}
+      {tag(b(9.3), W - 150, H - 140 - 78, 'right', '10 v 10', 'Bring a friend')}
       <div style={{position: 'absolute', left: f.left, top: f.top + f.h + 44, width: f.w * rule, height: 8, background: paint.ink, opacity: fade}}/>
       <Placed vb={L.viewBox} k={f.k} left={f.left} top={f.top}>
         {L.glyphs.map((g, i) => {
@@ -133,7 +134,7 @@ export function PixelScoreboard({frame, paint, fade}: SigProps) {
   const i0 = Math.floor((-f.left) / cell) - 2, i1 = Math.ceil((W - f.left) / cell) + 1;
   const j0 = Math.floor((-f.top) / cell) - 2, j1 = Math.ceil((H - f.top) / cell) + 1;
   const ox = f.left - 2.75 * f.k, oy = f.top - 2.75 * f.k;
-  const board = ramp(frame, [b(6), b(6.8)], [0, 1], LINEAR) * (1 - ramp(frame, [b(11.2), b(12)], [0, 1], LINEAR));
+  const board = ramp(frame, [b(6.6), b(7.4)], [0, 1], LINEAR) * (1 - ramp(frame, [b(11.2), b(12)], [0, 1], LINEAR));
   const gap = 1 - ramp(frame, [b(11), b(12)], [0, 1], resolveE); // the LED gaps close as it becomes the mark
   const sz = 0.8 + 0.22 * (1 - gap);
   const dim: React.ReactElement[] = [];
@@ -143,10 +144,10 @@ export function PixelScoreboard({frame, paint, fade}: SigProps) {
       fill={paint.ink} opacity={(0.05 + 0.05 * wave) * board}/>);
   }
   const lit = cells.map(([i, j]) => {
-    const t = b(6.3) + j * 5 + i * 0.7;
-    const o = ramp(frame, [t, t + 5], [0, 1], LINEAR);
+    const t = b(6.7) + j * 5 + i * 0.7;
+    const o = ramp(frame, [t, t + 9], [0, 1], LINEAR);
     // A hot flash as each LED comes on, settling to its level.
-    const hot = ramp(frame, [t + 2, t + 14], [1, 0], LINEAR) * (o > 0 ? 1 : 0);
+    const hot = ramp(frame, [t, t + 6], [0, 1], LINEAR) * ramp(frame, [t + 6, t + 20], [1, 0], LINEAR);
     return <rect key={`${i}.${j}`} x={i * cell + (1 - sz) / 2 * cell} y={j * cell + (1 - sz) / 2 * cell} width={cell * sz} height={cell * sz} rx={cell * 0.12 * gap}
       style={{fill: mix(paint.ink as Hex, C.chalk, hot * 0.6)}} opacity={o}/>;
   });
@@ -235,7 +236,7 @@ export const livePinBlur = (f: number) => (f > b(8.3) && f < b(8.3) + 22 ? 8 : 1
 
 type R = [number, number, number, number, number, 'r' | 'd' | 'u']; // x y w h start(frames) grow direction
 const BRACKET: R[] = [
-  [1.4, 5.4, 17.2, 5.2, b(6.2), 'r'], [1.4, 15.4, 17.2, 5.2, b(6.2) + 6, 'r'], [1.4, 27.4, 17.2, 5.2, b(6.2) + 12, 'r'], [1.4, 37.4, 17.2, 5.2, b(6.2) + 18, 'r'],
+  [1.4, 5.4, 17.2, 5.2, b(6.2), 'r'], [1.4, 15.4, 17.2, 5.2, b(6.2) + 9, 'r'], [1.4, 27.4, 17.2, 5.2, b(6.2) + 18, 'r'], [1.4, 37.4, 17.2, 5.2, b(6.2) + 27, 'r'],
   [13.4, 10.5, 5.2, 5.0, b(7.3), 'd'], [13.4, 32.5, 5.2, 5.0, b(7.3) + 4, 'd'],
   [18.5, 10.4, 12.1, 5.2, b(7.8), 'r'], [18.5, 32.4, 12.1, 5.2, b(7.8) + 4, 'r'],
   [25.4, 10.4, 5.2, 13.7, b(8.5), 'd'], [25.4, 23.9, 5.2, 13.7, b(8.5), 'u'],
@@ -245,11 +246,13 @@ export function ConvergenceCrest({frame, paint}: SigProps) {
   const vb: Box = [1.4, 5.4, 45.6, 37.2];
   const f = fit(vb, W / 2, H / 2, HERO, HERO);
   const light = ramp(frame, [DROP - 4, DROP + 10], [0, 1], settle);
+  // The camera follows the bracket left to right as it converges.
+  const pan = ramp(frame, [b(6), b(10.4)], [260, 0], glide);
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{transform: `translateX(${pan}px)`}}>
       <Placed vb={vb} k={f.k} left={f.left} top={f.top}>
         {BRACKET.map(([x, y, w, h, at, dir], i) => {
-          const p = ramp(frame, [at, at + 20], [0, 1], resolveE);
+          const p = ramp(frame, [at, at + 28], [0, 1], resolveE);
           if (p <= 0) return null;
           const e = 0.04; // overlap so neighbours never show a seam
           if (dir === 'r') return <rect key={i} x={x - e} y={y - e} width={(w + 2 * e) * p} height={h + 2 * e} fill={paint.ink}/>;

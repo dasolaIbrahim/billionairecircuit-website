@@ -143,3 +143,18 @@ for st in ['live', 'available', 'booked', 'full', 'ask', 'closed']:
 out['poses'] = poses
 dest.write_text(json.dumps(out, indent=1))
 print('live cells', len(poses['live']['cells']), 'available cells', len(poses['available']['cells']))
+
+
+# ---- explainer extras: Centre Light 7.2 (solid) and the sport pin tiles (Live Pin's map pins) ----
+svg72 = (R2.parent / 'D7_CentreLight' / 'solid_mark_colour.svg').read_text()
+vb, ps = paths(svg72)
+out['d7_2'] = {'viewBox': vb, 'parts': [{'fill': f, 'd': d} for f, d in ps if d]}
+PINS = R2.parents[2] / '06_Brand_Elements' / 'icons' / 'pins_by_sport'
+sports = {}
+for sp in ['football', 'basketball', 'tennis', 'padel', 'volleyball', 'swimming', 'track']:
+    svg = (PINS / f'pin_{sp}_tile.svg').read_text()
+    vb, ps = paths(svg)
+    sports[sp] = {'viewBox': vb, 'parts': [{'fill': f, 'd': d} for f, d in ps if d]}
+out['sports'] = sports
+dest.write_text(json.dumps(out, indent=1))
+print('7.2 parts', len(out['d7_2']['parts']), 'sports', list(sports))

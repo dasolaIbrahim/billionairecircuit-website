@@ -70,31 +70,31 @@ if (mode === 'stills') {
   fs.mkdirSync(dir, {recursive: true});
   for (const frame of timing.STILLS) {
     const file = path.join(dir, `${String(frame).padStart(4, '0')}.png`);
-    await renderStill({serveUrl, composition, frame, output: file, scale: 1});
+    await renderStill({serveUrl, composition, frame, output: file, scale: Number(process.env.REVIEW_SCALE ?? 1)});
     done(file);
   }
 }
 
 if (mode === 'review') {
   const file = path.join(out, 'review.mp4');
-  await renderMedia({serveUrl, composition, codec: 'h264', outputLocation: file, scale: 1, muted: true, crf: 18, pixelFormat: 'yuv420p',
+  await renderMedia({serveUrl, composition, codec: 'h264', outputLocation: file, scale: Number(process.env.REVIEW_SCALE ?? 1), muted: true, crf: 18, pixelFormat: 'yuv420p',
     onProgress: ({progress}) => process.stdout.write(`\r${Math.round(progress * 100)}%`)});
   process.stdout.write('\n');
   done(file);
   // Every 10th frame, 4 across: read it as a strip, with no sound.
   const rows = Math.ceil(composition.durationInFrames / 10 / 4);
-  ffmpeg('-i', file, '-vf', `select='not(mod(n\\,10))',scale=338:-1,tile=4x${rows}`, '-frames:v', '1', path.join(out, 'contact.png'));
+  ffmpeg('-i', file, '-vf', `select='not(mod(n\\,10))',scale=${composition.width > composition.height ? 338 : 216}:-1,tile=${composition.width > composition.height ? 4 : 8}x${composition.width > composition.height ? rows : Math.ceil(composition.durationInFrames / 10 / 8)}`, '-frames:v', '1', path.join(out, 'contact.png'));
   done(path.join(out, 'contact.png'));
   console.log(`This cut is silent. Check it next: npm run jumps ${id} and npm run energy ${id}`);
 }
 
 if (mode === 'master') {
   const file = path.join(out, 'master.mp4');
-  await renderMedia({serveUrl, composition, codec: 'h264', outputLocation: file, scale: 2, crf: 10, pixelFormat: 'yuv420p', colorSpace: 'bt709',
+  await renderMedia({serveUrl, composition, codec: 'h264', outputLocation: file, scale: timing.MASTER_SCALE ?? 2, crf: 10, pixelFormat: 'yuv420p', colorSpace: 'bt709',
     x264Preset: 'slow', audioBitrate: '320k', onProgress: ({progress}) => process.stdout.write(`\r${Math.round(progress * 100)}%`)});
   process.stdout.write('\n');
   done(file);
   const thumb = path.join(out, 'thumbnail.png');
-  await renderStill({serveUrl, composition, frame: timing.THUMBNAIL, output: thumb, scale: 2});
+  await renderStill({serveUrl, composition, frame: timing.THUMBNAIL, output: thumb, scale: timing.MASTER_SCALE ?? 2});
   done(thumb);
 }
