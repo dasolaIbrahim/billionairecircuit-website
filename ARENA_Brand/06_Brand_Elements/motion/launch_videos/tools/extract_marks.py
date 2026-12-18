@@ -90,3 +90,56 @@ dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_text(json.dumps(out, indent=1))
 for k, v in out.items():
     print(k, v['title'], v['kind'], 'glyphs', len(v['lockup']['glyphs']), [len(g['parts']) for g in v['lockup']['glyphs']], [g['parts'][0]['fill'] for g in v['lockup']['glyphs']])
+
+
+# ---- the pixel direction: status poses and the mark as LED cells ----
+POSES = R2.parent / 'D3_PixelScoreboard'
+
+
+def polys(d):
+    """Polygons of an M/H/V/L/Z path (the pixel marks), as point lists."""
+    out = []
+    for s in subpaths(d):
+        pts, x, y = [], 0, 0
+        for m in re.finditer(r'([MLHVZ])([^MLHVZ]*)', s['d']):
+            c, a = m.group(1), [float(v) for v in m.group(2).split()] if m.group(2).strip() else []
+            if c in 'ML': x, y = a[0], a[1]
+            elif c == 'H': x = a[0]
+            elif c == 'V': y = a[0]
+            elif c == 'Z': continue
+            pts.append((x, y))
+        out.append(pts)
+    return out
+
+
+def inside(px, py, ps):
+    n = 0
+    for pts in ps:
+        for i in range(len(pts)):
+            (x1, y1), (x2, y2) = pts[i], pts[(i + 1) % len(pts)]
+            if (y1 > py) != (y2 > py) and px < x1 + (py - y1) * (x2 - x1) / (y2 - y1):
+                n += 1
+    return n % 2 == 1
+
+
+def cells(svg, step=2.75):
+    _, ps = paths(svg)
+    res = []
+    for fill, d in ps:
+        if not d: continue
+        P = polys(d)
+        for j in range(-1, 18):
+            for i in range(0, 17):
+                cx, cy = (i + 0.5) * step, (j + 0.5) * step
+                if inside(cx, cy, P): res.append([i, j])
+    return res
+
+
+poses = {}
+for st in ['live', 'available', 'booked', 'full', 'ask', 'closed']:
+    svg = (POSES / f'pose_{st}.svg').read_text()
+    vb, ps = paths(svg)
+    poses[st] = {'viewBox': vb, 'parts': [{'fill': f, 'd': d} for f, d in ps if d], 'cells': cells(svg)}
+out['poses'] = poses
+dest.write_text(json.dumps(out, indent=1))
+print('live cells', len(poses['live']['cells']), 'available cells', len(poses['available']['cells']))

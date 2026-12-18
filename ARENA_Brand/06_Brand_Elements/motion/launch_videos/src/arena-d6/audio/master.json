@@ -1,0 +1,37 @@
+{
+  "lufs": -14.02,
+  "ceilingDbtp": -2.9,
+  "offsetDb": 20.28,
+  "levelRatio": 0.45,
+  "anchor": -18,
+  "glueMaxDb": 2.76,
+  "limiterMaxDb": 3.86,
+  "bedGainDb": -11.91,
+  "grid": {
+    "fps": 60,
+    "bpm": 120,
+    "beat": 30,
+    "drop": 300,
+    "gate": 552,
+    "end": 600,
+    "frames": 720,
+    "key": "F major"
+  },
+  "kicks": [
+    300,
+    408,
+    450,
+    540
+  ],
+  "sfxDynamicsDb": {
+    "card": -0.29,
+    "count": -0.4,
+    "pin": -0.02,
+    "rise": -0.39,
+    "light": -0.42,
+    "rows": -2.38,
+    "press": -0.22,
+    "booked": -0.34,
+    "thump": -0.01
+  }
+}

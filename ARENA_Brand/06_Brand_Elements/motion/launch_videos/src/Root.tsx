@@ -1,8 +1,17 @@
 import {Composition} from 'remotion';
-import {EXAMPLE} from './example/video';
+import {DIRECTIONS} from './arena/directions';
+import {makeVideo} from './arena/video';
+import {SFX as S1} from './arena-d1/audio/cues.mjs';
+import {SFX as S2} from './arena-d2/audio/cues.mjs';
+import {SFX as S3} from './arena-d3/audio/cues.mjs';
+import {SFX as S4} from './arena-d4/audio/cues.mjs';
+import {SFX as S5} from './arena-d5/audio/cues.mjs';
+import {SFX as S6} from './arena-d6/audio/cues.mjs';
+import {SFX as S7} from './arena-d7/audio/cues.mjs';
 
-// Every video in the project. Add one line per video folder.
-const VIDEOS = [EXAMPLE];
+// The seven ARENA launch videos, one per logo direction: arena-d1 … arena-d7.
+const SFX = [S1, S2, S3, S4, S5, S6, S7];
+const VIDEOS = DIRECTIONS.map((d, i) => makeVideo(d, SFX[i]));
 
 export const Root = () => (
   <>

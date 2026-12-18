@@ -26,7 +26,7 @@ OUT = os.path.join(BR, "05_Logo_Book", "r2_src")
 FINAL = os.path.join(BR, "05_Logo_Book", "ARENA_Logo_Book_R2.pdf")
 ML = os.path.join(BR, "..", ".claude", "skills", "make-logo", "scripts")
 os.makedirs(OUT, exist_ok=True)
-UNB = os.path.expanduser("~/.cache/make-logo/fonts/outfit/Outfit[wght].ttf")  # display face: Outfit (SIL OFL), candidate official display font
+UNB = os.path.expanduser("~/.cache/make-logo/fonts/intertight/InterTight[wght].ttf")  # display face: Inter Tight (SIL OFL), free Helvetica-style neo-grotesque
 shutil.copy(os.path.join(BOOK, "fonts", "book.ttf"), os.path.join(OUT, "book.ttf"))
 shutil.copy(UNB, os.path.join(OUT, "display.ttf"))
 

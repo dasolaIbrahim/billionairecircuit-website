@@ -17,3 +17,4 @@
 - 2026-12-18 · Centre Light gets a second option (7.2 solid disc, court lines carved, spot lit) at the user's request; the A comparison page removed at the user's request. 63 pages.
 - 2026-12-18 · Side-by-side pages rebuilt (user): check tables removed; each card shows the lead option's logo, its number and name, and the one-line explanation. 62 pages.
 - 2026-12-18 · Vote page removed (user). 61 pages.
+- 2026-12-18 · Display face changed from Outfit to Inter Tight (SIL OFL), a free Helvetica-style neo-grotesque; the deck is now one family. Campton-style alternative noted: Figtree (SIL OFL). Launch-video brief updated to match.
