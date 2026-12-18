@@ -1,8 +1,8 @@
 # ARENA product reels
 
 ARENA's final brand is the Live Pin direction (D4, option 4.2: the stadium-head pin with a pitch inside). The
-videos here are vertical reels for Instagram Reels and TikTok. Each one tells the product story with real people, a
-voice-over, original music and sound effects. ARENA is the app for finding, booking, playing and sharing local
+videos here are two vertical reels for Instagram Reels and TikTok and a 12 s launch film for X. The reels tell the
+product story with real people, a voice-over, original music and sound effects. ARENA is the app for finding, booking, playing and sharing local
 sport in Lagos.
 
 ## Final videos
@@ -11,8 +11,9 @@ sport in Lagos.
 |---|---|---|
 | `out/arena-final/ARENA_explainer_livepin.mp4` | The product explainer, the hero. A copy of `out/arena-final/master.mp4` | 26.0 s |
 | `out/arena-final/ARENA_explainer_livepin_15s.mp4` | The 15 s cut-down, with its own voice-over and music edit. A copy of `out/arena-final-15/master.mp4` | 15.0 s |
+| `out/arena-final/ARENA_launch_livepin_x.mp4` | The launch film for X, 1350 x 1080 at 60 fps, with music and effects and no voice. A copy of `out/arena-launch/x.mp4`; the 2700 x 2160 master is `out/arena-launch/master.mp4` | 12.0 s |
 
-Both are 1080 x 1920, 30 fps, H.264 (CRF 10) with AAC sound at 320 kb/s, mastered to -14 LUFS.
+The two reels are 1080 x 1920, 30 fps, H.264 (CRF 10) with AAC sound at 320 kb/s, mastered to -14 LUFS.
 
 Next to each master, in `out/arena-final/` and `out/arena-final-15/`:
 
@@ -24,8 +25,9 @@ Next to each master, in `out/arena-final/` and `out/arena-final-15/`:
 
 The MP4s are not in git (see `.gitignore`). Re-render them with the commands under [Re-render](#re-render).
 
-The Remotion compositions are `arena-final` (the hero) and `arena-final-15` (the cut-down). Both are built from the
-same scene code in `src/product/video.tsx`, with `src/product/timing.ts` or `timing15.ts` setting the clock.
+The Remotion compositions are `arena-final` (the hero), `arena-final-15` (the cut-down) and `arena-launch` (the
+launch film). The two reels are built from the same scene code in `src/product/video.tsx`, with
+`src/product/timing.ts` or `timing15.ts` setting the clock.
 
 ## The story
 
@@ -44,6 +46,23 @@ The hero video is 26 s long, at 112.5 BPM (16 frames a beat). Every cut lands on
 The 15 s cut runs hook, find, book, play and end (0–2.1, 2.1–5.3, 5.3–9.6, 9.6–11.7 and 11.7–15 s). It uses the
 lines "Game tonight?", "Find a court near you.", "Book seven PM, three thousand naira.", "You're in.",
 "Now go and play." and "ARENA. Launching in Lagos." That is 23 words.
+
+## The launch film (12 s, for X)
+
+`arena-launch` is the earlier 12 s launch film (`src/arena/`, `SCRIPT.md` there), now rebuilt in Live Pin only. It
+runs at 120 BPM, 30 frames a beat at 60 fps.
+
+| Time | Scene | What you see |
+|---|---|---|
+| 0–3 s | Hook | The floodlit court photo from the reel. "You want a game tonight", then "There's one on near you". A Yaba Court card counts up from 5 to 8 playing |
+| 3–7 s | Mark | A city map zooms in. The pin drops into a court, the court lights, and the live light switches on at the pin's shoulder on the drop. Then the mark shrinks into its app icon |
+| 7–10 s | App | "Games near you" lists five venues, one per status. "Book 7 pm" is pressed and the row turns to Booked |
+| 10–12 s | End card | The lockup builds with the live light pulsing. "Find a game near you", "Get the app", "Launching in Lagos" |
+
+Its sound comes from the JavaScript pipeline (`npm run audio src/arena-launch`). It is the launch track in F major
+with Live Pin's effects: a card ping, count ticks, the pin landing, a chime on the light, row flips, the press and a
+"booked" ping. There is no voice; the captions carry it. The `final` option of `makeVideo` in `src/arena/video.tsx`
+swaps in the people photo and the product end card. The archived per-direction films keep their own end card.
 
 ## Live Pin in the videos
 
@@ -192,7 +211,15 @@ The checks were made by measurement only. Nobody listened.
 | Motion (master) | 83% of frames, 2.53% of pixels, no still second | 82% of frames, 2.99% of pixels, no still second | ≥ 40%, ≥ 1% |
 | Streams (ffprobe) | H.264 1080x1920 30 fps and AAC 48 kHz stereo, 26.0 s | the same, 15.0 s | |
 
-The energy check marks three scenes as quiet: the two slow photo push-ins (0.7–0.8% of pixels move, but in every
+The launch film was checked with `audio:check` and on the X cut.
+
+- Sound: -14.0 LUFS and -2.6 dBTP in the MP4. The limiter works up to 3.85 dB. Kicks land within 2.8 ms of the grid
+  and every effect is in F major.
+- Picture: no unplanned jumps (3 planned cuts). Motion shows in 64% of frames, with 1.99% of pixels moving in the
+  median frame.
+- The hook and the end card are marked as quiet scenes.
+
+In the reels, the energy check marks three scenes as quiet: the two slow photo push-ins (0.7–0.8% of pixels move, but in every
 frame) and the end card, which holds after it lands.
 
 ## Re-render
@@ -208,6 +235,9 @@ cp out/arena-final/master.mp4 out/arena-final/ARENA_explainer_livepin.mp4
 cp out/arena-final-15/master.mp4 out/arena-final/ARENA_explainer_livepin_15s.mp4
 npm run jumps arena-final -- --file out/arena-final/master.mp4
 npm run energy arena-final -- --file out/arena-final/master.mp4
+npm run audio src/arena-launch && npm run audio:check src/arena-launch   # the launch film's sound
+npm run master arena-launch && npm run x arena-launch                     # its 2700x2160 master and 1350x1080 X cut
+cp out/arena-launch/x.mp4 out/arena-final/ARENA_launch_livepin_x.mp4
 ```
 
 Where the code lives:
@@ -236,5 +266,8 @@ Nothing was deleted:
 - `out/arena-dN/` keeps their thumbnails and contact sheets from that round. Those used the earlier 120 BPM cut
   with CC0 court photos and no voice.
 - The JavaScript audio pipeline that made them (`audio/render.mjs`, `synth.js`, `check.mjs`) is still there.
-- The older 12 s launch film (`src/arena/`) and the logo explainer (`src/explainer/`) are also from that round. They
-  are not registered as compositions.
+- The logo explainer (`src/explainer/`, one 26 s film per direction on how its mark is built) is also from that
+  round. It is not registered as a composition. Its Live Pin version still draws sport-glyph pins on the map, which
+  the final rules do not allow, so it has not been rebuilt.
+- The 12 s launch film's per-direction versions are archived too. Only the Live Pin version (`arena-launch`) is
+  registered.

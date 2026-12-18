@@ -10,6 +10,7 @@ import type {Direction} from './directions';
 import {Badge, C, data, fit, glyphVB, GlyphPaths, IconTile, type Paint, Placed, PoseIcon, type Status} from './parts';
 import {H, HERO, heroWord, W} from './signatures';
 import themeJson from './theme.json';
+import {PHOTOS, PhotoFrame} from '../product/photos';
 import {b, BUILD, CAPTIONS, CARD_AT, COUNT_AT, END, FRAMES, INFO_AT, LOCKUP_AT, PRESS, ROW_GAP, ROWS_AT, SCENES, SHRINK} from './timing';
 
 // One story, seven marks: a game near you (hook), the mark builds with its direction's signature move (mark), the
@@ -53,21 +54,29 @@ function Roll({frame, ticks, first, style}: {frame: number; ticks: readonly numb
   );
 }
 
-function Hook({frame}: {frame: number}) {
+function Hook({frame, final}: {frame: number; final?: boolean}) {
   const d = T.color.dark;
   const push = ramp(frame, [-20, SCENES.hook[1] + 10], [1.0, 1.14], LINEAR);
   const cardP = ramp(frame, [CARD_AT, CARD_AT + 28], [0, 1], settle);
   return (
     <AbsoluteFill>
-      <Push scale={push} max={1.14} origin={[W * 0.42, H * 0.5]} style={{left: 0, top: 0}}>
-        <div style={{position: 'relative', width: W, height: H, background: C.black}}>
-          {/* The photo graded into the brand: greyscale, then shadows to black and lights to pitch green. */}
-          <Img src={staticFile('arena/court-dusk.jpg')} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, objectFit: 'cover', objectPosition: "30% 50%",
-            filter: 'grayscale(1) contrast(1.15) brightness(1.05)'}}/>
-          <div style={{position: 'absolute', inset: 0, background: C.pitch, mixBlendMode: 'multiply'}}/>
-          <div style={{position: 'absolute', inset: 0, background: C.night, mixBlendMode: 'screen', opacity: 0.55}}/>
-        </div>
-      </Push>
+      {final ? (
+        // The final film opens on people: the floodlit court from the product reel, graded the same way.
+        <PhotoFrame photo={PHOTOS.hoopNight} w={W} h={H} zoom={1.3} at={[0.72, 0.4]} push={push}>
+          <div style={{position: 'absolute', inset: 0, background: `linear-gradient(90deg, ${C.black}b3, ${C.black}00 60%)`}}/>
+          <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 420, background: `linear-gradient(${C.black}00, ${C.black}99)`}}/>
+        </PhotoFrame>
+      ) : (
+        <Push scale={push} max={1.14} origin={[W * 0.42, H * 0.5]} style={{left: 0, top: 0}}>
+          <div style={{position: 'relative', width: W, height: H, background: C.black}}>
+            {/* The photo graded into the brand: greyscale, then shadows to black and lights to pitch green. */}
+            <Img src={staticFile('arena/court-dusk.jpg')} style={{position: 'absolute', left: 0, top: 0, width: W, height: H, objectFit: 'cover', objectPosition: "30% 50%",
+              filter: 'grayscale(1) contrast(1.15) brightness(1.05)'}}/>
+            <div style={{position: 'absolute', inset: 0, background: C.pitch, mixBlendMode: 'multiply'}}/>
+            <div style={{position: 'absolute', inset: 0, background: C.night, mixBlendMode: 'screen', opacity: 0.55}}/>
+          </div>
+        </Push>
+      )}
       <div style={{position: 'absolute', left: 0, top: 0, width: W, height: 360, background: `linear-gradient(${C.black}cc, ${C.black}00)`}}/>
       {CAPTIONS.hook.map(c => <Caption key={c.text} theme={T} {...c} frame={frame} x={96} y={96} color={d.ink} style={WIDE}/>)}
       {/* The live card: someone near you is playing, the count ticks up on the beat. */}
@@ -208,7 +217,7 @@ function AppScene({frame, dir}: {frame: number; dir: Direction}) {
 
 // ---------- end: the lockup and the direction ----------
 
-function EndCard({frame, dir}: {frame: number; dir: Direction}) {
+function EndCard({frame, dir, final}: {frame: number; dir: Direction; final?: boolean}) {
   const p = dir.end;
   const ink = p.ink, muted = p.ground === C.black ? T.color.dark.muted : T.color.muted;
   const L = data(dir.id).lockup;
@@ -241,18 +250,32 @@ function EndCard({frame, dir}: {frame: number; dir: Direction}) {
             }))}
           </svg>
           <div style={{position: 'absolute', left, top: 600, width: (W - 2 * left) * rule, height: 2, background: p.ground === C.black ? T.color.dark.hair : T.color.hair}}/>
-          <div style={{position: 'absolute', left, top: 636, ...rise(INFO_AT)}}>
-            <div style={{fontFamily: TEXT, fontSize: 30, color: muted}}>Direction {dir.n}</div>
-          </div>
-          <div style={{position: 'absolute', left, top: 680, ...rise(INFO_AT + 5)}}>
-            <div style={{fontFamily: DISPLAY, ...WIDE, fontSize: 64, color: ink, lineHeight: 1.1}}>{dir.name}</div>
-          </div>
-          <div style={{position: 'absolute', left, top: 790, width: 1000, ...rise(INFO_AT + 10)}}>
-            <div style={{fontFamily: TEXT, fontSize: 30, lineHeight: 1.4, color: muted}}>{dir.line}</div>
-          </div>
-          <div style={{position: 'absolute', right: left, bottom: 84, ...rise(INFO_AT + 18)}}>
-            <div style={{fontFamily: TEXT, fontSize: 24, color: muted}}>Designed by Prodoktiv</div>
-          </div>
+          {final ? (
+            <>
+              <div style={{position: 'absolute', left, top: 640, ...rise(INFO_AT)}}>
+                <div style={{fontFamily: TEXT, fontSize: 44, color: ink}}>Find a game near you</div>
+              </div>
+              <div style={{position: 'absolute', left, top: 732, display: 'flex', gap: 16, ...rise(INFO_AT + 8)}}>
+                <div style={{height: 80, padding: '0 36px', borderRadius: 40, background: C.black, color: C.chalk, fontFamily: TEXT, fontWeight: 600, fontSize: 30, display: 'flex', alignItems: 'center'}}>Get the app</div>
+                <div style={{height: 80, padding: '0 36px', borderRadius: 40, boxSizing: 'border-box', border: `2px solid ${T.color.hair}`, color: ink, fontFamily: TEXT, fontWeight: 500, fontSize: 30, display: 'flex', alignItems: 'center'}}>Launching in Lagos</div>
+              </div>
+            </>
+          ) : (
+            <>
+            <div style={{position: 'absolute', left, top: 636, ...rise(INFO_AT)}}>
+              <div style={{fontFamily: TEXT, fontSize: 30, color: muted}}>Direction {dir.n}</div>
+            </div>
+            <div style={{position: 'absolute', left, top: 680, ...rise(INFO_AT + 5)}}>
+              <div style={{fontFamily: DISPLAY, ...WIDE, fontSize: 64, color: ink, lineHeight: 1.1}}>{dir.name}</div>
+            </div>
+            <div style={{position: 'absolute', left, top: 790, width: 1000, ...rise(INFO_AT + 10)}}>
+              <div style={{fontFamily: TEXT, fontSize: 30, lineHeight: 1.4, color: muted}}>{dir.line}</div>
+            </div>
+            <div style={{position: 'absolute', right: left, bottom: 84, ...rise(INFO_AT + 18)}}>
+              <div style={{fontFamily: TEXT, fontSize: 24, color: muted}}>Designed by Prodoktiv</div>
+            </div>
+            </>
+          )}
         </div>
       </Push>
     </AbsoluteFill>
@@ -261,14 +284,14 @@ function EndCard({frame, dir}: {frame: number; dir: Direction}) {
 
 // ---------- the composition ----------
 
-export function makeVideo(dir: Direction, sfx: Cue[]) {
+/** `final` makes the brand's own film: the end card shows the product, not the direction's name and credit. */
+export function makeVideo(dir: Direction, sfx: Cue[], {id = `arena-${dir.id}`, final = false}: {id?: string; final?: boolean} = {}) {
   const scenes: Scene[] = [
-    {name: 'Hook', from: SCENES.hook[0], to: SCENES.hook[1], dark: true, draw: f => <Hook frame={f}/>, whipIn: false},
+    {name: 'Hook', from: SCENES.hook[0], to: SCENES.hook[1], dark: true, draw: f => <Hook frame={f} final={final}/>, whipIn: false},
     {name: 'Mark', from: SCENES.mark[0], to: SCENES.mark[1], draw: f => <MarkScene frame={f} dir={dir}/>, blur: dir.blur},
     {name: 'App', from: SCENES.app[0], to: SCENES.app[1], dark: !!dir.pixel, draw: f => <AppScene frame={f} dir={dir}/>},
-    {name: 'End', from: SCENES.end[0], to: SCENES.end[1], dark: dir.end.ground === C.black, draw: f => <EndCard frame={f} dir={dir}/>, whipOut: false},
+    {name: 'End', from: SCENES.end[0], to: SCENES.end[1], dark: dir.end.ground === C.black, draw: f => <EndCard frame={f} dir={dir} final={final}/>, whipOut: false},
   ];
-  const id = `arena-${dir.id}`;
   const Video = () => {
     useThemeFonts(T);
     return (
