@@ -270,13 +270,13 @@ def fixture(m):
 
 @layout("8 playing in Yaba now", "The pin large, with the six status badges it can carry", "Pixel Scoreboard poster 1", T.BLACK, modes=("dark",))
 def statuses(m):
-    names = [("live", "Live"), ("available", "Open"), ("booked", "Booked"), ("full", "Full"), ("ask", "Ask"), ("closed", "Closed")]
+    names = [("live", "Live"), ("available", "Available"), ("booked", "Booked"), ("full", "Full"), ("ask", "Ask"), ("closed", "Closed")]
     row = "".join(f'<div style="display:flex;flex-direction:column;align-items:center;gap:14px">{T.badge(k, 72)}'
                   f'<span style="font-size:24px;color:{m.fg2}">{t}</span></div>' for k, t in names)
     return f"""{top_lockup(m)}
       {pin_at(W / 2, 790, 460, m.pin)}
       <div class="a" style="left:{M + 40}px;right:{M + 40}px;top:900px;display:flex;justify-content:space-between">{row}</div>
-      {copy("8 playing<br>in Yaba now", 112, m.fg, "The badge on each pin shows if a court is live, open or full", m.fg2, 1008)}{m.footer()}"""
+      {copy("8 playing<br>in Yaba now", 112, m.fg, "The badge on each pin shows if a court is live, available or full", m.fg2, 1008)}{m.footer()}"""
 
 
 @layout("Your slot is locked in", "A smiling player with his phone in a plain rounded rectangle, a 'booked' pill", "Pixel Scoreboard poster 2", T.NIGHT, photos=["phone_smile.jpg"])
