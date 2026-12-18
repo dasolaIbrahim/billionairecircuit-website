@@ -1,0 +1,77 @@
+{
+ "note": "ARENA brand application mockups, made by tools/final_mockups.py. Base photos under the Unsplash License.",
+ "items": [
+  {
+   "file": "phone_app.jpg",
+   "shows": "The app's map screen on a phone in hand",
+   "photo": "phone_hand.jpg",
+   "creator": "Mediamodifier",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/McXvj_1VSFM"
+  },
+  {
+   "file": "phone_story.jpg",
+   "shows": "A story on ARENA's own channel",
+   "photo": "phone_story.jpg",
+   "creator": "Mediamodifier",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/voRfgeyiBKA"
+  },
+  {
+   "file": "billboard.jpg",
+   "shows": "A billboard on a Signal field",
+   "photo": "billboard.jpg",
+   "creator": "Pawel Czerwinski",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/_9dSF0Hwitw"
+  },
+  {
+   "file": "shelter_night.jpg",
+   "shows": "Poster 03 in a lit bus shelter at night",
+   "photo": "shelter_night.jpg",
+   "creator": "Patrick Robert Doyle",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/csDVMvtsS50"
+  },
+  {
+   "file": "tee.jpg",
+   "shows": "Stacked lockup printed on a black tee",
+   "photo": "tee.jpg",
+   "creator": "Luis Quintero",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/3qqiMT2LdR8"
+  },
+  {
+   "file": "cap.jpg",
+   "shows": "The mark embroidered on a black cap",
+   "photo": "cap.jpg",
+   "creator": "Giorgio Trovato",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/a6PIHHL7d4I"
+  },
+  {
+   "file": "tote.jpg",
+   "shows": "Stacked lockup printed on a black tote",
+   "photo": "tote.jpg",
+   "creator": "He's Her Lobster",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/9b6UhV4nLZs"
+  },
+  {
+   "file": "cards.jpg",
+   "shows": "Business cards, Night front and Chalk back",
+   "photo": "cards.jpg",
+   "creator": "Asep Rendi",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/Ac6_r6ZZZcI"
+  },
+  {
+   "file": "verified_sign.jpg",
+   "shows": "The Verified Arena plaque for venues",
+   "photo": "blade_sign.jpg",
+   "creator": "Farhad Ibrahimzade",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/vcXLCpRhtD4"
+  }
+ ]
+}

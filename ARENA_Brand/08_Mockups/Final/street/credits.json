@@ -1,0 +1,21 @@
+{
+ "note": "Court-side kiosks with the final posters. Background photos CC0 (StockSnap), checked against Openverse.",
+ "items": [
+  {
+   "file": "street_court.jpg",
+   "photo": "court_player.jpg",
+   "creator": "Matt Moloney",
+   "licence": "CC0 1.0",
+   "source": "StockSnap",
+   "poster": "06 dark"
+  },
+  {
+   "file": "street_dusk.jpg",
+   "photo": "court_dusk.jpg",
+   "creator": "Nick Jio",
+   "licence": "CC0 1.0",
+   "source": "StockSnap",
+   "poster": "04 dark"
+  }
+ ]
+}

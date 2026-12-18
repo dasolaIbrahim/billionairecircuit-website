@@ -1,0 +1,104 @@
+{
+ "note": "Base photos for the brand application mockups. Unsplash License: free to use, credit kindly asked. The tote's woven label and the shelter operator's name are painted out in the mockups.",
+ "items": [
+  {
+   "file": "phone_hand.jpg",
+   "title": "Phone held in a hand, blank screen",
+   "creator": "Mediamodifier",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/McXvj_1VSFM",
+   "size": [
+    2400,
+    1600
+   ]
+  },
+  {
+   "file": "phone_story.jpg",
+   "title": "Phone held up, blank screen",
+   "creator": "Mediamodifier",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/voRfgeyiBKA",
+   "size": [
+    1600,
+    2400
+   ]
+  },
+  {
+   "file": "billboard.jpg",
+   "title": "Roadside billboard against a blue sky",
+   "creator": "Pawel Czerwinski",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/_9dSF0Hwitw",
+   "size": [
+    2400,
+    1600
+   ]
+  },
+  {
+   "file": "shelter_night.jpg",
+   "title": "Bus shelter at night with a lit panel",
+   "creator": "Patrick Robert Doyle",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/csDVMvtsS50",
+   "size": [
+    1800,
+    2400
+   ]
+  },
+  {
+   "file": "tee.jpg",
+   "title": "Black T-shirt",
+   "creator": "Luis Quintero",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/3qqiMT2LdR8",
+   "size": [
+    2400,
+    1600
+   ]
+  },
+  {
+   "file": "cap.jpg",
+   "title": "Black cap on a window sill",
+   "creator": "Giorgio Trovato",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/a6PIHHL7d4I",
+   "size": [
+    2400,
+    1600
+   ]
+  },
+  {
+   "file": "tote.jpg",
+   "title": "Black tote bag held against a white wall",
+   "creator": "He's Her Lobster",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/9b6UhV4nLZs",
+   "size": [
+    1600,
+    2400
+   ]
+  },
+  {
+   "file": "cards.jpg",
+   "title": "Two blank cards on leaves",
+   "creator": "Asep Rendi",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/Ac6_r6ZZZcI",
+   "size": [
+    2400,
+    1600
+   ]
+  },
+  {
+   "file": "blade_sign.jpg",
+   "title": "Blank hanging shop sign",
+   "creator": "Farhad Ibrahimzade",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/vcXLCpRhtD4",
+   "size": [
+    1920,
+    2400
+   ]
+  }
+ ]
+}
