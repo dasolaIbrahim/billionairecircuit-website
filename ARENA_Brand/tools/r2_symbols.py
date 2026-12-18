@@ -93,11 +93,11 @@ def centre_light():
     sc = 22 / (wy1 - wy0)
     word = shift(word, 58 - wx0 * sc, 24 + (wy1 - wy0) * sc / 2 - wy1 * sc, sc)
     save(os.path.join(out, "lockup.svg"), [(ring, T.NIGHT), (spot, T.LIVE), (word, T.BLACK)])
-    # 7.2 Solid: the pitch's centre seen as a disc, with the centre circle and halfway line carved as painted lines
+    # 7.2 Solid (inner band thickened to match the outer, 5.6 each, for balance): the pitch's centre seen as a disc, with the centre circle and halfway line carved as painted lines
     disc = A.build_shapes([{"shape": "circle", "cx": 24, "cy": 24, "r": 22},
-                           {"shape": "ring", "cx": 24, "cy": 24, "r": 13.5, "width": 3.6, "op": "cut"},
+                           {"shape": "ring", "cx": 24, "cy": 24, "r": 14.6, "width": 3.6, "op": "cut"},
                            {"shape": "rect", "x": 22.2, "y": 0, "w": 3.6, "h": 48, "op": "cut"},
-                           {"shape": "circle", "cx": 24, "cy": 24, "r": 7.4, "op": "cut"}], 48)
+                           {"shape": "circle", "cx": 24, "cy": 24, "r": 7.2, "op": "cut"}], 48)
     spot2 = A.build_shapes([{"shape": "circle", "cx": 24, "cy": 24, "r": 5}], 48)
     save(os.path.join(out, "solid_mark_black.svg"), [(disc, T.BLACK), (spot2, T.BLACK)])
     save(os.path.join(out, "solid_mark_colour.svg"), [(disc, T.NIGHT), (spot2, T.LIVE)])
