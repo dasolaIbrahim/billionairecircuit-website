@@ -1,0 +1,23 @@
+:root {
+  /* ARENA is dark first: Black is the default ground */
+  --arena-black: #0A0B0A;
+  --arena-night: #0F3B2B;
+  --arena-pitch: #1F9D63;
+  --arena-live: #22E27A;
+  --arena-chalk: #F3F1EA;
+  --arena-mint: #DDEFE4;
+  --arena-stone: #8A918D;
+  --arena-status-live: #22E27A;
+  --arena-status-available: #1F9D63;
+  --arena-status-booked: #1F9D63;
+  --arena-status-full: #F5A524;
+  --arena-status-ask: #8A918D;
+  --arena-status-closed: #E5484D;
+  --arena-font-display: "Archivo", system-ui, sans-serif; /* wght 800, wdth 125, uppercase */
+  --arena-font-text: "Inter Tight", system-ui, sans-serif;
+  --arena-radius-tile: 16px;
+  --arena-radius-panel: 24px;
+  --arena-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --arena-pulse: 2000ms;
+}
+.arena-display { font-family: var(--arena-font-display); font-weight: 800; font-stretch: 125%; text-transform: uppercase; letter-spacing: -0.005em; }

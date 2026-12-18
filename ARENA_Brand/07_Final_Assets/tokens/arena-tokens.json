@@ -1,0 +1,61 @@
+{
+ "colour": {
+  "black": "#0A0B0A",
+  "night": "#0F3B2B",
+  "pitch": "#1F9D63",
+  "live": "#22E27A",
+  "chalk": "#F3F1EA",
+  "mint": "#DDEFE4",
+  "stone": "#8A918D"
+ },
+ "status": {
+  "live": "#22E27A",
+  "available": "#1F9D63",
+  "booked": "#1F9D63",
+  "full": "#F5A524",
+  "ask": "#8A918D",
+  "closed": "#E5484D"
+ },
+ "type": {
+  "display": {
+   "family": "Archivo",
+   "weight": 800,
+   "width": 125,
+   "case": "uppercase",
+   "tracking_em": -0.005
+  },
+  "text": {
+   "family": "Inter Tight",
+   "weights": [
+    400,
+    500,
+    600
+   ]
+  },
+  "scale_px": [
+   14,
+   17,
+   20,
+   24,
+   40,
+   56
+  ]
+ },
+ "radius_px": {
+  "thumbnail": 8,
+  "tile": 16,
+  "panel": 24,
+  "poster_frame_at_1200": 36,
+  "pill": "half the height"
+ },
+ "motion": {
+  "live_pulse_period_ms": 2000,
+  "ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+  "durations_ms": [
+   150,
+   250,
+   400
+  ]
+ },
+ "base": "dark"
+}
