@@ -4,8 +4,8 @@
  "lang": "en-us",
  "sampleRate": 24000,
  "words": {
-  "hero": 61,
-  "cut15": 23
+  "hero": 65,
+  "cut15": 33
  },
  "cuts": {
   "hero": [
@@ -13,29 +13,25 @@
    "find",
    "who",
    "book",
-   "booked",
    "play",
-   "win",
    "share",
    "end"
   ],
   "cut15": [
-   "hook15",
+   "hook",
    "find15",
-   "book15",
-   "booked",
-   "play",
-   "end15"
+   "book",
+   "end"
   ]
  },
  "lines": [
   {
    "id": "hook",
-   "text": "Game tonight? There's one near you.",
+   "text": "Want a game tonight? There's one near you.",
    "speed": 1.0,
-   "phonemes": "ɡˈeɪm tənˈaɪt? ðɛɹz wˈʌn nˈɪɹ juː.",
-   "seconds": 1.47,
-   "frames": 45
+   "phonemes": "wˈɔnt ɐ ɡˈeɪm tənˈaɪt? ðɛɹz wˈʌn nˈɪɹ juː.",
+   "seconds": 1.886,
+   "frames": 57
   },
   {
    "id": "find",
@@ -55,35 +51,19 @@
   },
   {
    "id": "book",
-   "text": "Book your slot. Seven PM, three thousand naira.",
+   "text": "Book the seven PM slot for three thousand naira, and you're in.",
    "speed": 1.0,
-   "phonemes": "bˈʊk jʊɹ slˈɑːt. sˈɛvən pˌiːˈɛm, θɹˈiː θˈaʊzənd nˈaɪɹə.",
-   "seconds": 2.704,
-   "frames": 82
-  },
-  {
-   "id": "booked",
-   "text": "You're in.",
-   "speed": 1.0,
-   "phonemes": "jʊɹ ˈɪn.",
-   "seconds": 0.523,
-   "frames": 16
+   "phonemes": "bˈʊk ðə sˈɛvən pˌiːˈɛm slˈɑːt fɔːɹ θɹˈiː θˈaʊzənd nˈaɪɹə, ænd jʊɹ ˈɪn.",
+   "seconds": 3.583,
+   "frames": 108
   },
   {
    "id": "play",
-   "text": "Now go and play.",
+   "text": "Now go and play, and the winner stays on.",
    "speed": 1.0,
-   "phonemes": "nˈaʊ ɡˌoʊ ænd plˈeɪ.",
-   "seconds": 0.876,
-   "frames": 27
-  },
-  {
-   "id": "win",
-   "text": "Winner stays on.",
-   "speed": 1.0,
-   "phonemes": "wˈɪnɚ stˈeɪz ˈɔn.",
-   "seconds": 0.873,
-   "frames": 27
+   "phonemes": "nˈaʊ ɡˌoʊ ænd plˈeɪ, ænd ðə wˈɪnɚ stˈeɪz ˈɔn.",
+   "seconds": 1.917,
+   "frames": 58
   },
   {
    "id": "share",
@@ -95,43 +75,19 @@
   },
   {
    "id": "end",
-   "text": "ARENA. Get the app. Launching in Lagos.",
-   "speed": 1.08,
-   "phonemes": "ɚɹˈiːnə. ɡɛt ðɪ ˈæp. lˈɑːntʃɪŋ ɪn lˈeɪɡɑːs.",
-   "seconds": 1.966,
-   "frames": 59
-  },
-  {
-   "id": "hook15",
-   "text": "Game tonight?",
+   "text": "ARENA is launching in Lagos.",
    "speed": 1.0,
-   "phonemes": "ɡˈeɪm tənˈaɪt?",
-   "seconds": 0.79,
-   "frames": 24
+   "phonemes": "ɚɹˈiːnə ɪz lˈɑːntʃɪŋ ɪn lˈeɪɡɑːs.",
+   "seconds": 1.55,
+   "frames": 47
   },
   {
    "id": "find15",
-   "text": "Find a court near you.",
+   "text": "Open ARENA and find a court close by.",
    "speed": 1.0,
-   "phonemes": "fˈaɪnd ɐ kˈɔːɹt nˈɪɹ juː.",
-   "seconds": 1.008,
-   "frames": 31
-  },
-  {
-   "id": "book15",
-   "text": "Book seven PM, three thousand naira.",
-   "speed": 1.0,
-   "phonemes": "bˈʊk sˈɛvən pˌiːˈɛm, θɹˈiː θˈaʊzənd nˈaɪɹə.",
-   "seconds": 2.075,
-   "frames": 63
-  },
-  {
-   "id": "end15",
-   "text": "ARENA. Launching in Lagos.",
-   "speed": 1.0,
-   "phonemes": "ɚɹˈiːnə. lˈɑːntʃɪŋ ɪn lˈeɪɡɑːs.",
-   "seconds": 1.528,
-   "frames": 46
+   "phonemes": "ˈoʊpən ɚɹˈiːnə ænd fˈaɪnd ɐ kˈɔːɹt klˈoʊs bˈaɪ.",
+   "seconds": 2.213,
+   "frames": 67
   }
  ]
 }

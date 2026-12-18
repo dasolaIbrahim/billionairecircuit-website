@@ -66,7 +66,9 @@ def files():
         if x.shape[1] > l['frames'] * SPF:
             bad.append(f"{l['id']} longer than its Sequence")
     gaps = [lines[i + 1]['at'] - (l['at'] + l['frames']) for i, l in enumerate(lines[:-1])]
-    check('Voice lines fit their beats', not bad, '; '.join(bad) or f'smallest gap {min(gaps)} f', 'no overlap, none past its scene')
+    if min(gaps) < 20:
+        bad.append(f'smallest gap {min(gaps)} f')
+    check('Voice lines fit their beats', not bad, '; '.join(bad) or f'smallest gap {min(gaps)} f', 'gaps of 20 f or more, none past its scene')
     end = lines[-1]['at'] + lines[-1]['frames']
     check('Last line ends before the button', end <= T['BUTTON'], f"ends f {end}, button f {T['BUTTON']}", '≤ button')
 
@@ -83,8 +85,8 @@ def files():
         lv = 10 * np.log10(np.mean(vs ** 2, axis=1) + 1e-12); lb = 10 * np.log10(np.mean(bs ** 2, axis=1) + 1e-12)
         speaking = lv > lv.max() - 20
         worst10.append(np.percentile((lv - lb)[speaking], 10))
-    lo = min(per)
-    check('Voice over music, per line', lo[0] >= 12, f'lowest {lo[0]:.1f} dB ({lo[1]}), median {np.median([p[0] for p in per]):.1f} dB', '≥ 12 dB in 300 Hz–4 kHz')
+    lo, med = min(per), float(np.median([p[0] for p in per]))
+    check('Voice over music, per line', lo[0] >= 16 and med >= 21, f'lowest {lo[0]:.1f} dB ({lo[1]}), median {med:.1f} dB', 'median ≥ 21, lowest ≥ 16 dB in 300 Hz–4 kHz (explainer 04)')
     check('Voice over music, worst moments', min(worst10) >= 6, f'10th percentile of 50 ms windows: {min(worst10):.1f} dB at worst', '≥ 6 dB')
 
     # The duck, measured on the music stem: the music in the 300 ms before each line against its first 300 ms ducked.

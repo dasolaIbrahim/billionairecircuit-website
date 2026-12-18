@@ -51,7 +51,8 @@ OUT, PUB = P['out'], P['pub']
 DUCK_DB = -9.0
 VO_LUFS = -16.0  # each line, before the master
 VO_PLR = 9.5  # each line's true peak this far over its loudness
-GROOVE_LUFS = -22.5  # the music unducked, 6.5 LU under the voice; under the voice it sits 15.5 LU down
+GROOVE_LUFS = -25.0  # the music unducked, 9 LU under the voice; under the voice it sits 18 LU down (the voice over the bed
+                     # as in explainer 04: median 21 dB or more in the speech band)
 TARGET_LUFS = -14.0
 CEILING = -2.5  # dBTP in the files; AAC in the MP4 adds up to about 1.3 dB
 
@@ -416,7 +417,8 @@ def sfx(sound, idx):
     raise ValueError(sound)
 
 
-DUCKED_SFX = {'whoosh', 'crowd', 'swipe'}  # ambience ducks with the music; taps and chimes stay on top
+DUCKED_SFX = {'whoosh', 'crowd', 'swipe'}  # ambience ducks with the music
+SFX_DUCK = 5 / 9  # taps, pins, chimes and pops stay on top, but dip 5 dB under a line so the voice stays clear
 
 
 # ---------------------------------------------------------------- the voice
@@ -460,7 +462,7 @@ def main():
     # at the groove's, so the last hit lands as hard as a downbeat and no harder.
     k = lin(GROOVE_LUFS - loudness(groove))
     groove, kick_stem = groove * k, kick_stem * k
-    groove = compress(groove, true_peak_db(groove) - 8, 2.5, 0.006, 0.15)
+    groove = compress(groove, true_peak_db(groove) - 7, 2.0, 0.008, 0.2)  # held in as lightly as explainer 04's cue
     k = lin(GROOVE_LUFS - loudness(groove))
     groove, kick_stem = groove * k, kick_stem * k
     button = button * lin(true_peak_db(groove) + 1 - true_peak_db(button))
@@ -480,10 +482,9 @@ def main():
         x, level = sfx(cue['sound'], idx)
         x = stereo(x)
         x = x * lin(level) / np.abs(x).max()
-        if cue['sound'] in DUCKED_SFX:
-            s0 = cue['at'] * SPF
-            d = duck[max(0, s0): s0 + x.shape[1]]
-            x = x[:, : len(d)] * d
+        s0 = cue['at'] * SPF
+        d = duck[max(0, s0): s0 + x.shape[1]]
+        x = x[:, : len(d)] * (d if cue['sound'] in DUCKED_SFX else d ** SFX_DUCK)
         fx.append({**cue, 'x': x})
         place(sfx_bus, x, cue['at'] * SPF)
 

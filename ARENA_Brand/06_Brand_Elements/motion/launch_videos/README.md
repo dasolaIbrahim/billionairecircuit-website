@@ -35,17 +35,22 @@ The hero video is 26 s long, at 112.5 BPM (16 frames a beat). Every cut lands on
 
 | Time | Scene | What you see | Voice |
 |---|---|---|---|
-| 0–3.2 s | Game tonight? | A full-bleed night-court photo, pushing in slowly. Notification: "Yaba Court is live. 8 playing, 2 slots left at 7 pm" | "Game tonight? There's one near you." |
+| 0–3.2 s | Game tonight? | A full-bleed night-court photo, pushing in slowly. Notification: "Yaba Court is live. 8 playing, 2 slots left at 7 pm" | "Want a game tonight? There's one near you." |
 | 3.2–7.5 s | Find a court near you | A phone rises with a map of Yaba. Live Pin markers drop in with their status badges, then Yaba Court's card opens | "Open ARENA and find a court close by, right there on the map." |
 | 7.5–11.7 s | See who's playing | Yaba Court with photo avatars, a player card ("Live · on court"), 14 games near you, and the rest of Lagos tonight (available, full, ask, closed) | "See who's already playing, and how many slots are left." |
-| 11.7–16 s | Book your slot | Pick 7 pm, tap "Book 7 pm · ₦3,000". The button turns to "Booked for 7 pm" and a "You're in" toast drops | "Book your slot. Seven PM, three thousand naira." / "You're in." |
-| 16–19.2 s | Then go play | A full-bleed action photo with "Live · 10 playing". Bibs v Skins goes from 3–3 to 4–3 | "Now go and play." / "Winner stays on." |
+| 11.7–16 s | Book your slot | Pick 7 pm, tap "Book 7 pm · ₦3,000". The button turns to "Booked for 7 pm" and a "You're in" toast drops | "Book the seven PM slot for three thousand naira, and you're in." |
+| 16–19.2 s | Then go play | A full-bleed action photo with "Live · 10 playing". Bibs v Skins goes from 3–3 to 4–3 | "Now go and play, and the winner stays on." |
 | 19.2–22.4 s | Share the game | A phone photo. The share card reads "Final 7–5, Bibs win at Yaba Court", and friends join | "Then drop the score in the group chat." |
-| 22.4–26 s | End card | The ARENA lockup, "Find a game near you", "Get the app", "Launching in Lagos" | "ARENA. Get the app. Launching in Lagos." |
+| 22.4–26 s | End card | The ARENA lockup, "Find a game near you", "Get the app", "Launching in Lagos" | "ARENA is launching in Lagos." |
 
-The 15 s cut runs hook, find, book, play and end (0–2.1, 2.1–5.3, 5.3–9.6, 9.6–11.7 and 11.7–15 s). It uses the
-lines "Game tonight?", "Find a court near you.", "Book seven PM, three thousand naira.", "You're in.",
-"Now go and play." and "ARENA. Launching in Lagos." That is 23 words.
+The 15 s cut runs hook, find, book, play and end (0–2.1, 2.1–5.3, 5.3–9.6, 9.6–11.7 and 11.7–15 s). It has four
+lines: "Want a game tonight? There's one near you.", "Open ARENA and find a court close by.", "Book the seven PM slot
+for three thousand naira, and you're in." and "ARENA is launching in Lagos." That is 33 words. The play beat has no
+voice: the crowd and "Then go play" on screen carry it.
+
+Every line is a whole spoken sentence, at least 20 frames (0.67 s) from the next, as in explainer 04. Kokoro reads a
+full sentence with a natural rise and fall; the clipped fragments the reels had before ("You're in.", "Winner stays
+on.") came out flat and sounded synthetic.
 
 ## The launch film (12 s, for X)
 
@@ -130,8 +135,7 @@ curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-fil
 curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
 ```
 
-The voice is `am_puck`, a male US voice, at speed 1.0. The end line runs at 1.08 so it finishes before the music's
-last hit. "Naira" is given as phonemes (nˈaɪɹə), because Kokoro's default says "nerra".
+The voice is `am_puck`, a male US voice, at speed 1.0 on every line. "Naira" is given as phonemes (nˈaɪɹə), because Kokoro's default says "nerra".
 
 The voice was chosen by measurement: `python3 audio/vo/make_vo.py --try ...` renders the script in each voice.
 
@@ -191,11 +195,11 @@ politician, Moshood Abiola…", zainab) comes out at the same length as the auth
 least as well. So, as the user asked, the reels keep the Kokoro voice below. The reel is there to confirm this by
 ear. Nobody has listened to it yet.
 
-Hero script, 61 words:
+Hero script, 65 words:
 
-> Game tonight? There's one near you. / Open ARENA and find a court close by, right there on the map. / See who's
-> already playing, and how many slots are left. / Book your slot. Seven PM, three thousand naira. / You're in. /
-> Now go and play. / Winner stays on. / Then drop the score in the group chat. / ARENA. Get the app. Launching in
+> Want a game tonight? There's one near you. / Open ARENA and find a court close by, right there on the map. / See
+> who's already playing, and how many slots are left. / Book the seven PM slot for three thousand naira, and you're
+> in. / Now go and play, and the winner stays on. / Then drop the score in the group chat. / ARENA is launching in
 > Lagos.
 
 ## Music and sound
@@ -203,7 +207,7 @@ Hero script, 61 words:
 `audio/reel/score.py` makes everything from sines and noise, with no samples:
 
 - The music is an original amapiano groove at 112.5 BPM in F major (Fmaj9, Dm9, Gm9, C13).
-  - A two-beat pickup comes in under "Game tonight?".
+  - A two-beat pickup comes in under "Want a game tonight?".
   - The drop lands on the map with a four-on-the-floor kick, a pitched log drum that slides, claps on 2 and 4, swung
     shaker sixteenths, open hats, congas and electric-piano stabs.
   - From the booking on, the log drum gets busier and a pad comes in.
@@ -218,8 +222,10 @@ Hero script, 61 words:
   - a crowd swell with two whistles on the goal
   - pops as friends join
 - The mix:
-  - The music ducks 9 dB under every line, as do the whooshes, the crowd and the swipe.
-  - Each line is levelled to -16 LUFS.
+  - The music sits at -25 LUFS before the master, held in lightly (2:1), and ducks 9 dB under every line, as do the
+    whooshes, the crowd and the swipe. The taps, pins, chimes and pops stay on top but dip 5 dB under a line.
+  - Each line is levelled to -16 LUFS. That puts the voice as far over the bed as in explainer 04: a median of 21 dB
+    or more in the speech band, and no line under 16 dB.
   - Everything is mastered with one gain curve to -14 LUFS with a -2.5 dBTP ceiling, then split back into the
     files Remotion plays.
 
@@ -239,17 +245,17 @@ The checks were made by measurement only. Nobody listened.
 
 | Check | Hero (26 s) | 15 s cut | Target |
 |---|---|---|---|
-| Loudness in the MP4 (ffmpeg ebur128) | -14.0 LUFS, LRA 2.5 LU | -14.1 LUFS, LRA 2.9 LU | -14 ± 0.5 |
-| True peak in the MP4 (ebur128) | -2.0 dBTP | -2.2 dBTP | ≤ -1 dBTP |
+| Loudness in the MP4 (ffmpeg ebur128) | -14.0 LUFS, LRA 2.7 LU | -14.0 LUFS, LRA 4.6 LU | -14 ± 0.5 |
+| True peak in the MP4 (ebur128) | -2.2 dBTP | -2.3 dBTP | ≤ -1 dBTP |
 | Loudness and true peak of the mix (PCM) | -14.02 LUFS, -2.50 dBTP | -14.02 LUFS, -2.50 dBTP | |
-| Limiter gain reduction | 1.7 dB | 3.2 dB | < 4 dB |
+| Limiter gain reduction | 1.1 dB | 1.4 dB | < 4 dB |
 | Clipped samples | 0 | 0 | 0 |
-| Voice over music, 300 Hz–4 kHz, per line | lowest 15.2 dB, median 19.5 dB | lowest 14.7 dB, median 18.1 dB | ≥ 12 dB |
-| Voice over music, worst 50 ms moments (10th percentile) | 8.2 dB | 7.2 dB | ≥ 6 dB |
-| Duck depth | -9.0 dB on the curve, 9.2 dB measured | -9.0 dB on the curve, 9.8 dB measured | -8 to -10 dB |
-| Voice lines | no overlaps, smallest gap 12 frames, the last ends 4 frames before the button | no overlaps, smallest gap 15 frames | |
+| Voice over music and effects, 300 Hz–4 kHz, per line | lowest 19.9 dB, median 21.6 dB | lowest 19.6 dB, median 22.0 dB | median ≥ 21, lowest ≥ 16 dB (explainer 04: 21.3 and 16.5) |
+| Voice over music, worst 50 ms moments (10th percentile) | 11.5 dB | 11.5 dB | ≥ 6 dB |
+| Duck depth | -9.0 dB on the curve, 9.6 dB measured | -9.0 dB on the curve, 9.4 dB measured | -8 to -10 dB |
+| Voice lines | 7 sentences, smallest gap 22 frames, the last ends 16 frames before the button | 4 sentences, smallest gap 21 frames, the last ends 16 frames before the button | gaps ≥ 20 frames |
 | Kicks on the beat grid | worst 0.6 ms over 40 kicks | worst 0.6 ms over 20 kicks | ≤ 4 ms |
-| Ending | hit 28.7 dB over the break, tail -102 dBFS | hit 22.4 dB, tail -79 dBFS | ≥ 10 dB, < -50 dBFS |
+| Ending | hit 22.5 dB over the break, tail -104 dBFS | hit 23.3 dB, tail -83 dBFS | ≥ 10 dB, < -50 dBFS |
 | Frame jumps (master) | 0 unplanned, 6 planned cuts | 0 unplanned, 4 planned cuts | 0 |
 | Motion (master) | 83% of frames, 2.53% of pixels, no still second | 82% of frames, 2.99% of pixels, no still second | ≥ 40%, ≥ 1% |
 | Streams (ffprobe) | H.264 1080x1920 30 fps and AAC 48 kHz stereo, 26.0 s | the same, 15.0 s | |

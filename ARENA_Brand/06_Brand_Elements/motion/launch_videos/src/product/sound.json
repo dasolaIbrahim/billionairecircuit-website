@@ -9,10 +9,10 @@
  "vo": [
   {
    "id": "hook",
-   "text": "Game tonight? There's one near you.",
+   "text": "Want a game tonight? There's one near you.",
    "file": "arena/sound/hero/vo/hook.wav",
    "at": 6,
-   "frames": 45
+   "frames": 57
   },
   {
    "id": "find",
@@ -30,31 +30,17 @@
   },
   {
    "id": "book",
-   "text": "Book your slot. Seven PM, three thousand naira.",
+   "text": "Book the seven PM slot for three thousand naira, and you're in.",
    "file": "arena/sound/hero/vo/book.wav",
    "at": 358,
-   "frames": 82
-  },
-  {
-   "id": "booked",
-   "text": "You're in.",
-   "file": "arena/sound/hero/vo/booked.wav",
-   "at": 452,
-   "frames": 16
+   "frames": 108
   },
   {
    "id": "play",
-   "text": "Now go and play.",
+   "text": "Now go and play, and the winner stays on.",
    "file": "arena/sound/hero/vo/play.wav",
-   "at": 486,
-   "frames": 27
-  },
-  {
-   "id": "win",
-   "text": "Winner stays on.",
-   "file": "arena/sound/hero/vo/win.wav",
-   "at": 532,
-   "frames": 27
+   "at": 488,
+   "frames": 58
   },
   {
    "id": "share",
@@ -65,10 +51,10 @@
   },
   {
    "id": "end",
-   "text": "ARENA. Get the app. Launching in Lagos.",
+   "text": "ARENA is launching in Lagos.",
    "file": "arena/sound/hero/vo/end.wav",
    "at": 673,
-   "frames": 59
+   "frames": 47
   }
  ],
  "sfx": [

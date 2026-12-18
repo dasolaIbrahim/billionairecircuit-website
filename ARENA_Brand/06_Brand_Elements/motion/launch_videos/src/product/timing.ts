@@ -36,7 +36,7 @@ export const SCENES = {
 
 export const CUTS = [SCENES.find[0], SCENES.who[0], SCENES.book[0], SCENES.play[0], SCENES.share[0], SCENES.end[0]];
 
-// Hook: the notification drops in once "Game tonight? There's one near you" is said.
+// Hook: the notification drops in as the voice says "There's one near you".
 export const NOTIFY_AT = b(3.5);
 // Find: the phone rises, pins drop, the sheet opens on Yaba Court.
 export const PHONE_AT = SCENES.find[0];
@@ -48,22 +48,20 @@ export const CARDS_AT = SCENES.who[0] + 6;
 export const PICK_AT = b(24);
 export const TAP_AT = b(27.5);
 export const TOAST_AT = TAP_AT + 12;
-// Play: the score ticks over after "Now go and play"; "Winner stays on" follows the crowd.
+// Play: the score ticks over as the voice says "and the winner stays on".
 export const GOAL_AT = b(32.5);
 // Share: friends gather round the result.
 export const FRIENDS_AT = SCENES.share[0] + 14;
 export const INFO_AT = END + 12;
 
 /** Where each voice-over line starts (audio/vo/vo.json has the lines and their lengths; audio/reel/check.py checks
- * that none overlaps the next or runs past its scene). */
+ * that none overlaps the next or runs past its scene). One whole sentence a beat, at least 20 frames apart. */
 export const VO: {id: string; at: number}[] = [
   {id: 'hook', at: 6},
   {id: 'find', at: SCENES.find[0] + 8},
   {id: 'who', at: SCENES.who[0] + 8},
   {id: 'book', at: SCENES.book[0] + 6},
-  {id: 'booked', at: TOAST_AT},
-  {id: 'play', at: SCENES.play[0] + 6},
-  {id: 'win', at: GOAL_AT + 12},
+  {id: 'play', at: SCENES.play[0] + 8},
   {id: 'share', at: SCENES.share[0] + 8},
   {id: 'end', at: END + 1},
 ];

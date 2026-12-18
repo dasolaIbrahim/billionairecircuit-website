@@ -32,7 +32,7 @@ export const PHONE_AT = SCENES.find[0];
 export const PINS_AT = SCENES.find[0] + 18;
 export const SHEET_AT = SCENES.find[0] + 56;
 export const PICK_AT = SCENES.book[0] + 22;
-export const TAP_AT = SCENES.book[0] + 72;
+export const TAP_AT = SCENES.book[0] + 80; // Book is tapped as the voice says "naira", the toast lands on "you're in"
 export const TOAST_AT = TAP_AT + 12;
 export const GOAL_AT = SCENES.play[0] + 36;
 export const INFO_AT = END + 12;
@@ -40,13 +40,13 @@ export const INFO_AT = END + 12;
 export const CARDS_AT = -1;
 export const FRIENDS_AT = -1;
 
+/** Four whole sentences, at least 20 frames apart: the hero's hook, book and end lines and a shorter find. The play
+ * beat has no voice; the crowd and "Then go play" on screen carry it. */
 export const VO: {id: string; at: number}[] = [
-  {id: 'hook15', at: 4},
-  {id: 'find15', at: SCENES.find[0] + 6},
-  {id: 'book15', at: SCENES.book[0] + 6},
-  {id: 'booked', at: TOAST_AT},
-  {id: 'play', at: SCENES.play[0] + 4},
-  {id: 'end15', at: END + 1},
+  {id: 'hook', at: 4},
+  {id: 'find15', at: SCENES.find[0] + 18},
+  {id: 'book', at: SCENES.book[0] + 10},
+  {id: 'end', at: END + 1},
 ];
 
 export const SFX: {name: string; sound: string; at: number}[] = [

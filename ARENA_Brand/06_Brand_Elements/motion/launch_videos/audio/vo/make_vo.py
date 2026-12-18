@@ -36,30 +36,27 @@ VOICE = 'am_puck'
 SPEED = 1.0
 LANG = 'en-us'
 
-# One line per beat. `id` is what timing.ts (the 26 s reel) and timing15.ts (the 15 s cut) place.
+# One line per beat, each a whole spoken sentence: Kokoro reads a full sentence with natural rise and fall, where a
+# clipped two- or three-word fragment ("You're in.") comes out flat and robotic. `id` is what timing.ts (the 26 s reel)
+# and timing15.ts (the 15 s cut) place; the cut reuses the hero's hook, book and end lines.
 SCRIPT = [
-    ('hook', "Game tonight? There's one near you."),
+    ('hook', "Want a game tonight? There's one near you."),
     ('find', "Open ARENA and find a court close by, right there on the map."),
     ('who', "See who's already playing, and how many slots are left."),
-    ('book', "Book your slot. Seven PM, three thousand naira."),
-    ('booked', "You're in."),
-    ('play', "Now go and play."),
-    ('win', "Winner stays on."),
+    ('book', "Book the seven PM slot for three thousand naira, and you're in."),
+    ('play', "Now go and play, and the winner stays on."),
     ('share', "Then drop the score in the group chat."),
-    ('end', "ARENA. Get the app. Launching in Lagos."),
-    # The 15 s cut's own lines (it reuses "You're in." and "Now go and play.").
-    ('hook15', "Game tonight?"),
-    ('find15', "Find a court near you."),
-    ('book15', "Book seven PM, three thousand naira."),
-    ('end15', "ARENA. Launching in Lagos."),
+    ('end', "ARENA is launching in Lagos."),
+    # The 15 s cut's own line.
+    ('find15', "Open ARENA and find a court close by."),
 ]
 CUTS = {
-    'hero': ['hook', 'find', 'who', 'book', 'booked', 'play', 'win', 'share', 'end'],  # 61 words
-    'cut15': ['hook15', 'find15', 'book15', 'booked', 'play', 'end15'],  # 23 words
+    'hero': ['hook', 'find', 'who', 'book', 'play', 'share', 'end'],  # 65 words
+    'cut15': ['hook', 'find15', 'book', 'end'],  # 33 words
 }
 
-# A touch faster where a line has to fit its beat: the end line finishes before the music's last hit.
-SPEEDS = {'end': 1.08}
+# Every line at the voice's own pace (no line is sped up to fit).
+SPEEDS = {}
 
 # Words the phonemiser gets wrong for Lagos. Naira is said NYE-ra there; espeak says NAIR-a.
 LEXICON = {'nˈɛɹə': 'nˈaɪɹə'}
