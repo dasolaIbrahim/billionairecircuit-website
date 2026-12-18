@@ -5,7 +5,7 @@ import {useThemeFonts} from '../../kit/fonts';
 import {bezier, LINEAR, ramp, Sampled, scramble} from '../../kit/motion';
 import {minJerk} from '../../kit/pointer';
 import {Badge, springPos, type Status} from '../../arena/parts';
-import {THEME, TEXT, WIDE} from '../../explainer/video';
+import {nr, THEME, TEXT, WIDE} from './type';
 import {PhotoFrame, PHOTOS} from '../../product/photos';
 import {AppIcon, K, Lockup} from './brand';
 import {
@@ -47,20 +47,20 @@ const pressAt = (f: number, at: number) => {
 
 /** Display captions in capitals, fixed to the frame above the phone. Each word rises into place, 2 frames apart; the
  * caption cuts out with the field. `mark` puts a numbered tap mark before the first line. */
-function Cap({lines, from, f, size = 96, y = 296, mark}: {lines: string[]; from: number; f: number; size?: number; y?: number; mark?: number}) {
+function Cap({lines, from, f, size = 116, y = 280, mark}: {lines: string[]; from: number; f: number; size?: number; y?: number; mark?: number}) {
   if (f < from - 1) return null;
   const sig = onSignal(f);
   const ink = sig ? K.black : K.chalk;
   let n = mark ? 1 : 0;
   const d = size * 0.92;
   return (
-    <div style={{position: 'absolute', left: M, top: y, color: ink, fontSize: size, lineHeight: 1.02, ...WIDE}}>
+    <div style={{position: 'absolute', left: M, top: y, color: ink, fontSize: size, lineHeight: 0.94, ...WIDE}}>
       {lines.map((line, li) => (
         <div key={li} style={{whiteSpace: 'nowrap', display: 'flex', alignItems: 'center'}}>
           {li === 0 && mark && (
             <span style={{display: 'inline-flex', width: d, height: d, marginRight: size * 0.24, borderRadius: '50%', alignItems: 'center', justifyContent: 'center',
               background: sig ? K.black : K.signal, color: sig ? K.signal : K.black, fontSize: size * 0.6, ...pop(f, from, 0.4)}}>
-              <span style={{transform: `translateY(${size * 0.02}px)`}}>{mark}</span>
+              <span style={{transform: `translateY(${size * 0.01}px)`}}>{mark}</span>
             </span>
           )}
           {line.split(' ').map((w, wi) => {
@@ -68,7 +68,7 @@ function Cap({lines, from, f, size = 96, y = 296, mark}: {lines: string[]; from:
             const p = ramp(f, [a, a + 12], [0, 1], settle);
             return (
               <span key={wi} style={{display: 'inline-block', marginRight: '0.26em', opacity: ramp(f, [a, a + 4], [0, 1], LINEAR),
-                transform: `translateY(${(1 - p) * size * 0.45}px)`}}>{w}</span>
+                transform: `translateY(${(1 - p) * size * 0.45}px)`}}>{nr(w, 800)}</span>
             );
           })}
         </div>
@@ -89,7 +89,7 @@ function Captions({f}: {f: number}) {
       {within(S.court[0], SPLIT_AT) && <Cap f={f} from={S.court[0]} lines={['SPLIT IT', '10 WAYS']}/>}
       {within(SPLIT_AT, PAY_CAPTION) && <Cap f={f} from={SPLIT_AT} lines={['₦3,000', 'EACH']}/>}
       {within(PAY_CAPTION, S.court[1]) && <Cap f={f} from={PAY_CAPTION} mark={3} lines={['TAP TO', 'PAY']}/>}
-      {within(S.booked[0], S.booked[1]) && <Cap f={f} from={S.booked[0] + 2} size={168} y={290} lines={['BOOKED']}/>}
+      {within(S.booked[0], S.booked[1]) && <Cap f={f} from={S.booked[0] + 2} size={196} y={276} lines={['BOOKED']}/>}
       {within(S.remind[0], S.remind[1]) && <Cap f={f} from={S.remind[0]} lines={['AN HOUR', 'TO KICKOFF']}/>}
     </>
   );
@@ -98,7 +98,7 @@ function Captions({f}: {f: number}) {
 // ---------------------------------------------------------------- the hook
 
 const HOOK_LINES = [['3', 'TAPS'], ['TO', 'BOOK'], ['A', 'COURT']];
-const HOOK_SIZE = 144;
+const HOOK_SIZE = 176;
 
 function Hook({f}: {f: number}) {
   if (f >= SCENES.hook[1]) return null;
@@ -107,7 +107,7 @@ function Hook({f}: {f: number}) {
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformOrigin: `${M}px 300px`, transform: `scale(${push})`}}>
-        <div style={{position: 'absolute', left: M, top: 280, color: K.black, fontSize: HOOK_SIZE, lineHeight: 1.0, ...WIDE}}>
+        <div style={{position: 'absolute', left: M, top: 276, color: K.black, fontSize: HOOK_SIZE, lineHeight: 0.94, ...WIDE}}>
           {HOOK_LINES.map((line, li) => (
             <div key={li} style={{whiteSpace: 'nowrap'}}>
               {line.map((w, wi) => {
@@ -123,14 +123,14 @@ function Hook({f}: {f: number}) {
         </div>
         {/* The three taps, one a beat. */}
         {HOOK_DOTS.map((t, i) => {
-          const s = 116, x = M + i * (s + 32), y = 784;
+          const s = 116, x = M + i * (s + 32), y = 812;
           const ring = ramp(f, [t, t + 18], [0, 1], LINEAR);
           return (
             <div key={i} style={{position: 'absolute', left: x, top: y, width: s, height: s}}>
               {f >= t && ring < 1 && <div style={{position: 'absolute', inset: 0, borderRadius: '50%', border: `6px solid ${K.black}`, boxSizing: 'border-box',
                 opacity: 0.7 * (1 - ring), transform: `scale(${1 + 0.7 * ramp(f, [t, t + 18], [0, 1], settle)})`}}/>}
               <div style={{position: 'absolute', inset: 0, borderRadius: '50%', background: K.black, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                color: K.signal, fontSize: 64, ...WIDE, ...pop(f, t, 0.5)}}>
+                color: K.signal, fontSize: 68, ...WIDE, ...pop(f, t, 0.5)}}>
                 <span style={{transform: 'translateY(2px)'}}>{i + 1}</span>
               </div>
             </div>
@@ -169,7 +169,7 @@ function Phone({y, children}: {y: number; children: ReactNode}) {
   );
 }
 
-const ui = (size: number, weight = 400, color: string = K.chalk): React.CSSProperties => ({fontFamily: TEXT, fontSize: size, fontWeight: weight, color, lineHeight: 1.2});
+const ui = (size: number, weight = 400, color: string = K.chalk): React.CSSProperties => ({fontFamily: TEXT, fontSize: Math.round(size * 0.92), fontWeight: weight, color, lineHeight: 1.2, letterSpacing: '-0.01em'});
 
 function StatusBar({time = '5:48', ink = K.chalk}: {time?: string; ink?: string}) {
   return <div style={{position: 'absolute', left: 64, top: 32, ...ui(28, 600, ink)}}>{time}</div>;
@@ -224,7 +224,7 @@ function HomeScreen({f}: {f: number}) {
             boxShadow: `inset 0 0 0 2px ${K.hair}`, transform: `scale(${1 - 0.04 * (i === 0 ? press : 0)})`}}>
             <div style={{position: 'absolute', inset: 0, background: K.signal, opacity: on}}/>
             <div style={{position: 'absolute', left: 28, top: 30, ...ui(36, 600, on > 0.5 ? K.black : K.chalk)}}>{s.name}</div>
-            <div style={{position: 'absolute', left: 28, top: 84, ...ui(24, 400, on > 0.5 ? 'rgba(10,11,10,0.72)' : K.muted)}}>{s.sub}</div>
+            <div style={{position: 'absolute', left: 28, top: 84, ...ui(24, 400, on > 0.5 ? 'rgba(10,11,10,0.72)' : K.muted)}}>{nr(s.sub, 400)}</div>
           </div>
         );
       })}
@@ -278,7 +278,7 @@ function ListScreen({f}: {f: number}) {
         return (
           <div key={r.name} style={{position: 'absolute', left: CARD.x, top: rowTop(i), width: CARD.w, height: h, borderRadius: 32, background: K.card, ...rise(f, t, 48)}}>
             <div style={{position: 'absolute', left: 28, top: 26, ...ui(36, 600)}}>{r.name}</div>
-            <div style={{position: 'absolute', left: 28, top: 74, ...ui(24, 400, K.muted)}}>{r.sub}</div>
+            <div style={{position: 'absolute', left: 28, top: 74, ...ui(24, 400, K.muted)}}>{nr(r.sub, 400)}</div>
             <div style={{position: 'absolute', right: 24, top: 26}}><Pill status={r.st} detail={i === 0 ? undefined : r.detail} size={24}/></div>
             {r.slots && r.slots.map((s, j) => {
               const taken = j === 0;
@@ -341,7 +341,7 @@ function CourtScreen({f}: {f: number}) {
         </div>
         {/* The split. */}
         <div style={{position: 'absolute', left: 28, top: SPLIT.y, width: SW - 56, height: SPLIT.h, borderRadius: 36, background: K.card, padding: '30px 32px', boxSizing: 'border-box'}}>
-          <div style={{display: 'flex', justifyContent: 'space-between', ...ui(28, 400, K.muted)}}><span>Court, 1 hour</span><span style={{color: K.chalk, fontWeight: 600}}>₦30,000</span></div>
+          <div style={{display: 'flex', justifyContent: 'space-between', ...ui(28, 400, K.muted)}}><span>Court, 1 hour</span><span style={{color: K.chalk, fontWeight: 600}}>{nr('₦30,000')}</span></div>
           <div style={{...ui(28, 400, K.muted), marginTop: 22}}>Split 10 ways</div>
           <div style={{display: 'flex', justifyContent: 'space-between', marginTop: 16}}>
             {PLAYERS.map((p, i) => (
@@ -352,16 +352,19 @@ function CourtScreen({f}: {f: number}) {
           <div style={{height: 2, background: K.hair, margin: '26px 0 18px'}}/>
           <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
             <span style={ui(34, 600)}>You pay</span>
-            <span style={{...ui(64, 600, K.signal), fontVariantNumeric: 'tabular-nums', opacity: share, letterSpacing: '-0.01em'}}>{scramble(f, SPLIT_AT - 10, '₦3,000', 10)}</span>
+            <span style={{...ui(64, 600, K.signal), fontVariantNumeric: 'tabular-nums', opacity: share, letterSpacing: '-0.01em'}}>{nr('₦' + scramble(f, SPLIT_AT - 10, '3,000', 10))}</span>
           </div>
         </div>
         {/* Pay. */}
         <div style={{position: 'absolute', left: 40, width: SW - 80, top: PAY.y, height: PAY.h, borderRadius: PAY.h / 2, background: K.signal, display: 'flex', alignItems: 'center',
-          justifyContent: 'center', transform: `scale(${1 - 0.04 * press})`, ...ui(36, 600, K.black)}}>Pay ₦3,000</div>
+          justifyContent: 'center', transform: `scale(${1 - 0.04 * press})`, ...ui(36, 600, K.black)}}>{nr('Pay ₦3,000')}</div>
         <div style={{position: 'absolute', left: 0, width: SW, top: PAY.y + PAY.h + 24, textAlign: 'center', ...ui(24, 400, K.muted)}}>The other 9 pay their share by link</div>
       </div>
       {/* The bar under the status bar: the page scrolls under it. */}
-      <div style={{position: 'absolute', left: 0, top: 0, width: SW, height: 92, background: K.night, opacity: ramp(scroll, [60, 120], [0, 1], LINEAR)}}/>
+      {/* Scrolled: the large title collapses into the bar under the status bar. */}
+      <div style={{position: 'absolute', left: -4, top: -6, width: SW + 8, height: 142, background: K.night, borderBottom: `2px solid ${K.hair}`, opacity: ramp(scroll, [60, 120], [0, 1], LINEAR)}}>
+        <div style={{position: 'absolute', left: 4, width: SW, top: 94, textAlign: 'center', ...ui(30, 600), opacity: ramp(scroll, [100, 160], [0, 1], LINEAR)}}>Yaba Five</div>
+      </div>
       <StatusBar/>
     </AbsoluteFill>
   );
@@ -395,7 +398,7 @@ function BookedScreen({f}: {f: number}) {
         {[['Court', 'Yaba Five, 5-a-side'], ['When', 'Thursday, 7 to 8 pm'], ['You paid', '₦3,000'], ['Players', '10']].map(([k, v], i) => (
           <div key={k} style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 73, borderTop: i ? `2px solid ${K.hair}` : 'none'}}>
             <span style={ui(28, 400, K.muted)}>{k}</span>
-            <span style={ui(30, 600, i === 2 ? K.signal : K.chalk)}>{v}</span>
+            <span style={ui(30, 600, i === 2 ? K.signal : K.chalk)}>{nr(v)}</span>
           </div>
         ))}
       </div>
