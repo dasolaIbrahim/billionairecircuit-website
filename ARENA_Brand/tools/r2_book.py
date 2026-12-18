@@ -1,10 +1,11 @@
 """ARENA Logo Book, Round 2: short, explanation-first, green and black, with a summary grid and a voting sheet.
 
-Design system (from the installed skills + the five layout references):
-- 12-column grid, unequal margins (left 80, right 72, top 64, bottom 88), 24 px gutter, 8 px baseline.
-- Display: Unbounded, light weights, oversized; text: Inter Tight. Two radii only (28 panels, 14 tiles).
+Design system (apple-taste + unslop pass, see 00_Process/qa/r2_apple_unslop_pass.md):
+- 12-column grid, 80 px side margins, 24 px gutter. Titles at y 64, content from 192 to 800, footer 40 from the bottom.
+- Display: Archivo Expanded 800 in capitals (client decision); text: Inter Tight. Type ramp 14 / 17 / 20 / 24 / 40 / 56 / display.
+- Radii: panels 24, tiles 16, inset wells 8 in with 16 corners. Secondary text #6B6F6C (4.5:1 or better on paper and white).
 - Numbers only where they carry meaning: Direction.Option IDs the team can vote with ("4.2").
-- No caps eyebrows, no middle-dot meta strings, no monospace labels. Sentence case everywhere.
+- No caps eyebrows, no middle-dot meta strings, no monospace labels. Single-sentence captions and ledes carry no period.
 - Dark pages = cover, direction openers, closing. Everything else light. Brand colour only green and black.
 
     python3 r2_book.py
@@ -30,7 +31,8 @@ shutil.copy(os.path.expanduser("~/.cache/make-logo/fonts/unbounded/Unbounded[wgh
 shutil.copy(os.path.expanduser("~/.cache/make-logo/fonts/intertight/InterTight[wght].ttf"), os.path.join(OUT, "text.ttf"))
 
 W, H = 1600, 900
-ML, MR, MT, MB, G = 80, 72, 64, 88, 24
+ML, MR, MT, MB, G = 80, 80, 64, 100, 24
+TOP, BOT = 192, 800  # content area on every page: titles at MT, panels from TOP to BOT, footer below
 COL = (W - ML - MR - 11 * G) / 12
 PAGE_BG, PANEL, LINE, MUTE = "#F7F7F4", "#FFFFFF", "#E4E4DE", "#6B6F6C"
 LOGO_SVG = open(os.path.join(BR, "00_Process", "assets", "prodoktiv-logo-white.svg")).read()
@@ -46,6 +48,12 @@ def SP(n):
 
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;")
+
+
+def tidy(s):
+    """Captions, ledes and labels lose a trailing period unless they hold more than one sentence."""
+    s = s.strip()
+    return s[:-1] if s.endswith(".") and ". " not in s[:-1] and "? " not in s and "! " not in s else s
 
 
 def logo(colour, h=10):
@@ -230,6 +238,46 @@ def glance(b):
       <p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">Vote with a number: the direction, then the option, so "4.2". The last page is a voting sheet.</p>{rows}""")
 
 
+def lede(text, dark=False):
+    """The page lede: right column (8 to 12), top aligned with the title."""
+    col = "#B9BDBA" if dark else MUTE
+    return f'<p class="a lede" style="left:{X(8):.0f}px;top:{MT}px;width:{SP(5):.0f}px;color:{col}">{esc(tidy(text))}</p>'
+
+
+def title_h1(text, wide=False):
+    """Page title. Pages with a lede keep it to columns 1 to 7; pages without one may use the full width."""
+    return f'<h1 class="a" style="left:{ML}px;top:{MT}px;max-width:{SP(12 if wide else 7):.0f}px">{esc(text)}</h1>'
+
+
+def option_label(oid, label):
+    return (f'<div class="a" style="left:24px;top:24px;display:flex;gap:12px;align-items:baseline"><span class="id" style="font-size:24px">{oid}</span>'
+            f'<span style="font-size:17px;color:{MUTE}">{esc(tidy(label))}</span></div>')
+
+
+def side_by_side(b, group):
+    """Side by side: each lead option as its logo, its name and the one-line explanation of the idea."""
+    n = len(group)
+    cw = (SP(12) - (n - 1) * G) / n
+    cards = ""
+    for k, d in enumerate(group):
+        if "lock" in d:  # an extra option shown beside its direction's lead (e.g. 7.2)
+            lockp, oid, idea = d["lock"], d["id"], d["idea"]
+        else:
+            bd = os.path.join(R2, "builds", LEAD[d["n"]], "build")
+            lockp, oid = os.path.join(bd, "lockup-colour.svg"), LEAD[d["n"]].rsplit("_", 1)[1]
+            idea = json.load(open(os.path.join(bd, "build.json")))["idea"]
+        left = ML + k * (cw + G)
+        # nested radius: the logo well sits 8 in from the 24 card corner, so its corners are 16
+        cards += (f'<div class="panel" style="left:{left:.0f}px;top:{TOP}px;width:{cw:.0f}px;height:{BOT - TOP}px">'
+                  f'<div class="center" style="position:absolute;left:8px;right:8px;top:8px;height:360px;border-radius:16px;background:{T.CHALK}">'
+                  f'{svgfile(lockp, cw * .74, 132)}</div>'
+                  f'<div class="a" style="left:24px;right:24px;top:392px">'
+                  f'<div style="display:flex;gap:12px;align-items:baseline"><span class="id" style="font-size:24px">{esc(oid)}</span>'
+                  f'<span style="font-size:20px;font-weight:600">{esc(d["name"])}</span></div>'
+                  f'<p style="font-size:17px;line-height:1.5;margin-top:12px;color:{MUTE}">{esc(tidy(idea))}</p></div></div>')
+    b.add(f'{title_h1("Side by side")}{cards}', title="Side by side")
+
+
 def changes(b, pages):
     items = [("Colours were all over the place", "Now it's green and black: dark green, bright green, black and chalk. Blue, gold and orange are gone.", "Colour"),
              ("Live should always be green; red only for closed", "Live, available and booked are green. Full is amber, ask is grey, and only closed is red. The X is gone.", "Status"),
@@ -240,25 +288,30 @@ def changes(b, pages):
              ("Different A's; last A looked like a spaceship; letters not level", "We refined 1, 3, 4 and 5. The last A now comes to a point and the letters look level.", "Direction 6"),
              ("More icons, with labels", "32 icons with labels, for sports, amenities, navigation and status.", "Icons"),
              ("Animation on old Android", "A lighter animation that falls back to a still image. We tested it on a simulated budget phone.", "Direction 3")]
-    li = "".join(f'<li style="display:grid;grid-template-columns:{SP(5):.0f}px 1fr;gap:{G}px"><span style="font-weight:600">{esc(a)}</span>'
-                 f'<span>{esc(c)}</span></li>' for a, c, pg in items)
-    b.add(f"""<h1 class="a" style="left:{ML}px;top:{MT}px">What you said, what changed</h1>
-      <ul class="clean a" style="left:{ML}px;right:{MR}px;top:190px">{li}</ul>""")
+    grid = f"display:grid;grid-template-columns:{SP(5):.0f}px 1fr 48px;gap:{G}px;align-items:baseline"
+    head = (f'<div style="{grid};padding-bottom:12px;font-size:14px;color:{MUTE}"><span>What you said</span><span>What changed</span>'
+            f'<span style="text-align:right">Page</span></div>')
+    li = "".join(f'<li style="{grid};padding:14px 0"><span style="font-weight:600">{esc(a)}</span>'
+                 f'<span>{esc(tidy(c))}</span><span style="text-align:right;color:{MUTE};font-variant-numeric:tabular-nums">{pages.get(pg, 0):02d}</span></li>' for a, c, pg in items)
+    b.add(f"""{title_h1("What you said, what changed", wide=True)}
+      <div class="a" style="left:{ML}px;right:{MR}px;top:{TOP}px">{head}<ul class="clean">{li}</ul></div>""")
 
 
 def colour(b):
-    sw = [("Black", T.BLACK, T.CHALK, 5, 2), ("Dark green", T.NIGHT, T.CHALK, 4, 2), ("Pitch green", T.PITCH, T.CHALK, 3, 1),
-          ("Live green", T.LIVE, T.BLACK, 3, 1), ("Chalk", T.CHALK, T.BLACK, 3, 1), ("Mint", T.MINT, T.BLACK, 3, 1)]
-    html = f'<h1 class="a" style="left:{ML}px;top:{MT}px">Green and black</h1>'
-    pos = [(1, 180, 5, 640), (6, 180, 4, 400), (10, 180, 3, 192), (10, 392, 3, 188), (6, 600, 2, 220), (8, 600, 2, 220)]
-    for (name, hexc, txt, _, _), (c, top, span, hgt) in zip(sw, pos):
+    sw = [("Black", T.BLACK, T.CHALK), ("Dark green", T.NIGHT, T.CHALK), ("Pitch green", T.PITCH, T.CHALK),
+          ("Live green", T.LIVE, T.BLACK), ("Chalk", T.CHALK, T.BLACK), ("Mint", T.MINT, T.BLACK)]
+    html = title_h1("Green and black")
+    full, half = BOT - TOP, (BOT - TOP - 2 * G) / 3
+    pos = [(1, TOP, 5, full), (6, TOP, 4, 2 * half + G), (10, TOP, 3, half), (10, TOP + half + G, 3, half),
+           (6, TOP + 2 * (half + G), 2, half), (8, TOP + 2 * (half + G), 2, half)]
+    for (name, hexc, txt), (c, top, span, hgt) in zip(sw, pos):
         border = f"box-shadow:inset 0 0 0 1px {LINE};" if hexc in (T.CHALK, T.MINT) else ""
-        html += (f'<div class="panel" style="left:{X(c):.0f}px;top:{top}px;width:{SP(span):.0f}px;height:{hgt}px;background:{hexc};{border}">'
-                 f'<div class="a" style="left:24px;bottom:22px;color:{txt}"><div style="font-size:18px;font-weight:600">{name}</div>'
+        html += (f'<div class="panel" style="left:{X(c):.0f}px;top:{top:.0f}px;width:{SP(span):.0f}px;height:{hgt:.0f}px;background:{hexc};{border}">'
+                 f'<div class="a" style="left:24px;bottom:24px;color:{txt}"><div style="font-size:17px;font-weight:600">{name}</div>'
                  f'<div style="font-size:14px;opacity:.8;margin-top:4px;font-variant-numeric:tabular-nums">{hexc}</div></div></div>')
-    icon = svgfile(os.path.join(R2, "D4_LivePin", "pin_B_stadium_appicon.svg"), 150, 150)
-    html += (f'<div class="panel center" style="left:{X(10):.0f}px;top:600px;width:{SP(3):.0f}px;height:220px;background:{PANEL}">'
-             f'<div style="border-radius:34px;overflow:hidden">{icon}</div></div>')
+    icon = svgfile(os.path.join(R2, "D4_LivePin", "pin_B_stadium_appicon.svg"), 128, 128)
+    html += (f'<div class="panel center" style="left:{X(10):.0f}px;top:{TOP + 2 * (half + G):.0f}px;width:{SP(3):.0f}px;height:{half:.0f}px;background:{PANEL}">'
+             f'<div style="border-radius:29px;overflow:hidden">{icon}</div></div>')
     b.add(html, title="Colour")
 
 
@@ -266,33 +319,27 @@ def status(b):
     rows = ""
     for i, (key, label, fill, g, outline, meaning) in enumerate(T.STATUS):
         # light and dark versions side by side, then the label: the pair reads as one unit
-        rows += (f'<div style="display:flex;align-items:center;gap:16px;padding:20px 0;border-top:1px solid {LINE}">{T.badge(key, 64)}'
+        rows += (f'<div style="display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid {LINE}">{T.badge(key, 64)}'
                  f'<div style="display:flex;background:{T.BLACK};padding:10px;border-radius:16px">{T.badge(key, 44)}</div>'
-                 f'<div style="flex:1;margin-left:16px"><div style="font-size:24px;font-weight:600">{label}</div><div style="font-size:17px;color:{MUTE};margin-top:2px">{esc(meaning)}</div></div></div>')
-    full = "".join(f'<div style="display:flex;align-items:center;gap:20px;margin-top:28px;padding-top:28px;border-top:1px solid {LINE}">'
-                   f'<span style="width:64px;height:64px;border-radius:50%;background:{c};display:inline-block;flex:none"></span>'
-                   f'<div style="flex:1"><div style="font-size:20px;font-weight:600">{esc(n)}</div><div class="small">{c}</div></div>'
-                   f'<div style="display:flex;gap:12px;align-items:center"><span style="background:{T.CHALK};padding:12px;border-radius:16px">{T.badge("full", 40).replace(T.FULL, c)}</span>'
-                   f'<span style="background:{T.BLACK};padding:12px;border-radius:16px">{T.badge("full", 40).replace(T.FULL, c)}</span></div></div>' for n, c in T.FULL_OPTIONS.items())
-    cvd = img(os.path.join(BR, "06_Brand_Elements", "status_system", "status_cvd_simulations.png"))
-    b.add(f"""<h1 class="a" style="left:{ML}px;top:{MT}px">The six statuses</h1>
-      <p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">Green means you can go and play. Red means the arena is closed. The others look clearly different, and each one has a symbol, so it works without colour.</p>
-      <div class="a" style="left:{ML}px;top:190px;width:{SP(12):.0f}px">{rows}</div>
+                 f'<div style="flex:1;margin-left:16px"><div style="font-size:24px;font-weight:600">{label}</div><div style="font-size:17px;color:{MUTE};margin-top:4px">{esc(meaning)}</div></div></div>')
+    b.add(f"""{title_h1("The six statuses")}
+      {lede("Green means you can go and play. Red means the arena is closed. The others look clearly different, and each one has a symbol, so it works without colour.")}
+      <div class="a" style="left:{ML}px;top:{TOP}px;width:{SP(12):.0f}px">{rows}</div>
 """, title="Status")
 
 
 def opener(b, d):
     path, mw, mh = hero_mark(d["n"])
-    parts = "".join(f'<li style="display:grid;grid-template-columns:150px 1fr;gap:16px"><span style="font-weight:600;color:{T.CHALK}">{esc(a)}</span><span>{esc(c)}</span></li>' for a, c in d["parts"])
+    parts = "".join(f'<li style="display:grid;grid-template-columns:160px 1fr;gap:{G}px"><span style="font-weight:600;color:{T.CHALK}">{esc(a)}</span><span>{esc(tidy(c))}</span></li>' for a, c in d["parts"])
     return b.add(f"""
-      <div class="a disp" style="left:{ML-6}px;top:40px;font-size:230px;color:{T.LIVE};line-height:1">{d["n"]}</div>
-      <div class="a small" style="left:{ML}px;top:300px">{esc(d["kind"])}</div>
-      <div class="a disp" style="left:{ML}px;top:330px;font-size:{76 if len(d["name"]) <= 12 else 56}px;color:{T.CHALK}">{esc(d["name"])}</div>
-      <p class="a lede" style="left:{ML}px;top:430px;width:{SP(6):.0f}px;color:{T.CHALK};font-size:26px;line-height:1.3">{esc(d["say"])}</p>
-      <ul class="clean a" style="left:{ML}px;top:560px;width:{SP(6):.0f}px;color:#C9CCC9">{parts}</ul>
-      <div class="panel center" style="left:{X(8):.0f}px;top:{MT}px;width:{SP(5):.0f}px;height:{H-MT-MB-40}px;background:#141615">
-        {svgfile(path, min(mw, SP(5) * .78), mh, RECOL_DARK)}</div>
-      <p class="a small" style="left:{X(8):.0f}px;top:{H-MB-20}px;width:{SP(5):.0f}px">{esc(d["why"])}</p>""", dark=True)
+      <div class="a disp" style="left:{ML - 4}px;top:{MT - 12}px;font-size:200px;color:{T.LIVE};line-height:1">{d["n"]}</div>
+      <div class="a" style="left:{ML}px;top:288px;font-size:14px;color:#A3A8A5">{esc(d["kind"])}</div>
+      <div class="a disp" style="left:{ML}px;top:312px;font-size:56px;color:{T.CHALK};white-space:nowrap">{esc(d["name"])}</div>
+      <p class="a" style="left:{ML}px;top:392px;width:{SP(6):.0f}px;color:{T.CHALK};font-size:24px;line-height:1.35">{esc(tidy(d["say"]))}</p>
+      <ul class="clean a" style="left:{ML}px;top:504px;width:{SP(6):.0f}px;color:#C9CCC9">{parts}</ul>
+      <p class="a" style="left:{ML}px;bottom:{H - BOT}px;width:{SP(6):.0f}px;font-size:17px;line-height:1.5;color:#A3A8A5">{esc(tidy(d["why"]))}</p>
+      <div class="panel center" style="left:{X(9):.0f}px;top:{MT}px;width:{SP(4):.0f}px;height:{BOT - MT}px;background:#151716">
+        {svgfile(path, min(mw, SP(4) * .8), mh, RECOL_DARK)}</div>""", dark=True)
 
 
 def option_page(b, d, extra=""):
@@ -300,71 +347,71 @@ def option_page(b, d, extra=""):
     n = len(opts)
     cols = 2 if n in (2, 4) else (3 if n >= 3 else 1)
     rows_ = (n + cols - 1) // cols
-    top, hgt = 176, H - 176 - MB - 20
+    top, hgt = TOP, BOT - TOP
     th = (hgt - (rows_ - 1) * G) / rows_
     tw = (SP(12) - (cols - 1) * G) / cols
-    html = f'<h1 class="a" style="left:{ML}px;top:{MT}px">The {esc(d["name"])} options</h1>'
+    html = title_h1(f'The {d["name"]} options')
     for i, (oid, label, path, _) in enumerate(opts):
         r, c = divmod(i, cols)
         left, tp = ML + c * (tw + G), top + r * (th + G)
         html += (f'<div class="panel center" style="left:{left:.0f}px;top:{tp:.0f}px;width:{tw:.0f}px;height:{th:.0f}px">'
-                 f'{svgfile(path, tw * .72, th * .52)}'
-                 f'<div class="a" style="left:26px;top:22px;display:flex;gap:14px;align-items:baseline"><span class="id" style="font-size:26px">{oid}</span>'
-                 f'<span class="small">{esc(label)}</span></div></div>')
+                 f'{svgfile(path, tw * .72, th * .52)}{option_label(oid, label)}</div>')
     b.add(html + extra, title=d["name"])
 
 
 def court_lines_page(b):
-    d = DIRS[0]
     p = lambda f: os.path.join(R2, "D1_CourtLines", f)
-    b.add(f"""<h1 class="a" style="left:{ML}px;top:{MT}px">The Court Lines option</h1>
-      <div class="panel center" style="left:{ML}px;top:176px;width:{SP(8):.0f}px;height:400px">{svgfile(p("wordmark.svg"), 720, 170)}
-        <div class="a" style="left:26px;top:22px;display:flex;gap:14px;align-items:baseline"><span class="id" style="font-size:26px">1.1</span><span class="small">On chalk</span></div></div>
-      <div class="panel center" style="left:{X(9):.0f}px;top:176px;width:{SP(4):.0f}px;height:400px;background:{T.NIGHT}">{svgfile(p("A.svg"), 200, 220, {T.BLACK: T.CHALK})}</div>
-      <div class="panel center" style="left:{ML}px;top:600px;width:{SP(12):.0f}px;height:{H-600-MB-20}px;background:{T.BLACK}">{svgfile(p("wordmark_reversed.svg"), 560, 120)}</div>""", title="Court Lines")
+    h1 = 384
+    b.add(f"""{title_h1("The Court Lines option")}
+      <div class="panel center" style="left:{ML}px;top:{TOP}px;width:{SP(8):.0f}px;height:{h1}px">{svgfile(p("wordmark.svg"), 720, 170)}
+        {option_label("1.1", "On chalk")}</div>
+      <div class="panel center" style="left:{X(9):.0f}px;top:{TOP}px;width:{SP(4):.0f}px;height:{h1}px;background:{T.NIGHT}">{svgfile(p("A.svg"), 200, 220, {T.BLACK: T.CHALK})}</div>
+      <div class="panel center" style="left:{ML}px;top:{TOP + h1 + G}px;width:{SP(12):.0f}px;height:{BOT - TOP - h1 - G}px;background:{T.BLACK}">{svgfile(p("wordmark_reversed.svg"), 560, 120)}</div>""", title="Court Lines")
 
 
 def match_day_page(b):
     """Match Day has one option: 2.2, Archivo Expanded in lowercase with the green full stop."""
     p = lambda f: os.path.join(R2, "D2_MatchDay", f)
-    hh = H - 176 - MB - 20
-    b.add(f"""<h1 class="a" style="left:{ML}px;top:{MT}px">The Match Day option</h1>
-      <p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">One option: Archivo Expanded in lowercase, with a two-storey a and a square full stop in pitch green.</p>
-      <div class="panel center" style="left:{ML}px;top:176px;width:{SP(12):.0f}px;height:{hh * .6:.0f}px">{svgfile(p("M2_archivo_expanded_dot.svg"), SP(12) * .62, 190)}
-        <div class="a" style="left:26px;top:20px;display:flex;gap:14px;align-items:baseline"><span class="id" style="font-size:24px">2.2</span><span class="small">Archivo Expanded, all lowercase</span></div></div>
-      <div class="panel center" style="left:{ML}px;top:{176 + hh * .6 + G:.0f}px;width:{SP(12):.0f}px;height:{hh * .4 - G:.0f}px;background:{T.BLACK}">{svgfile(p("M2_archivo_expanded_reversed_dot.svg"), SP(12) * .4, 110)}</div>""", title="Match Day")
+    h1 = 384
+    b.add(f"""{title_h1("The Match Day option")}
+      {lede("One option: Archivo Expanded in lowercase, with a two-storey a and a square full stop in pitch green.")}
+      <div class="panel center" style="left:{ML}px;top:{TOP}px;width:{SP(12):.0f}px;height:{h1}px">{svgfile(p("M2_archivo_expanded_dot.svg"), SP(12) * .62, 190)}
+        {option_label("2.2", "Archivo Expanded, all lowercase")}</div>
+      <div class="panel center" style="left:{ML}px;top:{TOP + h1 + G}px;width:{SP(12):.0f}px;height:{BOT - TOP - h1 - G}px;background:{T.BLACK}">{svgfile(p("M2_archivo_expanded_reversed_dot.svg"), SP(12) * .4, 110)}</div>""", title="Match Day")
 
 
 def pixel_page(b):
     p = lambda f: os.path.join(R2, "D3_PixelScoreboard", f)
     poses = [("available", "Available"), ("live", "Live"), ("booked", "Booked"), ("full", "Full"), ("ask", "Ask"), ("closed", "Closed")]
-    tiles = "".join(f'<div class="tile center" style="flex:1;height:150px;background:{T.BLACK};flex-direction:column;gap:12px">{svgfile(p("pose_" + k + ".svg"), 80, 84)}'
+    tiles = "".join(f'<div class="tile center" style="flex:1;height:152px;background:{T.BLACK};flex-direction:column;gap:12px">{svgfile(p("pose_" + k + ".svg"), 80, 84)}'
                     f'<span style="color:{T.CHALK};font-size:14px">{n}</span></div>' for k, n in poses)
     frames = [os.path.join(BR, "06_Brand_Elements", "motion", "test_renders", f"lowend_android_f{n}.png") for n in ("03", "07", "11", "20", "44")]
     motion = "".join(f'<div class="tile" style="flex:1;background:{T.BLACK}"><img src="{img(f)}" style="width:100%;height:100%;object-fit:contain;display:block"></div>' for f in frames if os.path.exists(f))
-    b.add(f"""<h1 class="a" style="left:{ML}px;top:{MT}px">One pixel pin, six statuses</h1>
-      <div class="panel" style="left:{ML}px;top:176px;width:{SP(12):.0f}px;height:250px;padding:64px 26px 26px;display:flex;gap:16px;align-items:flex-end">
-        <span class="a id" style="left:26px;top:20px;font-size:24px">3.1</span>{tiles}</div>
-      <div class="panel" style="left:{ML}px;top:450px;width:{SP(7):.0f}px;height:{H-450-MB-20}px;padding:24px;display:flex;gap:12px">{motion}</div>
-      <div class="panel center" style="left:{X(8):.0f}px;top:450px;width:{SP(5):.0f}px;height:{H-450-MB-20}px;background:{T.BLACK}">{svgfile(p("appicon.svg"), 200, 200)}</div>""", title="Pixel Scoreboard")
+    h1 = 248
+    b.add(f"""{title_h1("One pixel pin, six statuses")}
+      <div class="panel" style="left:{ML}px;top:{TOP}px;width:{SP(12):.0f}px;height:{h1}px;padding:72px 24px 24px;display:flex;gap:16px;align-items:flex-end">
+        <span class="a id" style="left:24px;top:24px;font-size:24px">3.1</span>{tiles}</div>
+      <div class="panel" style="left:{ML}px;top:{TOP + h1 + G}px;width:{SP(7):.0f}px;height:{BOT - TOP - h1 - G}px;padding:24px;display:flex;gap:16px">{motion}</div>
+      <div class="panel center" style="left:{X(8):.0f}px;top:{TOP + h1 + G}px;width:{SP(5):.0f}px;height:{BOT - TOP - h1 - G}px;background:{T.BLACK}"><div style="border-radius:45px;overflow:hidden;box-shadow:0 0 0 1px #2A2E2C">{svgfile(p("appicon.svg"), 200, 200)}</div></div>""", title="Pixel Scoreboard")
 
 
 def live_pin_pages(b):
     p = lambda f: os.path.join(R2, "D4_LivePin", f)
-    b.add(f"""<h1 class="a" style="left:{ML}px;top:{MT}px">The pin</h1>
-      <p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">One pin, drawn one way: a stadium-shaped head with the pitch inside. It's the same pin in the app icon, on the map and for every sport.</p>
-      <div class="panel center" style="left:{ML}px;top:176px;width:{SP(7):.0f}px;height:{H-176-MB-20}px">{svgfile(p("pin_B_stadium_black.svg"), 360, 400)}</div>
-      <div class="panel center" style="left:{X(8):.0f}px;top:176px;width:{SP(5):.0f}px;height:{H-176-MB-20}px;background:{T.MINT}"><div style="border-radius:62px;overflow:hidden">{svgfile(p("pin_B_stadium_appicon.svg"), 270, 270)}</div></div>""", title="Live Pin")
+    b.add(f"""{title_h1("The pin")}
+      {lede("One pin, drawn one way: a stadium-shaped head with the pitch inside. It's the same pin in the app icon, on the map and for every sport.")}
+      <div class="panel center" style="left:{ML}px;top:{TOP}px;width:{SP(7):.0f}px;height:{BOT - TOP}px">{svgfile(p("pin_B_stadium_black.svg"), 360, 400)}</div>
+      <div class="panel center" style="left:{X(8):.0f}px;top:{TOP}px;width:{SP(5):.0f}px;height:{BOT - TOP}px;background:{T.MINT}"><div style="border-radius:62px;overflow:hidden">{svgfile(p("pin_B_stadium_appicon.svg"), 270, 270)}</div></div>""", title="Live Pin")
     P2 = os.path.join(BR, "06_Brand_Elements", "icons", "pins_by_sport")
     sports = [("football", "Football (5-a-side)"), ("basketball", "Basketball"), ("tennis", "Tennis"), ("volleyball", "Volleyball"),
               ("padel", "Padel"), ("track", "Track and field"), ("swimming", "Swimming")]
-    cards = "".join(f'<div class="tile center" style="height:300px;flex-direction:column;gap:18px;background:{PANEL}">{svgfile(os.path.join(P2, f"pin_{s}_night.svg"), 120, 130)}'
-                    f'<span style="font-size:15px;font-weight:600">{n}</span></div>' for s, n in sports)
-    cards += (f'<div class="tile" style="height:300px;background:{T.NIGHT};color:{T.CHALK};padding:24px;display:flex;flex-direction:column;justify-content:flex-end">'
-              f'<div style="font-size:17px;font-weight:600">Add a sport</div><div class="small" style="color:#C9CCC9;margin-top:6px">Same pin, new court inside. Please check the list and tell us what’s missing.</div></div>')
-    b.add(f"""<h1 class="a" style="left:{ML}px;top:{MT}px">A pin for every court</h1>
-      <p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">Same pin, with each court drawn inside it from above. The list comes from your brief and our call.</p>
-      <div class="a" style="left:{ML}px;right:{MR}px;top:190px;display:grid;grid-template-columns:repeat(4,1fr);gap:{G}px">{cards}</div>""", title="Live Pin")
+    ch = (BOT - TOP - G) / 2
+    cards = "".join(f'<div class="tile center" style="height:{ch:.0f}px;flex-direction:column;gap:20px;background:{PANEL}">{svgfile(os.path.join(P2, f"pin_{s}_night.svg"), 120, 130)}'
+                    f'<span style="font-size:17px;font-weight:600">{n}</span></div>' for s, n in sports)
+    cards += (f'<div class="tile" style="height:{ch:.0f}px;background:{T.NIGHT};color:{T.CHALK};padding:24px;display:flex;flex-direction:column;justify-content:flex-end">'
+              f'<div style="font-size:17px;font-weight:600">Add a sport</div><div style="font-size:14px;line-height:1.45;color:#C9CCC9;margin-top:8px">Same pin, new court inside. Please check the list and tell us what’s missing.</div></div>')
+    b.add(f"""{title_h1("A pin for every court")}
+      {lede("Same pin, with each court drawn inside it from above. The list comes from your brief and our call.")}
+      <div class="a" style="left:{ML}px;right:{MR}px;top:{TOP}px;display:grid;grid-template-columns:repeat(4,1fr);gap:{G}px">{cards}</div>""", title="Live Pin")
 
 
 def a_system(b):
@@ -389,38 +436,40 @@ def phones(b):
     def note(title, body, key, dark=True):
         bg = "rgba(255,255,255,.16)" if dark else "#fff"
         fg = T.CHALK if dark else T.BLACK
-        return (f'<div style="display:flex;gap:12px;align-items:flex-start;background:{bg};border-radius:22px;padding:14px 16px;color:{fg};margin-bottom:10px">{ic(38)}'
-                f'<div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:13px;opacity:.8"><span>ARENA</span><span>now</span></div>'
-                f'<div style="display:flex;gap:8px;align-items:center;margin-top:3px"><span style="flex:none">{T.badge(key, 16)}</span><b style="font-size:14px">{esc(title)}</b></div>'
+        return (f'<div style="display:flex;gap:12px;align-items:flex-start;background:{bg};border-radius:20px;padding:12px 14px;color:{fg};margin-bottom:8px">{ic(36)}'
+                f'<div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:12px;opacity:.8"><span>ARENA</span><span>now</span></div>'
+                f'<div style="display:flex;gap:6px;align-items:center;margin-top:2px"><span style="flex:none">{T.badge(key, 16)}</span><b style="font-size:14px">{esc(title)}</b></div>'
                 f'<div style="font-size:13px;opacity:.9;margin-top:2px;line-height:1.35">{esc(body)}</div></div></div>')
-    ios = (f'<div style="width:300px;height:590px;border-radius:50px;background:{T.BLACK};padding:10px">'
-           f'<div style="width:100%;height:100%;border-radius:44px;background:linear-gradient(180deg,{T.NIGHT},#08211A);padding:26px 16px;position:relative;color:{T.CHALK}">'
-           f'<div style="text-align:center;font-size:15px;opacity:.85;margin-top:30px">Friday 18 December</div>'
-           f'<div class="disp" style="text-align:center;font-size:84px;font-weight:400;margin-bottom:40px">9:41</div>'
+    pw, ph = 280, 552
+    ios = (f'<div style="width:{pw}px;height:{ph}px;border-radius:48px;background:{T.BLACK};padding:10px;flex:none">'
+           f'<div style="width:100%;height:100%;border-radius:38px;background:linear-gradient(180deg,{T.NIGHT},#08211A);padding:24px 12px;position:relative;color:{T.CHALK}">'
+           f'<div style="text-align:center;font-size:14px;opacity:.85;margin-top:24px">Friday 18 December</div>'
+           f'<div class="disp" style="text-align:center;font-size:72px;margin:4px 0 32px">9:41</div>'
            f'{note("Live now", "8 people are playing 5-a-side at Legends Court, 2.1 km away.", "live")}'
            f'{note("Booked", "Thursday, 7 pm, Pitch 2. See you there.", "booked")}</div></div>')
-    android = (f'<div style="width:300px;height:590px;border-radius:40px;background:{T.BLACK};padding:10px">'
-               f'<div style="width:100%;height:100%;border-radius:32px;background:#E9ECEA;padding:46px 14px;position:relative">'
-               f'<div style="background:#fff;border-radius:26px;padding:16px;box-shadow:0 8px 24px -14px rgba(0,0,0,.35)">'
+    android = (f'<div style="width:{pw}px;height:{ph}px;border-radius:40px;background:{T.BLACK};padding:10px;flex:none">'
+               f'<div style="width:100%;height:100%;border-radius:30px;background:#E9ECEA;padding:40px 12px;position:relative">'
+               f'<div style="background:#fff;border-radius:24px;padding:16px">'
                f'<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:#3F4441"><span style="width:20px;height:20px;border-radius:50%;background:{T.NIGHT};display:flex;align-items:center;justify-content:center">'
-               f'{svgfile(os.path.join(R2, "D4_LivePin", "pin_B_stadium_black.svg"), 12, 12, {T.BLACK: T.CHALK})}</span>ARENA<span style="opacity:.6">now</span></div>'
-               f'<div style="display:flex;gap:12px;margin-top:10px;align-items:center"><div style="flex:1"><div style="display:flex;gap:6px;align-items:center">{T.badge("full", 16)}<b style="font-size:14px">Full tonight</b></div>'
-               f'<div style="font-size:13px;color:#3F4441;margin-top:3px">Legends Court is fully booked. Try Ilupeju Arena, 3.4 km away.</div></div>{ic(44)}</div></div>'
-               f'<div style="background:#fff;border-radius:26px;padding:16px;margin-top:10px;font-size:13px;color:#3F4441;display:flex;gap:8px;align-items:center">{T.badge("closed", 16)}<b style="color:{T.BLACK}">Closed today</b> Unity Courts</div></div></div>')
-    b.add(f"""<h1 class="a" style="left:{ML}px;top:{MT}px">In your notifications</h1>
-      <p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">Notifications carry the app icon and the same status symbols as the app. This uses the Live Pin icon (4.2). Any direction you pick drops in the same way.</p>
-      <div class="panel center" style="left:{ML}px;top:176px;width:{SP(6):.0f}px;height:{H-176-MB-20}px;background:{T.MINT};gap:28px">{ios}
-        <div class="small" style="width:150px">On an iPhone: the full-colour icon, and the status symbol next to the title.</div></div>
-      <div class="panel center" style="left:{X(7):.0f}px;top:176px;width:{SP(6):.0f}px;height:{H-176-MB-20}px;gap:28px">{android}
-        <div class="small" style="width:150px">On Android: a one-colour small icon, which Android requires, and the full icon on the right.</div></div>""", title="Notifications")
+               f'{svgfile(os.path.join(R2, "D4_LivePin", "pin_B_stadium_black.svg"), 12, 12, {T.BLACK: T.CHALK})}</span>ARENA<span style="opacity:.7">now</span></div>'
+               f'<div style="display:flex;gap:12px;margin-top:8px;align-items:center"><div style="flex:1"><div style="display:flex;gap:6px;align-items:center">{T.badge("full", 16)}<b style="font-size:14px">Full tonight</b></div>'
+               f'<div style="font-size:13px;color:#3F4441;margin-top:4px;line-height:1.35">Legends Court is fully booked. Try Ilupeju Arena, 3.4 km away.</div></div>{ic(40)}</div></div>'
+               f'<div style="background:#fff;border-radius:24px;padding:16px;margin-top:8px;font-size:13px;color:#3F4441;display:flex;gap:8px;align-items:center">{T.badge("closed", 16)}<b style="color:{T.BLACK}">Closed today</b> Unity Courts</div></div></div>')
+    cap = lambda t, dark=False: f'<div style="width:176px;font-size:14px;line-height:1.45;color:{MUTE}">{esc(tidy(t))}</div>'
+    b.add(f"""{title_h1("In your notifications")}
+      {lede("Notifications carry the app icon and the same status symbols as the app. This uses the Live Pin icon (4.2). Any direction you pick drops in the same way.")}
+      <div class="panel center" style="left:{ML}px;top:{TOP}px;width:{SP(6):.0f}px;height:{BOT - TOP}px;background:{T.MINT};gap:32px">{ios}
+        {cap("On an iPhone: the full-colour icon, and the status symbol next to the title.")}</div>
+      <div class="panel center" style="left:{X(7):.0f}px;top:{TOP}px;width:{SP(6):.0f}px;height:{BOT - TOP}px;gap:32px">{android}
+        {cap("On Android: a one-colour small icon, which Android requires, and the full icon on the right.")}</div>""", title="Notifications")
 
 
 def icon_page(b):
     man = json.load(open(os.path.join(BR, "06_Brand_Elements", "icons", "icons.json")))
     groups = [("sports", "Sports"), ("amenities", "Amenities"), ("navigation", "Navigation"), ("status", "Status")]
-    html = f'<h1 class="a" style="left:{ML}px;top:{MT}px">Icons and their labels</h1>'
-    html += f'<p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">Each sport is drawn as its court, seen from above, and every icon uses the same rounded strokes.</p>'
-    y = 172
+    html = title_h1("Icons and their labels")
+    html += lede("Each sport is drawn as its court, seen from above, and every icon uses the same rounded strokes.")
+    y = TOP
     for gk, gn in groups:
         items = [m for m in man if m["group"] == gk]
         cells = ""
@@ -429,11 +478,11 @@ def icon_page(b):
             s = open(f).read().replace("currentColor", T.BLACK)
             tmp = os.path.join(OUT, "_icon.svg")
             open(tmp, "w").write(s)
-            cells += (f'<div style="width:118px;display:flex;flex-direction:column;align-items:center;gap:8px">{svgfile(tmp, 40, 40)}'
-                      f'<span style="font-size:12.5px;text-align:center;line-height:1.25">{esc(m["label"])}</span></div>')
-        html += (f'<div class="a" style="left:{ML}px;right:{MR}px;top:{y}px;display:flex;gap:6px;align-items:flex-start;border-top:1px solid {LINE};padding-top:16px">'
-                 f'<div style="width:150px;font-size:16px;font-weight:600;flex:none">{gn}</div><div style="display:flex;flex-wrap:wrap;gap:12px 4px">{cells}</div></div>')
-        y += 150
+            cells += (f'<div style="width:120px;display:flex;flex-direction:column;align-items:center;gap:8px">{svgfile(tmp, 40, 40)}'
+                      f'<span style="font-size:14px;text-align:center;line-height:1.3;color:{MUTE}">{esc(m["label"])}</span></div>')
+        html += (f'<div class="a" style="left:{ML}px;right:{MR}px;top:{y}px;display:flex;gap:0;align-items:flex-start;border-top:1px solid {LINE};padding-top:20px">'
+                 f'<div style="width:{SP(2):.0f}px;font-size:17px;font-weight:600;flex:none">{gn}</div><div style="display:flex;flex-wrap:wrap;gap:16px 0">{cells}</div></div>')
+        y += 144
     b.add(html, title="Icons")
 
 
@@ -561,45 +610,25 @@ def status_page(b, d):
         pos = f"left:{(40.5 - x0) * sc - 22:.1f}px;top:{(5.5 - y0) * sc - 22:.1f}px"
         body = lambda ink: svgfile(tmp, 112, 112, {"#151515": ink})
 
+    th = (BOT - TOP - G) / 2
+
     def row(top, bg, ink, label):
         cells = ""
         for i, (key, name, fill, g, outline, meaning) in enumerate(T.STATUS):
             left = ML + i * (tw + G)
-            cells += (f'<div class="tile" style="position:absolute;left:{left:.0f}px;top:{top}px;width:{tw:.0f}px;height:250px;background:{bg}">'
-                      f'<div class="center" style="position:absolute;left:0;right:0;top:34px;height:150px">'
+            sub = MUTE if bg == PANEL else "#A3A8A5"
+            cells += (f'<div class="tile" style="position:absolute;left:{left:.0f}px;top:{top:.0f}px;width:{tw:.0f}px;height:{th:.0f}px;background:{bg}">'
+                      f'<div class="center" style="position:absolute;left:0;right:0;top:40px;height:152px">'
                       f'<div style="position:relative">{body(ink)}'
                       f'<div style="position:absolute;{pos}">{T.badge(key, 44, ring=bg)}</div></div></div>'
-                      f'<div style="position:absolute;left:18px;right:18px;bottom:18px;color:{ink if bg != PANEL else T.BLACK}">'
-                      f'<div style="font-size:16px;font-weight:600">{esc(name)}</div><div style="font-size:13px;opacity:.7">{esc(meaning)}</div></div></div>')
+                      f'<div style="position:absolute;left:20px;right:20px;bottom:20px;color:{ink if bg != PANEL else T.BLACK}">'
+                      f'<div style="font-size:17px;font-weight:600">{esc(name)}</div><div style="font-size:14px;line-height:1.4;margin-top:2px;color:{sub}">{esc(meaning)}</div></div></div>')
         return cells
 
-    b.add(f"""<h1 class="a" style="left:{ML}px;top:{MT}px">{esc(d["name"])} with the six statuses</h1>
-      <p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">The mark stays the same. Only the badge on its shoulder changes, so the logo never turns red or grey.</p>
-      {row(176, PANEL, T.BLACK, "light")}{row(446, T.BLACK, T.CHALK, "dark")}""", title=d["name"])
+    b.add(f"""{title_h1(f'{d["name"]} with the six statuses')}
+      {lede("The mark stays the same. Only the badge on its shoulder changes, so the logo never turns red or grey.")}
+      {row(TOP, PANEL, T.BLACK, "light")}{row(TOP + th + G, T.BLACK, T.CHALK, "dark")}""", title=d["name"])
 
 
 CENTRE_LIGHT_SOLID = {"n": 7, "name": "Centre Light", "id": "7.2", "lock": os.path.join(R2, "D7_CentreLight", "solid_lockup.svg"),
                       "idea": "The centre of the pitch as a solid disc, with the centre circle and halfway line carved in like painted lines. The spot lights green when a game is on."}
-
-
-def side_by_side(b, group):
-    """Side by side: each lead option as its logo, its name and the one-line explanation of the idea."""
-    n = len(group)
-    cw = (SP(12) - (n - 1) * G) / n
-    cards = ""
-    for k, d in enumerate(group):
-        if "lock" in d:  # an extra option shown beside its direction's lead (e.g. 7.2)
-            lockp, oid, idea = d["lock"], d["id"], d["idea"]
-        else:
-            bd = os.path.join(R2, "builds", LEAD[d["n"]], "build")
-            lockp, oid = os.path.join(bd, "lockup-colour.svg"), LEAD[d["n"]].rsplit("_", 1)[1]
-            idea = json.load(open(os.path.join(bd, "build.json")))["idea"]
-        left = ML + k * (cw + G)
-        cards += (f'<div class="panel" style="left:{left:.0f}px;top:176px;width:{cw:.0f}px;height:{H - 176 - MB - 20}px">'
-                  f'<div class="center" style="position:absolute;left:16px;right:16px;top:16px;height:390px;border-radius:16px;background:{T.CHALK}">'
-                  f'{svgfile(lockp, cw * .74, 140)}</div>'
-                  f'<div class="a" style="left:28px;right:28px;top:434px">'
-                  f'<div style="display:flex;gap:12px;align-items:baseline"><span class="id" style="font-size:24px">{esc(oid)}</span>'
-                  f'<span style="font-size:20px;font-weight:600">{esc(d["name"])}</span></div>'
-                  f'<p style="font-size:16px;line-height:1.5;margin-top:12px;color:#3D3F3E">{esc(idea)}</p></div></div>')
-    b.add(f'<h1 class="a" style="left:{ML}px;top:{MT}px">Side by side</h1>{cards}', title="Side by side")

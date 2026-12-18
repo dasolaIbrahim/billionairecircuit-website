@@ -30,7 +30,7 @@ UNB = os.path.expanduser("~/.cache/make-logo/fonts/archivo/Archivo[wdth,wght].tt
 shutil.copy(os.path.join(BOOK, "fonts", "book.ttf"), os.path.join(OUT, "book.ttf"))
 shutil.copy(UNB, os.path.join(OUT, "display.ttf"))
 
-DARK, GREEN, INK, PAPER, MUTED = "#0C0D0D", T.LIVE, "#141515", "#F3F1EC", "#6C6A64"
+DARK, GREEN, INK, PAPER, MUTED = "#0C0D0D", T.LIVE, "#141515", "#F3F1EC", "#6C6A64"  # MUTED: 4.8:1 on paper, 5.4:1 on white
 
 
 def logo(colour, h):
@@ -46,7 +46,10 @@ def img(path):
     return "data:image/png;base64," + base64.b64encode(open(path, "rb").read()).decode()
 
 
-# round-1 document CSS, plus the R2 component classes mapped onto it (display = Unbounded 600, text = Book)
+# one type ramp for the whole deck (px at 1600 x 900): 14 label, 17 body, 20 lede, 24 headline, 40 title, 56 opener name,
+# display above that. Titles and display type: Archivo Expanded 800 in capitals. Text: Inter Tight. Grid: 80 margins, 24 gutter,
+# titles at 64, content 192 to 800, footer 40 from the bottom.
+MX, MT, TOP, BOT = RB.ML, RB.MT, RB.TOP, RB.BOT
 CSS = f"""
 @font-face {{ font-family: "Book"; src: url("book.ttf"); font-weight: 100 900; }}
 @font-face {{ font-family: "Display"; src: url("display.ttf"); font-weight: 100 900; font-stretch: 62% 125%; }}
@@ -54,30 +57,27 @@ CSS = f"""
 @font-face {{ font-family: "T"; src: url("book.ttf"); font-weight: 100 900; }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 @page {{ size: 1600px 900px; margin: 0; }}
-body {{ font-family: "Book"; color: {INK}; -webkit-font-smoothing: antialiased; }}
+body {{ font-family: "Book"; color: {INK}; -webkit-font-smoothing: antialiased; font-size: 17px; line-height: 1.5; }}
 .pg {{ width: 1600px; height: 900px; position: relative; overflow: hidden; break-after: page; background: {PAPER}; }}
 .dark, .dk {{ background: {DARK}; color: #E9E9E4; }}
-.mega {{ font-family: "Display"; font-weight: 600; letter-spacing: -0.04em; line-height: .92; color: {GREEN}; }}
-.kicker {{ font-size: 14px; color: #8E8E88; }}
-.h {{ position: absolute; left: 64px; top: 58px; font-family: "Display"; font-size: 60px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: {INK}; }}
-h1 {{ position: absolute; font-family: "Display"; font-size: 48px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.04; color: {INK}; max-width: 860px; }}
-.sub {{ position: absolute; left: 68px; top: 140px; font-size: 18px; color: {MUTED}; }}
-p {{ font-size: 18px; line-height: 1.5; }}
+.kicker {{ font-size: 14px; color: #A3A8A5; }}
+p {{ font-size: 17px; line-height: 1.5; }}
 .a {{ position: absolute; }}
 .panel {{ position: absolute; border-radius: 24px; overflow: hidden; background: #FFFFFF; }}
 .tile {{ border-radius: 16px; overflow: hidden; background: #FFFFFF; position: relative; }}
-.disp {{ font-family: "Display"; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }}
-.lede {{ font-size: 18px; line-height: 1.45; color: {MUTED}; }}
+.lede {{ font-size: 20px; line-height: 1.45; color: {MUTED}; }}
 .small {{ font-size: 14px; line-height: 1.45; color: {MUTED}; }}
 .dk .small {{ color: #A3A8A5; }}
-.id {{ font-family: "Display"; font-weight: 600; font-size: 20px; letter-spacing: -0.02em; }}
 .center {{ display: flex; align-items: center; justify-content: center; }}
 ul.clean {{ list-style: none; }}
-ul.clean li {{ padding: 10px 0; border-top: 1px solid #D9D5CC; font-size: 16px; line-height: 1.45; }}
-.dk ul.clean li {{ border-color: #262A28; }}
-/* display face = the wordmark face: Archivo Expanded, heavy, set without negative tracking */
-.mega, .h, h1, h2, .disp, .id {{ font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; text-transform: uppercase !important; }}
-h1 {{ font-size: 40px !important; line-height: 1.08 !important; }}
+ul.clean li {{ padding: 12px 0; border-top: 1px solid #DEDAD2; font-size: 17px; line-height: 1.45; }}
+.dk ul.clean li {{ border-color: #2A2E2C; }}
+/* display face = the wordmark face: Archivo Expanded 800, capitals, tracking held at -0.005em (large sizes only) */
+.mega, .h, h1, h2, .disp, .id {{ font-family: "Display"; font-stretch: 125%; font-weight: 800; letter-spacing: -0.005em; text-transform: uppercase; line-height: 1; }}
+.mega {{ color: {GREEN}; line-height: .92; }}
+h1 {{ position: absolute; font-size: 40px; line-height: 1.08; color: {INK}; }}
+.dk h1, .dark h1 {{ color: #E9E9E4; }}
+.id {{ font-size: 24px; }}
 """
 
 TAG = re.compile(r"<h1 class=\"a\"")
@@ -90,49 +90,53 @@ def own_body(fn, *a):
     return [(body, dark) for body, dark, foot, title in b.pages]
 
 
+def designed_by(col, h):
+    return f'<div style="display:flex;align-items:center;gap:10px;font-size:14px;color:{col}"><span>Designed by</span>{logo(col, h)}</div>'
+
+
 def front():
     marks = [os.path.join(RB.R2, f) for f in ["D4_LivePin/pin_B_stadium_black.svg", "D7_CentreLight/mark_black.svg",
                                               "D5_ConvergenceCrest/bracket_black.svg", "D3_PixelScoreboard/pose_available.svg", "D6_PinInTheA/opt4_firstA.svg"]]
-    strip = "".join(f'<div style="width:56px;height:56px;display:flex;align-items:center;justify-content:center">{RB.svgfile(m, 44, 44, {T.BLACK: "#E9E9E4", "#B8FF2C": "#E9E9E4"})}</div>' for m in marks)
+    strip = "".join(f'<div style="width:56px;height:56px;display:flex;align-items:center;justify-content:center">{RB.svgfile(m, 40, 40, {T.BLACK: "#E9E9E4", "#B8FF2C": "#E9E9E4"})}</div>' for m in marks)
     return f"""<section class="pg dark">
-      <div class="kicker" style="position:absolute;left:64px;top:60px">Brand identity design, round 2</div>
-      <div class="kicker" style="position:absolute;right:64px;top:60px">December 2026</div>
-      <p style="position:absolute;right:64px;top:250px;width:430px;color:#B8B8B2;font-size:20px">Seven logo directions for ARENA, the home of local sport, reworked after our review call. Everything is now green and black, the status system is new, and each idea is explained before you see its options.</p>
-      <div class="mega" style="position:absolute;left:58px;bottom:150px;font-size:230px">ARENA</div>
-      <div style="position:absolute;left:64px;bottom:58px;display:flex;align-items:center;gap:10px;font-size:14px;color:#9A9A94"><span>Designed by</span>{logo("#9A9A94", 10)}</div>
-      <div style="position:absolute;right:64px;bottom:44px;display:flex;gap:14px">{strip}</div></section>"""
+      <div class="kicker" style="position:absolute;left:{MX}px;top:{MT}px">Brand identity design, round 2</div>
+      <div class="kicker" style="position:absolute;right:{MX}px;top:{MT}px;font-variant-numeric:tabular-nums">December 2026</div>
+      <p style="position:absolute;left:{RB.X(9):.0f}px;top:{TOP + 64}px;width:{RB.SP(4):.0f}px;color:#B9BDBA;font-size:20px;line-height:1.45">Seven logo directions for ARENA, the home of local sport, reworked after our review call. Everything is now green and black, the status system is new, and each idea is explained before you see its options.</p>
+      <div class="mega" style="position:absolute;left:{MX - 8}px;bottom:168px;font-size:230px">ARENA</div>
+      <div style="position:absolute;left:{MX}px;bottom:56px">{designed_by("#A3A8A5", 10)}</div>
+      <div style="position:absolute;right:{MX - 8}px;bottom:40px;display:flex;gap:16px">{strip}</div></section>"""
 
 
 def thanks():
     return f"""<section class="pg dark">
-      <div class="kicker" style="position:absolute;left:64px;top:60px">Brand identity design, round 2</div>
-      <div class="kicker" style="position:absolute;right:64px;top:60px">ARENA</div>
-      <p style="position:absolute;right:64px;top:250px;width:430px;color:#B8B8B2;font-size:20px">Your vote picks the final direction. We'll then package it with its colours, type, icons, status system and app assets in every size.</p>
-      <div class="mega" style="position:absolute;left:60px;bottom:150px;font-size:118px;line-height:1">Thank you<br><span style="color:#5DA57E">for your time.</span></div>
-      <div style="position:absolute;left:64px;bottom:58px;display:flex;align-items:center;gap:10px;font-size:14px;color:#9A9A94"><span>Designed by</span>{logo("#9A9A94", 10)}</div>
-      <div class="kicker" style="position:absolute;right:64px;bottom:60px">December 2026</div></section>"""
+      <div class="kicker" style="position:absolute;left:{MX}px;top:{MT}px">Brand identity design, round 2</div>
+      <div class="kicker" style="position:absolute;right:{MX}px;top:{MT}px">ARENA</div>
+      <p style="position:absolute;left:{RB.X(9):.0f}px;top:{TOP + 64}px;width:{RB.SP(4):.0f}px;color:#B9BDBA;font-size:20px;line-height:1.45">Your vote picks the final direction. We'll then package it with its colours, type, icons, status system and app assets in every size.</p>
+      <div class="mega" style="position:absolute;left:{MX - 6}px;bottom:168px;font-size:120px;line-height:1">Thank you<br><span style="color:#E9E9E4">for your time</span></div>
+      <div style="position:absolute;left:{MX}px;bottom:56px">{designed_by("#A3A8A5", 10)}</div>
+      <div class="kicker" style="position:absolute;right:{MX}px;bottom:56px;font-variant-numeric:tabular-nums">December 2026</div></section>"""
 
 
 def title(kicker, name, line=""):
     size = min(150, int(1440 / (len(name) * 0.8)))
     return f"""<section class="pg dark">
-      <div class="kicker" style="position:absolute;left:64px;top:60px;color:{GREEN}">{esc(kicker)}</div>
-      <div class="mega" style="position:absolute;left:52px;bottom:190px;font-size:{size}px;max-width:1500px">{esc(name)}</div>
-      {f'<p style="position:absolute;left:64px;bottom:96px;width:900px;color:#A9A9A3;font-size:19px">{esc(line)}</p>' if line else ''}</section>"""
+      <div class="kicker" style="position:absolute;left:{MX}px;top:{MT}px;color:{GREEN}">{esc(kicker)}</div>
+      <div class="mega" style="position:absolute;left:{MX - 8}px;bottom:200px;font-size:{size}px;max-width:1500px">{esc(name)}</div>
+      {f'<p style="position:absolute;left:{MX}px;bottom:128px;width:{RB.SP(8):.0f}px;color:#B9BDBA;font-size:20px;line-height:1.45">{esc(RB.tidy(line))}</p>' if line else ''}</section>"""
 
 
 def contents(toc):
     rows = []
-    for group, items in toc:
-        rows.append(f'<div style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:{MUTED};margin:18px 0 6px">{esc(group)}</div>')
+    for gi, (group, items) in enumerate(toc):
+        rows.append(f'<div style="font-size:14px;color:{MUTED};margin:{0 if gi == 0 else 32}px 0 8px">{esc(group)}</div>')
         for num, name, page in items:
-            rows.append(f'<div style="display:flex;align-items:baseline;gap:22px;border-top:1px solid #D9D5CC;padding:8px 0">'
-                        f'<span style="width:44px;font-size:15px;font-weight:600">{esc(num)}</span>'
-                        f'<span style="flex:1;font-size:22px;letter-spacing:-.02em">{esc(name)}</span>'
-                        f'<span style="font-size:15px;color:{MUTED};font-variant-numeric:tabular-nums">{page:02d}</span></div>')
-    return f"""<section class="pg"><div class="h" style="font-size:64px;top:60px">Contents</div>
-      <p style="position:absolute;left:68px;top:250px;width:420px;color:{MUTED};font-size:18px">We start with what changed since the call, then colour and status. After that come the seven directions, then all seven side by side.</p>
-      <div style="position:absolute;left:640px;right:64px;top:34px">{''.join(rows)}</div></section>"""
+            rows.append(f'<div style="display:flex;align-items:baseline;gap:24px;border-top:1px solid #DEDAD2;padding:10px 0">'
+                        f'<span style="width:24px;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums">{esc(num)}</span>'
+                        f'<span style="flex:1;font-size:20px">{esc(name)}</span>'
+                        f'<span style="font-size:17px;color:{MUTED};font-variant-numeric:tabular-nums">{page:02d}</span></div>')
+    return f"""<section class="pg"><h1 style="left:{MX}px;top:{MT}px">Contents</h1>
+      <p class="lede" style="position:absolute;left:{MX}px;top:{TOP}px;width:{RB.SP(4):.0f}px">We start with what changed since the call, then colour and status. After that come the seven directions, then all seven side by side.</p>
+      <div style="position:absolute;left:{RB.X(7):.0f}px;right:{MX}px;top:{MT + 4}px">{''.join(rows)}</div></section>"""
 
 
 def picture(heading, sub, png):
@@ -149,23 +153,35 @@ def patch_book():
     p = os.path.join(BOOK, "index.html")
     s = open(p).read()
     s = re.sub(r"<tr><td>nearest reference</td>.*?</tr>", "", s)
+    lw = RB.SP(8)  # mockup grid on the use and build pages: 8 columns left, 4 right, two rows on the left
+    rh = (BOT - MT - RB.G) / 2
     over = f"""<style id="r2patch">
 @font-face {{ font-family: "ArenaDisplay"; src: url("fonts/display.ttf"); font-weight: 100 900; font-stretch: 62% 125%; }}
-.label h2, section.page h2 {{ font-family: "ArenaDisplay" !important; font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; font-size: 40px !important; text-transform: uppercase !important; }}
-h2 {{ line-height: 1 !important; color: {INK} !important; }}
-/* display face = the wordmark face: Archivo Expanded, heavy, set without negative tracking */
-.mega, .h, h1, h2, .disp, .id {{ font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; text-transform: uppercase !important; }}
-h1 {{ font-size: 40px !important; line-height: 1.08 !important; }}
-.label {{ top: 52px !important; }}
+/* titles: Archivo Expanded 800 in capitals, 40 px, at the deck's title position (80, 64) */
+.label {{ left: {MX}px !important; top: {MT}px !important; }}
+.label h2, section.page h2 {{ font-family: "ArenaDisplay" !important; font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; font-size: 40px !important; line-height: 1.08 !important; text-transform: uppercase !important; color: {INK} !important; }}
 .foot, .num {{ display: none !important; }}
 section.page {{ background: {PAPER}; }}
-/* inset the full-bleed mockup tiles so the document footer fits, and keep tile labels readable on dark green */
-section.page > .tile {{ transform: scale(.94); transform-origin: 50% 44%; }}
+/* one radius for panels (24); paper-coloured tiles become white panels so they read against the page */
+.tile, .sizes .t {{ border-radius: 24px !important; }}
+.tile[style*="background:#F3F1EA"], .sizes .t[style*="background:#F3F1EA"] {{ background: #FFFFFF !important; }}
+/* use and build pages: the deck grid (80 margins, 24 gutter, 64 to 800) instead of 30 px full bleed */
+section.page > .tile:first-child {{ left: {MX}px !important; top: {MT}px !important; width: {lw:.0f}px !important; height: {rh:.0f}px !important; }}
+section.page > .tile:first-child + .tile {{ left: {MX}px !important; top: {MT + rh + RB.G:.0f}px !important; width: {lw:.0f}px !important; height: {rh:.0f}px !important; }}
+section.page > .tile:first-child + .tile + .tile {{ left: {RB.X(9):.0f}px !important; top: {MT}px !important; width: {RB.SP(4):.0f}px !important; height: {BOT - MT}px !important; }}
+.poster {{ padding: 48px 40px !important; }}
+.poster h4 {{ font-size: 48px !important; }}
+.phone em {{ font-size: 12px !important; height: 14px !important; }}
+.phone .note span {{ font-size: 13px !important; }}
+/* sizes page */
+.sizes {{ left: {MX}px !important; right: {MX}px !important; top: {TOP}px !important; gap: {RB.G}px !important; }}
+.sizes .t {{ height: 296px !important; }}
+.sizes + .tile {{ left: {MX}px !important; right: {MX}px !important; top: {TOP + 296 + RB.G}px !important; height: {BOT - TOP - 296 - RB.G}px !important; }}
+.sizes .t small {{ left: 24px !important; top: 24px !important; font-size: 14px !important; opacity: 1 !important; color: {MUTED} !important; }}
+.sizes .t:nth-child(2) small, .sizes .t:nth-child(3) small {{ color: #C9CCC9 !important; }}
+.sizes .t[style*="background:#B8FF2C"] small {{ color: {INK} !important; }}
+.sizes .t .cap, .sizes .t span[style*="font-size:12px"] {{ font-size: 14px !important; opacity: 1 !important; color: {MUTED} !important; }}
 .cmp table {{ display: none !important; }}
-.cmp .t {{ height: 520px !important; }}
-.cmp .t svg:first-child {{ transform: scale(1.8); }}
-.cmp h3 {{ font-size: 22px !important; margin-top: 20px !important; }}
-.sizes .t:nth-child(2) small, .sizes .t:nth-child(3) small {{ color: {PAPER} !important; opacity: .8 !important; }}
 </style></head>"""
     # replace any earlier patch (old ones have no id: they start with the Display @font-face) with the current one
     s = re.sub(r'<style( id="r2patch")?>\s*@font-face \{ font-family: "(Arena)?Display"; src: url\("fonts/display.ttf"\).*?</style></head>', "</head>", s, count=1, flags=re.S)
@@ -236,12 +252,11 @@ def main():
         if not x[2]:
             foots.append('<section class="pg" style="background:transparent"></section>')
             continue
-        col = "#9A9A94" if x[3] else "#8B887F"
-        lg = "#9A9A94" if x[3] else "#8B887F"
+        col = "#A3A8A5" if x[3] else MUTED
         foots.append(f'<section class="pg" style="background:transparent">'
-                     f'<div style="position:absolute;left:64px;bottom:30px;font-size:13px;color:{col}">ARENA logo directions, round 2</div>'
-                     f'<div style="position:absolute;right:64px;bottom:28px;display:flex;align-items:center;gap:9px;font-size:13px;color:{col}">'
-                     f'<span>Designed by</span>{logo(lg, 9.5)}<span style="margin-left:18px;font-variant-numeric:tabular-nums">{n:02d}</span></div></section>')
+                     f'<div style="position:absolute;left:{MX}px;bottom:40px;font-size:14px;line-height:20px;color:{col}">ARENA logo directions, round 2</div>'
+                     f'<div style="position:absolute;right:{MX}px;bottom:40px;height:20px;display:flex;align-items:center;gap:10px;font-size:14px;color:{col}">'
+                     f'<span>Designed by</span>{logo(col, 9.5)}<span style="margin-left:16px;font-variant-numeric:tabular-nums">{n:02d}</span></div></section>')
     open(os.path.join(OUT, "foot.html"), "w").write(f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS} html,body{{background:transparent}}</style></head><body>{"".join(foots)}</body></html>')
     subprocess.run(["node", os.path.join(HERE, "print_pages.mjs"), os.path.join(OUT, "own.html"), os.path.join(OUT, "foot.html")], check=True)
     ownr, mlr, footr = PdfReader(os.path.join(OUT, "own.pdf")), PdfReader(os.path.join(BOOK, "logobook.pdf")), PdfReader(os.path.join(OUT, "foot.pdf"))

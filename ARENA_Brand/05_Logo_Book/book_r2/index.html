@@ -63,21 +63,31 @@ section.page.cover { background: #161616; color: #fff; }
 .credits td { padding: 12px 16px 12px 0; border-bottom: 1px solid #e5e5e5; word-break: break-all; }
 </style><style id="r2patch">
 @font-face { font-family: "ArenaDisplay"; src: url("fonts/display.ttf"); font-weight: 100 900; font-stretch: 62% 125%; }
-.label h2, section.page h2 { font-family: "ArenaDisplay" !important; font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; font-size: 40px !important; text-transform: uppercase !important; }
-h2 { line-height: 1 !important; color: #141515 !important; }
-/* display face = the wordmark face: Archivo Expanded, heavy, set without negative tracking */
-.mega, .h, h1, h2, .disp, .id { font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; text-transform: uppercase !important; }
-h1 { font-size: 40px !important; line-height: 1.08 !important; }
-.label { top: 52px !important; }
+/* titles: Archivo Expanded 800 in capitals, 40 px, at the deck's title position (80, 64) */
+.label { left: 80px !important; top: 64px !important; }
+.label h2, section.page h2 { font-family: "ArenaDisplay" !important; font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; font-size: 40px !important; line-height: 1.08 !important; text-transform: uppercase !important; color: #141515 !important; }
 .foot, .num { display: none !important; }
 section.page { background: #F3F1EC; }
-/* inset the full-bleed mockup tiles so the document footer fits, and keep tile labels readable on dark green */
-section.page > .tile { transform: scale(.94); transform-origin: 50% 44%; }
+/* one radius for panels (24); paper-coloured tiles become white panels so they read against the page */
+.tile, .sizes .t { border-radius: 24px !important; }
+.tile[style*="background:#F3F1EA"], .sizes .t[style*="background:#F3F1EA"] { background: #FFFFFF !important; }
+/* use and build pages: the deck grid (80 margins, 24 gutter, 64 to 800) instead of 30 px full bleed */
+section.page > .tile:first-child { left: 80px !important; top: 64px !important; width: 952px !important; height: 356px !important; }
+section.page > .tile:first-child + .tile { left: 80px !important; top: 444px !important; width: 952px !important; height: 356px !important; }
+section.page > .tile:first-child + .tile + .tile { left: 1056px !important; top: 64px !important; width: 464px !important; height: 736px !important; }
+.poster { padding: 48px 40px !important; }
+.poster h4 { font-size: 48px !important; }
+.phone em { font-size: 12px !important; height: 14px !important; }
+.phone .note span { font-size: 13px !important; }
+/* sizes page */
+.sizes { left: 80px !important; right: 80px !important; top: 192px !important; gap: 24px !important; }
+.sizes .t { height: 296px !important; }
+.sizes + .tile { left: 80px !important; right: 80px !important; top: 512px !important; height: 288px !important; }
+.sizes .t small { left: 24px !important; top: 24px !important; font-size: 14px !important; opacity: 1 !important; color: #6C6A64 !important; }
+.sizes .t:nth-child(2) small, .sizes .t:nth-child(3) small { color: #C9CCC9 !important; }
+.sizes .t[style*="background:#B8FF2C"] small { color: #141515 !important; }
+.sizes .t .cap, .sizes .t span[style*="font-size:12px"] { font-size: 14px !important; opacity: 1 !important; color: #6C6A64 !important; }
 .cmp table { display: none !important; }
-.cmp .t { height: 520px !important; }
-.cmp .t svg:first-child { transform: scale(1.8); }
-.cmp h3 { font-size: 22px !important; margin-top: 20px !important; }
-.sizes .t:nth-child(2) small, .sizes .t:nth-child(3) small { color: #F3F1EC !important; opacity: .8 !important; }
 </style></head><body><section class="page cover" id="p01" style="">
       <div class="left"><div class="kicker">Find a court near you, book a slot and play</div></div>
       <h1>ARENA</h1><div class="sub">Logo directions</div>
