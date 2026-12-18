@@ -1,57 +1,57 @@
 {
  "model": "openai/whisper-base (transformers)",
- "words": 59,
- "heard": 58,
+ "words": 72,
+ "heard": 71,
  "near": 1,
  "lines": [
   {
    "id": "l1",
-   "said": "Game tonight? There's one on near you.",
-   "heard": "Game tonight, there's one on near you.",
+   "said": "Want a game tonight? There's one on near you.",
+   "heard": "Want a game tonight, there's one on near you.",
    "missing": [],
    "near": []
   },
   {
    "id": "l2",
-   "said": "Open ARENA. Every live pin is a game going on right now.",
-   "heard": "Open Arena, every live pin is a game going on right now.",
+   "said": "Open ARENA, and every live pin is a game going on right now.",
+   "heard": "Open Arena and every live pin is a game going on right now.",
    "missing": [],
    "near": []
   },
   {
    "id": "l3",
-   "said": "See who's playing, and how many spots are left.",
-   "heard": "See who's playing and how many spots are left.",
+   "said": "See who's on court and how many spots are left. Tap join to take one.",
+   "heard": "See who's on court and how many spots are left. Tap join to take one.",
    "missing": [],
    "near": []
   },
   {
    "id": "l4",
-   "said": "Tap join. You're in.",
-   "heard": "Top join you're in.",
+   "said": "Then go and play. It's first to eleven, and the winner stays on.",
+   "heard": "Then go and play its first to 11 and the winner stays on.",
    "missing": [],
    "near": [
-    "tap~top"
+    "it's~its"
    ]
   },
   {
    "id": "l5",
-   "said": "Then go and play. First to eleven, winner stays on.",
-   "heard": "Then go and play first to 11 winner stays on.",
+   "said": "When the game's done, share the result.",
+   "heard": "When the game's done, share the result.",
    "missing": [],
    "near": []
   },
   {
    "id": "l6",
-   "said": "Post the result, and your friends tap in for the next one.",
-   "heard": "Post the result and your friends tap in for the next one.",
+   "said": "Your friends can tap in for the next one.",
+   "heard": "Your friends can tap in for the next one.",
    "missing": [],
    "near": []
   },
   {
    "id": "l7",
-   "said": "ARENA. Find a game tonight.",
-   "heard": "Arena find a game tonight.",
+   "said": "Find a game tonight on ARENA.",
+   "heard": "Find a game tonight on Arena.",
    "missing": [],
    "near": []
   }

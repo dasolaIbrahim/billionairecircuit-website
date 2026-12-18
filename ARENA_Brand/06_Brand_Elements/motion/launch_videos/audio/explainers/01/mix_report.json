@@ -4,74 +4,82 @@
  "lufs": -14.02,
  "truePeakDbtp": -2.5,
  "ceilingDbtp": -2.5,
- "limiterMaxDb": 2.45,
- "masterGainDb": 4.27,
+ "limiterMaxDb": 1.13,
+ "masterGainDb": 3.26,
  "clipped": 0,
- "duckDb": -9.0,
+ "duckDb": -11.0,
+ "sfxTrimDb": -4.0,
+ "sfxDipDb": -3.0,
  "voLufsEachLine": -16.0,
  "seconds": 26.0,
+ "words": 72,
  "voiceLines": {
   "issues": [],
-  "smallestGapFrames": 6,
+  "smallestGapFrames": 21,
   "lines": [
    {
     "id": "l1",
     "start": 8,
-    "frames": 49,
-    "max": 80
-   },
-   {
-    "id": "l2",
-    "start": 104,
-    "frames": 99,
-    "max": 112
-   },
-   {
-    "id": "l3",
-    "start": 228,
-    "frames": 68,
+    "frames": 60,
     "max": 72
    },
    {
+    "id": "l2",
+    "start": 98,
+    "frames": 106,
+    "max": 106
+   },
+   {
+    "id": "l3",
+    "start": 225,
+    "frames": 126,
+    "max": 128
+   },
+   {
     "id": "l4",
-    "start": 302,
-    "frames": 31,
-    "max": 50
+    "start": 372,
+    "frames": 101,
+    "max": 104
    },
    {
     "id": "l5",
-    "start": 360,
-    "frames": 80,
-    "max": 112
+    "start": 494,
+    "frames": 48,
+    "max": 52
    },
    {
     "id": "l6",
-    "start": 488,
-    "frames": 80,
-    "max": 176
+    "start": 564,
+    "frames": 52,
+    "max": 98
    },
    {
     "id": "l7",
-    "start": 680,
+    "start": 684,
     "frames": 43,
-    "max": 54
+    "max": 52
    }
   ]
  },
  "voiceOverBedDb": {
   "perLine": [
-   21.4,
-   18.4,
-   19.3,
-   12.1,
-   18.8,
-   20.2,
-   21.3
+   22.1,
+   21.3,
+   21.2,
+   20.8,
+   23.5,
+   21.5,
+   22.9
   ],
-  "lowest": 12.1,
-  "median": 19.3
+  "lowest": 20.8,
+  "median": 21.5,
+  "worst50msP10": 14.3
  },
- "duckMeasuredDb": 9.0,
- "sub30Dbfs": -56.2,
- "over5kDbfs": -31.2
+ "duckMeasuredDb": 11.0,
+ "sub30Dbfs": -58.2,
+ "over5kDbfs": -30.8,
+ "ending": {
+  "hitOverBreakDb": 28.6,
+  "tailDbfs": -85.6
+ }
 }

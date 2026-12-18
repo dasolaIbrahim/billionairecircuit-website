@@ -4,45 +4,45 @@
  "lines": [
   {
    "id": "l1",
-   "text": "Game tonight? There's one on near you.",
+   "text": "Want a game tonight? There's one on near you.",
    "start": 8,
-   "max_frames": 80
-  },
-  {
-   "id": "l2",
-   "text": "Open ARENA. Every live pin is a game going on right now.",
-   "start": 104,
-   "max_frames": 112
-  },
-  {
-   "id": "l3",
-   "text": "See who's playing, and how many spots are left.",
-   "start": 228,
    "max_frames": 72
   },
   {
+   "id": "l2",
+   "text": "Open ARENA, and every live pin is a game going on right now.",
+   "start": 98,
+   "max_frames": 106
+  },
+  {
+   "id": "l3",
+   "text": "See who's on court and how many spots are left. Tap join to take one.",
+   "start": 225,
+   "max_frames": 128
+  },
+  {
    "id": "l4",
-   "text": "Tap join. You're in.",
-   "start": 302,
-   "max_frames": 50
+   "text": "Then go and play. It's first to eleven, and the winner stays on.",
+   "start": 372,
+   "max_frames": 104
   },
   {
    "id": "l5",
-   "text": "Then go and play. First to eleven, winner stays on.",
-   "start": 360,
-   "max_frames": 112
+   "text": "When the game's done, share the result.",
+   "start": 494,
+   "max_frames": 52
   },
   {
    "id": "l6",
-   "text": "Post the result, and your friends tap in for the next one.",
-   "start": 488,
-   "max_frames": 176
+   "text": "Your friends can tap in for the next one.",
+   "start": 564,
+   "max_frames": 98
   },
   {
    "id": "l7",
-   "text": "ARENA. Find a game tonight.",
-   "start": 680,
-   "max_frames": 54
+   "text": "Find a game tonight on ARENA.",
+   "start": 684,
+   "max_frames": 52
   }
  ]
 }

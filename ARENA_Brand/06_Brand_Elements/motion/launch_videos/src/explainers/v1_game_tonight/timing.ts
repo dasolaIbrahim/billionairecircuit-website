@@ -35,7 +35,7 @@ export const SCENES = {
 
 export const CUTS = [SCENES.find[0], SCENES.join[0], SCENES.play[0], SCENES.final[0], SCENES.share[0], SCENES.end[0]];
 
-// Hook: the notification drops in once "Game tonight? There's one on near you" is said.
+// Hook: the notification drops in as "Want a game tonight? There's one on near you" ends.
 export const NOTIFY_AT = b(3.5);
 // Find: four pins land on the beat, the count climbs, Yaba Court's card rises and the camera leans in.
 export const PINS_AT = [b(7), b(7.5), b(8), b(9)];
