@@ -48,10 +48,11 @@ SPECS["D1_CourtLines_1.1"] = {"name": "ARENA", "title": "1.1 Court Lines", "kind
 # 2.2 Match Day (Archivo Expanded Black, lowercase), mark = its double-storey a
 arch = RT.font("Archivo", wght=900, wdth=125)
 SPECS["D2_MatchDay_2.2"] = {"name": "ARENA", "title": "2.2 Match Day", "kind": "wordmark",
-    "idea": "ARENA set big and wide like a match-day poster, in heavy lowercase with a proper two-storey a.",
+    "idea": "ARENA set big and wide like a match-day poster, in heavy lowercase with a proper two-storey a, and a green full stop: game on.",
     "grid": 48, "mark": [path_shape(RT.glyphs(arch, "a")[0], cap=36)],
-    "wordmark": {"text": "arena", "font": "Archivo", "weight": 900, "axes": {"wght": 900, "wdth": 125}, "tracking": -10},
-    "lockup": {"mode": "word"}, "palette": dict(PAL)}
+    "wordmark": {"text": "arena", "font": "Archivo", "weight": 900, "axes": {"wght": 900, "wdth": 125}, "tracking": -10,
+                 "dot": True, "dot_size": 0.167},  # the square green full stop: the only Match Day option kept (2.2 with full stop)
+    "lockup": {"mode": "word"}, "palette": dict(PAL), "colour_accent": T.PITCH}
 
 # 3.1 Pixel Scoreboard
 _s, _a = PX.pose("idle")
@@ -117,6 +118,6 @@ if __name__ == "__main__":
         for f in os.listdir(os.path.join(d, "build")):
             if f.endswith("-colour.svg"):
                 p = os.path.join(d, "build", f)
-                s = open(p).read().replace(f'fill="{spec["palette"]["accent"]}"', f'fill="{T.LIVE}"')
+                s = open(p).read().replace(f'fill="{spec["palette"]["accent"]}"', f'fill="{spec.get("colour_accent", T.LIVE)}"')
                 open(p, "w").write(s)
         print(k, r["mark_box"])

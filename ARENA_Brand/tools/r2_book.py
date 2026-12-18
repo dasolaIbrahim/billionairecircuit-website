@@ -131,8 +131,8 @@ DIRS = [
     {"n": 2, "name": "Match Day", "kind": "Wordmark",
      "say": "ARENA set big and wide, like a poster for match day.",
      "parts": [("The type", "A wide, heavy letterform you can read from across the street."),
-               ("The a", "The round 1 a didn't look like an a. Three of the four new ones use a two-storey a, as in print."),
-               ("The full stop", "Optional, in pitch green. You'll see it both ways.")],
+               ("The a", "The round 1 a didn't look like an a. This one is a two-storey a, as in print."),
+               ("The full stop", "A square full stop in pitch green. Game on.")],
      "why": "Built for posters, social, tournaments and kit, and it keeps the green you loved."},
     {"n": 3, "name": "Pixel Scoreboard", "kind": "Symbol with a character",
      "say": "A map pin made of scoreboard pixels, with a different face for each status in the app.",
@@ -171,10 +171,7 @@ def options_for(n):
     p = lambda *a: os.path.join(R2, *a)
     return {
         1: [("1.1", "With the A from round 1, option 4", p("D1_CourtLines", "wordmark.svg"), None)],
-        2: [("2.1", "Syne, with a two-storey a", p("D2_MatchDay", "M1_syne_archivo_a_dot.svg"), None),
-            ("2.2", "Archivo Expanded, all lowercase", p("D2_MatchDay", "M2_archivo_expanded_dot.svg"), None),
-            ("2.3", "Anybody Expanded, all lowercase", p("D2_MatchDay", "M3_anybody_expanded_dot.svg"), None),
-            ("2.4", "Syne in capitals", p("D2_MatchDay", "M4_syne_caps_dot.svg"), None)],
+        2: [("2.2", "Archivo Expanded, all lowercase", p("D2_MatchDay", "M2_archivo_expanded_dot.svg"), None)],
         3: [("3.1", "Pixel pin", p("D3_PixelScoreboard", "pose_available.svg"), None)],
         4: [("4.2", "Stadium head with a pitch inside", p("D4_LivePin", "pin_B_stadium_colour.svg"), None)],
         5: [("5.1", "Open bracket", p("D5_ConvergenceCrest", "bracket_colour.svg"), None),
@@ -237,7 +234,7 @@ def changes(b, pages):
     items = [("Colours were all over the place", "Now it's green and black: dark green, bright green, black and chalk. Blue, gold and orange are gone.", "Colour"),
              ("Live should always be green; red only for closed", "Live, available and booked are green. Full is amber, ask is grey, and only closed is red. The X is gone.", "Status"),
              ("Convergence Crest and Centre Light needed explaining", "Each direction now starts with a page that explains the idea in plain words.", "Each opener"),
-             ("Match Day's lowercase a isn't giving", "Four new options, three with a two-storey a. You'll see each with and without the full stop.", "Direction 2"),
+             ("Match Day's lowercase a isn't giving", "One option now: Archivo Expanded in lowercase, with a two-storey a and a green full stop.", "Direction 2"),
              ("Pins per type of court; pin looks like a map pin", "One pin, drawn one way with a stadium-shaped head, and a version for each of seven sports.", "Direction 4"),
              ("Crest looked like a coat of arms; gold isn't ours", "Now a left-to-right bracket in green and black, with ARENA on top.", "Direction 5"),
              ("Different A's; last A looked like a spaceship; letters not level", "We refined 1, 3, 4 and 5. The last A now comes to a point and the letters look level.", "Direction 6"),
@@ -328,33 +325,14 @@ def court_lines_page(b):
 
 
 def match_day_page(b):
+    """Match Day has one option: 2.2, Archivo Expanded in lowercase with the green full stop."""
     p = lambda f: os.path.join(R2, "D2_MatchDay", f)
-    opts = options_for(2)
-    html = f'<h1 class="a" style="left:{ML}px;top:{MT}px">Match Day’s a, four ways</h1>'
-    html += f'<p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">Each one has the green full stop here. Page {{dotpage}} shows 2.1 to 2.4 with and without it.</p>'
-    tw, th = (SP(12) - G) / 2, 300
-    for i, (oid, label, path, _) in enumerate(opts):
-        r, c = divmod(i, 2)
-        span_full = i == 4
-        w = SP(12) if span_full else tw
-        left = ML + (0 if span_full else c * (tw + G))
-        tp = 176 + r * (th + G)
-        bg = T.NIGHT if span_full else PANEL
-        rec = {T.BLACK: T.CHALK, T.PITCH: T.LIVE} if span_full else None
-        html += (f'<div class="panel center" style="left:{left:.0f}px;top:{tp:.0f}px;width:{w:.0f}px;height:{th}px;background:{bg}">{svgfile(path, (w if not span_full else tw) * .74, 110, rec)}'
-                 f'<div class="a" style="left:26px;top:20px;display:flex;gap:14px;align-items:baseline;{"color:" + T.CHALK if span_full else ""}"><span class="id" style="font-size:24px">{oid}</span>'
-                 f'<span class="small" style="{"color:#C9CCC9" if span_full else ""}">{esc(label)}</span></div></div>')
-    b.add(html, title="Match Day")
-    # without the dot + reversed
-    nd = [("2.1", "M1_syne_archivo_a"), ("2.2", "M2_archivo_expanded"), ("2.3", "M3_anybody_expanded"), ("2.4", "M4_syne_caps")]
-    h2 = f'<h1 class="a" style="left:{ML}px;top:{MT}px">Full stop or no full stop</h1>'
-    h2 += f'<p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">You were split on this, so here are both. Without on the left, with on the right, on black.</p>'
-    for i, (oid, k) in enumerate(nd):
-        tp = 176 + i * 150
-        h2 += (f'<div class="panel center" style="left:{ML}px;top:{tp}px;width:{SP(6):.0f}px;height:130px">{svgfile(p(k + ".svg"), SP(6)*.7, 60)}'
-               f'<span class="a id" style="left:22px;top:16px">{oid}</span></div>'
-               f'<div class="panel center" style="left:{X(7):.0f}px;top:{tp}px;width:{SP(6):.0f}px;height:130px;background:{T.BLACK}">{svgfile(p(k + "_reversed_dot.svg"), SP(6)*.7, 60)}</div>')
-    return b.add(h2, title="Match Day")
+    hh = H - 176 - MB - 20
+    b.add(f"""<h1 class="a" style="left:{ML}px;top:{MT}px">The Match Day option</h1>
+      <p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">One option: Archivo Expanded in lowercase, with a two-storey a and a square full stop in pitch green.</p>
+      <div class="panel center" style="left:{ML}px;top:176px;width:{SP(12):.0f}px;height:{hh * .6:.0f}px">{svgfile(p("M2_archivo_expanded_dot.svg"), SP(12) * .62, 190)}
+        <div class="a" style="left:26px;top:20px;display:flex;gap:14px;align-items:baseline"><span class="id" style="font-size:24px">2.2</span><span class="small">Archivo Expanded, all lowercase</span></div></div>
+      <div class="panel center" style="left:{ML}px;top:{176 + hh * .6 + G:.0f}px;width:{SP(12):.0f}px;height:{hh * .4 - G:.0f}px;background:{T.BLACK}">{svgfile(p("M2_archivo_expanded_reversed_dot.svg"), SP(12) * .4, 110)}</div>""", title="Match Day")
 
 
 def pixel_page(b):
@@ -566,7 +544,10 @@ def status_page(b, d):
     _vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', open(mark).read()).group(1).split()]
     _sc = 112 / max(_vb[2], _vb[3])
     _mw, _mh = _vb[2] * _sc, _vb[3] * _sc
-    pos = _badge_anchor(mark, _mw, _mh)
+    # as in round 1 (system_sheet.py): the badge's centre sits on the top-right corner of the mark's box, nudged in
+    # by 0.35 of its radius, like a notification badge on an app icon; its ring knocks it into the mark
+    _r = 22
+    pos = f"left:{_mw - .35 * _r - _r:.1f}px;top:{.35 * _r - _r:.1f}px"
     body = lambda ink: svgfile(mark, 112, 112, {"#151515": ink})
     if d["n"] == 4:  # Live Pin: the status badge takes the place of its own live dot, inside the dot's cut-out
         col = os.path.join(R2, "builds", LEAD[4], "build", "mark-colour.svg")

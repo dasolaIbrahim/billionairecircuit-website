@@ -2,13 +2,13 @@
  "Colour": 5,
  "Status": 6,
  "Each opener": 8,
- "Notifications": 54,
- "Icons": 55,
+ "Notifications": 53,
+ "Icons": 54,
  "Direction 1": 8,
  "Direction 2": 14,
- "Direction 3": 21,
- "Direction 4": 26,
- "Direction 5": 33,
- "Direction 6": 39,
- "Direction 7": 45
+ "Direction 3": 20,
+ "Direction 4": 25,
+ "Direction 5": 32,
+ "Direction 6": 38,
+ "Direction 7": 44
 }

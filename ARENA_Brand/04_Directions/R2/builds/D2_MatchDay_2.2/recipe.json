@@ -2,7 +2,7 @@
  "name": "ARENA",
  "title": "2.2 Match Day",
  "kind": "wordmark",
- "idea": "ARENA set big and wide like a match-day poster, in heavy lowercase with a proper two-storey a.",
+ "idea": "ARENA set big and wide like a match-day poster, in heavy lowercase with a proper two-storey a, and a green full stop: game on.",
  "grid": 48,
  "mark": [
   {
@@ -18,7 +18,9 @@
    "wght": 900,
    "wdth": 125
   },
-  "tracking": -10
+  "tracking": -10,
+  "dot": true,
+  "dot_size": 0.167
  },
  "lockup": {
   "mode": "word"
@@ -29,5 +31,6 @@
   "accent": "#0F3B2B",
   "neutral": "#1F9D63",
   "tint": "#DDEFE4"
- }
+ },
+ "colour_accent": "#1F9D63"
 }
