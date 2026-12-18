@@ -3,7 +3,7 @@
 ARENA's base is dark mode: every layout has a dark version (black or night green ground), and the layouts that work
 in light also get a chalk version. Every pin, the lockup and the app icon come from the one build,
 04_Directions/R2/builds/D4_LivePin_4.2/build, so the pin always has its exact geometry. Same poster system as
-r2_posters.py: 1200 x 1800, 96 px margins, Archivo Expanded 800 capitals for headlines, Inter Tight for text,
+r2_posters.py: 1200 x 1800, 96 px margins, Sora 800 capitals for headlines, Sora for text,
 status pills, text-only store buttons. Live Pin palette only.
 
     python3 r2_final_posters.py            # all posters, posters.json, credits.json, contact_sheet.jpg
@@ -30,8 +30,10 @@ if _bytes is not None:
 OUT = os.path.join(BR, "08_Mockups", "Final", "posters")
 SRC = os.path.join(OUT, "_src")
 os.makedirs(SRC, exist_ok=True)
-shutil.copy(os.path.expanduser("~/.cache/make-logo/fonts/archivo/Archivo[wdth,wght].ttf"), os.path.join(SRC, "display.ttf"))
-shutil.copy(os.path.expanduser("~/.cache/make-logo/fonts/intertight/InterTight[wght].ttf"), os.path.join(SRC, "text.ttf"))
+# Sora is ARENA's one typeface (display and text) from the final edition on
+SORA = os.path.expanduser("~/.cache/make-logo/fonts/sora/Sora[wght].ttf")
+shutil.copy(SORA, os.path.join(SRC, "display.ttf"))
+shutil.copy(SORA, os.path.join(SRC, "text.ttf"))
 
 W, H, M = P.W, P.H, P.M
 N = 4
