@@ -11,3 +11,5 @@ audio/reel/out/
 # Kokoro model files live in ~/.cache/kokoro, never in the repo
 *.onnx
 voices-*.bin
+# The Nigerian-voice samples (WAVs, cards, the reel, cached takes): made by audio/vo/make_vo_ng.py, not committed
+out/arena-final/voices_ng/

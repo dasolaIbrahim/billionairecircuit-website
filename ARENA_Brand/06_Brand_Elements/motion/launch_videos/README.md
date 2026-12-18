@@ -148,6 +148,49 @@ smooth. Kokoro v1.0 has no Nigerian or West African English voice.
 
 **Nobody has listened to these takes.** A person should listen before anything is posted.
 
+### Nigerian voices (tried, not used)
+
+The user asked for Nigerian voices, and for the current voice to stay if none sounds right. `audio/vo/make_vo_ng.py`
+tries YarnGPT2, Saheed Azeez's Nigerian-accented English text-to-speech model
+([saheedniyi/YarnGPT2](https://huggingface.co/saheedniyi/YarnGPT2), Apache-2.0; code
+[saheedniyi02/yarngpt](https://github.com/saheedniyi02/yarngpt), MIT). Its audio is decoded by WavTokenizer
+([jishengpeng/WavTokenizer](https://github.com/jishengpeng/WavTokenizer), MIT; checkpoint
+`wavtokenizer_large_speech_320_24k.ckpt`) through OuteTTS 0.2.3. The setup is in the script's docstring. It runs in its
+own venv in `~/.cache/yarngpt`, and the models stay out of git. `audio/explainers/revoice.py --voice yarngpt:<voice>`
+calls its `synthesize(text, voice)`.
+
+```
+python3 audio/vo/make_vo_ng.py --samples --judge --reel   # all 12 voices, the word checks, the reel
+```
+
+It writes `out/arena-final/voices_ng/` (not in git): `ARENA_nigerian_voice_samples.mp4` (each voice after a short
+silence, its name on a Black card), one WAV per voice, `lines/<voice>_<line>.wav` and `report.json`. Every voice reads
+"Game tonight? There's one near you. / Book your slot. Seven PM, three thousand naira. / Pull in four teams from
+Ikeja, Surulere, Yaba and Lekki." (25 words). The settings are the model card's: temperature 0.1 and repetition
+penalty 1.1, which transformers runs greedily, so each take is the same every run. "PM" is spelt as the letters. Each
+voice was made once line by line and once as one take cut at the model's word boundaries, and the better of the two
+was kept.
+
+The check: Whisper base (`openai/whisper-base`) transcribes each sample. Whisper large-v3-turbo gives a second
+opinion, so that Whisper base's trouble with the accent isn't mistaken for a garbled take.
+
+| Voice | Whisper base | large-v3-turbo | Words/s | Pitch span | Clipping |
+|---|---|---|---|---|---|
+| idera (f) | 50% | 42% | 3.5 | 3.3 st | none |
+| jude (m) | 38% | 54% | 3.9 | 2.8 st | none |
+| chinenye (f) | 25% | 38% | 3.5 | 3.1 st | none |
+| emma (m) | 21% | 50% | 4.3 | 2.0 st | none |
+| joke, remi (f), onye, tayo (m) | 21% / 21% / 21% / 17% | 21–38% | 4.0–4.6 | | none |
+| umar, osagie (m), zainab (f) | 12–17% | 12–17% | 4.3–4.8 | | none |
+| regina (f) | 4% | 0% | 4.5 | | clips (+0.8 dBFS) |
+
+**No voice came out clean.** On short ad lines YarnGPT2 rushes, at 4–7 words a second. Every voice loses "game
+tonight", "PM" and "three thousand naira", and none says Ikeja, Surulere or Lekki so that either recogniser can hear
+them. The setup is not the cause: the model card's own example ("The election was won by businessman and
+politician, Moshood Abiola…", zainab) comes out at the same length as the author's published clip and is heard at
+least as well. So, as the user asked, the reels keep the Kokoro voice below. The reel is there to confirm this by
+ear. Nobody has listened to it yet.
+
 Hero script, 61 words:
 
 > Game tonight? There's one near you. / Open ARENA and find a court close by, right there on the map. / See who's

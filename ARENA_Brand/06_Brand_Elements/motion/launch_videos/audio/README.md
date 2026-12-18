@@ -7,6 +7,7 @@ amapiano groove at 112.5 BPM and effects on picture events, all mastered togethe
 
 ```
 python3 audio/vo/make_vo.py                 # voice lines with Kokoro (setup in its docstring); writes audio/vo/vo.json
+python3 audio/vo/make_vo_ng.py --samples --judge --reel   # the Nigerian-voice trial with YarnGPT2 (not used: see the main README)
 python3 -I audio/reel/score.py [--cut 15]   # music, effects and mix: public/arena/sound/<cut>/, src/product/sound*.json
 python3 -I audio/reel/check.py [--cut 15]   # measured checks; add --mp4 <file>... for the rendered masters
 ```
