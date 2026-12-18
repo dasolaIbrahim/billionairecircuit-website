@@ -22,19 +22,20 @@ export const THEME = resolve({
     dark: {paper: '#0F3B2B', ink: '#F3F1EA', muted: '#A9BDB3', faint: '#4E6B5E', hair: '#22503E', well: '#134733', accent: '#22E27A', onAccent: '#0A0B0A'},
   },
   font: {
-    display: {family: 'Archivo', weight: 800, fallback: 'Arial, sans-serif', src: {file: 'fonts/Archivo.ttf'}, licence: 'ofl'},
-    text: {family: 'Inter Tight', weight: 400, fallback: 'Arial, sans-serif', src: {file: 'fonts/InterTight.ttf'}, licence: 'ofl'},
-    mono: {family: 'Inter Tight', weight: 400, fallback: 'Arial, sans-serif', src: {file: 'fonts/InterTight.ttf'}, licence: 'ofl'},
+    display: {family: 'Sora', weight: 800, fallback: 'Arial, sans-serif', src: {file: 'fonts/Sora.ttf'}, licence: 'ofl'},
+    text: {family: 'Sora', weight: 400, fallback: 'Arial, sans-serif', src: {file: 'fonts/Sora.ttf'}, licence: 'ofl'},
+    mono: {family: 'Sora', weight: 400, fallback: 'Arial, sans-serif', src: {file: 'fonts/Sora.ttf'}, licence: 'ofl'},
   },
   frame: {w: 1080, h: 1920, fps: 30, scale: 1},
 });
 const T = THEME;
 const settle = bezier([0.16, 1, 0.3, 1]), glide = bezier([0.65, 0, 0.35, 1]), easeIn = bezier([0.55, 0, 0.9, 0.45]);
 const TEXT = stack(T.font.text), DISPLAY = stack(T.font.display);
-const WIDE: React.CSSProperties = {fontFamily: DISPLAY, fontVariationSettings: "'wdth' 125, 'wght' 800", fontWeight: 800, letterSpacing: 0};
+// ARENA's one typeface is Sora: display in Sora 800 capitals, text in Sora 400, UI labels in 600.
+const WIDE: React.CSSProperties = {fontFamily: DISPLAY, fontWeight: 800, letterSpacing: 0};
 
 const W = 1080, H = 1920, M = 72, CW = W - 2 * M;
-const HEAD_Y = 300, MEDIA_Y = 548;
+const HEAD_Y = 276, MEDIA_Y = 548;
 const INK = C.black, MUTED = '#5C625E', CARD = '#FFFFFF', WELL = '#EFEDE6', HAIR = 'rgba(10,11,10,0.09)';
 const SHADOW = '0 1px 2px rgba(10,11,10,0.04), 0 12px 32px rgba(10,11,10,0.07)';
 const R = 36; // the frame radius for photos and cards
@@ -47,6 +48,14 @@ const slideIn = (frame: number, t: number, px = 80, len = 24): React.CSSProperti
 });
 const pop = (frame: number, t: number, from = 0.6): number => (frame < t ? from : from + (1 - from) * springPos(frame - t, {freq: 2.2, damping: 0.7, fps: 30}));
 const naira = (n: number) => '₦' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+/** Sora has no ₦, so each ₦ is Sora's own N with two bars across it, in the same colour and weight. */
+const NAIRA_BAR = (y: number): React.CSSProperties => ({position: 'absolute', left: '-0.07em', right: '-0.07em', top: `${y}em`, height: '0.075em', background: 'currentColor'});
+function Nr({s}: {s: string}) {
+  return <>{s.split('₦').map((part, i) => (
+    <span key={i}>{i > 0 && <span style={{position: 'relative', display: 'inline-block', lineHeight: 1, margin: '0 0.04em 0 0.07em'}}>N
+      <span style={NAIRA_BAR(0.84 - 0.73 * 0.64 - 0.0375)}/><span style={NAIRA_BAR(0.84 - 0.73 * 0.36 - 0.0375)}/></span>}{part}</span>
+  ))}</>;
+}
 
 // ---------- images ----------
 
@@ -125,11 +134,11 @@ const Tick = ({size, color = INK}: {size: number; color?: string}) => (
 
 // ---------- the page: headline, and the slow slide between pages ----------
 
-/** A headline in Archivo Expanded, all caps. Each word rises into place, a few frames apart. */
-function Head({lines, at, frame, size = 96, y = HEAD_Y, color = INK}: {lines: string[]; at: number; frame: number; size?: number; y?: number; color?: string}) {
+/** A headline in Sora 800 capitals. Each word rises into place, a few frames apart. */
+function Head({lines, at, frame, size = 116, y = HEAD_Y, color = INK}: {lines: string[]; at: number; frame: number; size?: number; y?: number; color?: string}) {
   let n = 0;
   return (
-    <div style={{position: 'absolute', left: M, top: y, width: CW, ...WIDE, fontSize: size, lineHeight: 1.02, color, textTransform: 'uppercase'}}>
+    <div style={{position: 'absolute', left: M, top: y, width: CW, ...WIDE, fontSize: size, lineHeight: 0.96, color, textTransform: 'uppercase'}}>
       {lines.map((line, li) => (
         <div key={li} style={{whiteSpace: 'nowrap'}}>
           {line.split(' ').map((w, wi) => {
@@ -157,7 +166,7 @@ const Card = ({x, y, w, h, children, style}: {x: number; y: number; w: number; h
   <div style={{position: 'absolute', left: x, top: y, width: w, height: h, background: CARD, borderRadius: R, boxShadow: SHADOW, boxSizing: 'border-box', overflow: 'hidden', ...style}}>{children}</div>
 );
 const Label = ({children, style}: {children: ReactNode; style?: React.CSSProperties}) => (
-  <div style={{fontFamily: TEXT, fontSize: 26, fontWeight: 500, color: MUTED, ...style}}>{children}</div>
+  <div style={{fontFamily: TEXT, fontSize: 26, fontWeight: 400, color: MUTED, ...style}}>{children}</div>
 );
 
 // ---------- 1 · hook: an empty court at dusk ----------
@@ -168,8 +177,8 @@ function Hook({frame}: {frame: number}) {
   const [a, z] = TM.SCENES.hook;
   return (
     <Page frame={frame} span={TM.SCENES.hook} first>
-      <Head lines={['Own a', 'court?']} at={a + 2} frame={frame} size={124}/>
-      <div style={{position: 'absolute', left: M, top: 560, fontFamily: TEXT, fontSize: 52, fontWeight: 500, color: C.night, ...rise(frame, TM.DECK_AT, 20)}}>Still empty at 8 pm?</div>
+      <Head lines={['Own a', 'court?']} at={a + 2} frame={frame} size={144}/>
+      <div style={{position: 'absolute', left: M, top: 566, fontFamily: TEXT, fontSize: 52, fontWeight: 400, color: C.night, ...rise(frame, TM.DECK_AT, 20)}}>Still empty at 8 pm?</div>
       <PhotoFrame photo={IMG.dusk} w={CW} h={624} focus={[0.36, 0.52]} at={[0.42, 0.5]} radius={R} grade={false} push={ramp(frame, [a, z + 10], [1.0, 1.06], LINEAR)}
         style={{position: 'absolute', left: M, top: 664}}/>
       <div style={{position: 'absolute', left: M, top: 1312, width: CW, display: 'flex', gap: 16}}>
@@ -210,7 +219,8 @@ function List({frame}: {frame: number}) {
   return (
     <Page frame={frame} span={TM.SCENES.list}>
       <Head lines={['List your', 'court']} at={a + 4} frame={frame}/>
-      <Card x={M} y={MEDIA_Y} w={CW} h={928} style={rise(frame, a + 6, 40, 26)}>
+      <Card x={M} y={MEDIA_Y} w={CW} h={928} style={{opacity: ramp(frame, [a + 6, a + 14], [0, 1], LINEAR),
+        transform: `translateY(${(1 - ramp(frame, [a + 6, a + 64], [0, 1], glide)) * 72}px)`}}>
         <div style={{position: 'absolute', left: cx, top: 40}}><Label>Photos</Label></div>
         {LIST_PHOTOS.map(({p, focus, grade}, i) => (
           <div key={i} style={{position: 'absolute', left: cx + i * (tw + 16), top: 84, width: tw, height: 208, borderRadius: 20, background: WELL, overflow: 'hidden'}}>
@@ -246,7 +256,7 @@ function List({frame}: {frame: number}) {
         <div style={{position: 'absolute', left: cx, width: iw, top: 628, height: 1.5, background: HAIR}}/>
         <div style={{position: 'absolute', left: cx, top: 660}}><Label>Price per hour</Label></div>
         <div style={{position: 'absolute', left: cx, top: 700, display: 'flex', alignItems: 'baseline', gap: 16, opacity: ramp(frame, [TM.PRICE_AT - 2, TM.PRICE_AT + 4], [0.25, 1], LINEAR)}}>
-          <span style={{...WIDE, fontSize: 60, color: INK, fontVariantNumeric: 'tabular-nums'}}>₦{price}</span>
+          <span style={{...WIDE, fontSize: 60, color: INK, fontVariantNumeric: 'tabular-nums'}}><Nr s={'₦' + price}/></span>
           <span style={{fontFamily: TEXT, fontSize: 30, color: MUTED}}>evenings from 6 pm</span>
         </div>
         <div style={{position: 'absolute', left: cx, width: iw, top: 796, height: 96, borderRadius: 48, background: C.live, transform: `scale(${1 - 0.03 * press})`,
@@ -301,7 +311,7 @@ function MapPanel({frame}: {frame: number}) {
           </g>
         </svg>
         {[['Yaba', 640, 96], ['Surulere', 300, 360], ['Ebute Metta', 610, 620]].map(([t, x, y]) => (
-          <div key={t as string} style={{position: 'absolute', left: (x as number) + ox, top: (y as number) + oy, fontFamily: TEXT, fontSize: 24, fontWeight: 500, color: '#8C8F88'}}>{t}</div>
+          <div key={t as string} style={{position: 'absolute', left: (x as number) + ox, top: (y as number) + oy, fontFamily: TEXT, fontSize: 24, fontWeight: 400, color: '#8C8F88'}}>{t}</div>
         ))}
         {OTHERS.map((p, i) => {
           const t = TM.COURTS_AT + i * 4;
@@ -368,8 +378,8 @@ function Money({frame}: {frame: number}) {
   const s: React.CSSProperties = {position: 'absolute', right: 0, top: 0, ...WIDE, fontSize: size, lineHeight: 1.15, color: INK, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap'};
   return (
     <div style={{position: 'relative', width: 300, height: size * 1.15, overflow: 'hidden'}}>
-      {n > 0 && <div style={{...s, transform: `translateY(${-p * size}px)`, opacity: 1 - p}}>{naira((n - 1) * 25000)}</div>}
-      <div style={{...s, transform: `translateY(${n > 0 ? (1 - p) * size : 0}px)`, opacity: n > 0 ? p : 1}}>{naira(n * 25000)}</div>
+      {n > 0 && <div style={{...s, transform: `translateY(${-p * size}px)`, opacity: 1 - p}}><Nr s={naira((n - 1) * 25000)}/></div>}
+      <div style={{...s, transform: `translateY(${n > 0 ? (1 - p) * size : 0}px)`, opacity: n > 0 ? p : 1}}><Nr s={naira(n * 25000)}/></div>
     </div>
   );
 }
@@ -414,7 +424,7 @@ function Book({frame}: {frame: number}) {
                       </div>
                     ))}
                   </div>
-                  <div style={{fontSize: 28, fontWeight: 500, color: INK}}>{r.who}</div>
+                  <div style={{fontSize: 28, fontWeight: 400, color: INK}}>{r.who}</div>
                 </div>
               </div>
               <div style={{position: 'relative', width: 196, height: 52}}>
@@ -493,7 +503,7 @@ function EndCard({frame}: {frame: number}) {
           <div style={{position: 'absolute', left: 0, top: 0}}>
             <Lockup x={CW / 2} y={250} w={660} ink={C.chalk} frame={frame} at={LOCKUP_AT}/>
           </div>
-          <div style={{position: 'absolute', left: 0, width: CW, top: 440, textAlign: 'center', fontFamily: TEXT, fontSize: 52, fontWeight: 500, color: C.chalk, ...rise(frame, LOCKUP_AT + 10, 20)}}>for venues</div>
+          <div style={{position: 'absolute', left: 0, width: CW, top: 440, textAlign: 'center', fontFamily: TEXT, fontSize: 52, fontWeight: 400, color: C.chalk, ...rise(frame, LOCKUP_AT + 10, 20)}}>for venues</div>
           <div style={{position: 'absolute', left: 0, width: CW, top: 600, display: 'flex', justifyContent: 'center', gap: 16, ...rise(frame, INFO_AT, 24)}}>
             <div style={{height: 100, padding: '0 44px', borderRadius: 50, background: C.live, color: INK, fontFamily: TEXT, fontWeight: 600, fontSize: 34, display: 'flex', alignItems: 'center',
               transform: `scale(${1 - 0.03 * beat})`}}>List your court</div>

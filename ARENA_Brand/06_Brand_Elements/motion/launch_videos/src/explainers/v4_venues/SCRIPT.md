@@ -12,7 +12,7 @@ Lagos will find it and book it.
 This is the light variant: a magazine on Chalk.
 
 - **Pages:** each scene is one page with the same layout.
-  - A headline in Archivo Expanded 800 caps, at y 300.
+  - A headline in Sora 800 capitals, at y 276. Text in Sora 400, UI labels in 600. Sora has no ₦, so the naira sign is Sora's N with two bars.
   - One big photo, mockup or card in a rounded frame from y 548.
   - Generous margins: 72 px sides, everything between y 300 and y 1490.
 - **Transitions:** the pages change with a slow slide and a short dip through Chalk, not with cuts.
