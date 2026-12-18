@@ -1,0 +1,56 @@
+{
+ "model": "openai/whisper-base (transformers)",
+ "words": 58,
+ "heard": 54,
+ "near": 4,
+ "lines": [
+  {
+   "id": "l1",
+   "said": "Run your own tournament this weekend.",
+   "heard": "Run your own tournament this weekend.",
+   "missing": [],
+   "near": []
+  },
+  {
+   "id": "l2",
+   "said": "Pick four teams from Ikeja, Surulere, Yaba and Lekki.",
+   "heard": "Pick four teams from EKJA, Shurulere, Yaba, and Lecki.",
+   "missing": [],
+   "near": [
+    "ikeja~ekja",
+    "surulere~shurulere",
+    "lekki~lecki"
+   ]
+  },
+  {
+   "id": "l3",
+   "said": "Send one invite, and all twenty players are in.",
+   "heard": "Send one invite and all 20 players are in.",
+   "missing": [],
+   "near": []
+  },
+  {
+   "id": "l4",
+   "said": "On Saturday at four PM, the scores come in and the bracket draws itself.",
+   "heard": "On Saturday at 4pm, the scores come in and the bracket draws itself.",
+   "missing": [],
+   "near": []
+  },
+  {
+   "id": "l5",
+   "said": "Ikeja take the cup home, and you share the final with the group.",
+   "heard": "Ekaja take the cup home and you share the final with the group.",
+   "missing": [],
+   "near": [
+    "ikeja~ekaja"
+   ]
+  },
+  {
+   "id": "l6",
+   "said": "Get the ARENA app. Launching in Lagos.",
+   "heard": "Get the arena app launching in Lagos.",
+   "missing": [],
+   "near": []
+  }
+ ]
+}

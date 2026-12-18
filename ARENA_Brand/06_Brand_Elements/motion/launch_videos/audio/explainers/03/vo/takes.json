@@ -1,0 +1,72 @@
+{
+ "voice": "kokoro:am_puck",
+ "fps": 30,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Run your own tournament this weekend.",
+   "start": 4,
+   "max_frames": 72,
+   "seconds": 1.496,
+   "frames": 45,
+   "tempo": 1.0,
+   "phonemes": "ɹˈʌn jʊɹ ˈoʊn tˈʊɹnəmənt ðɪs wˈiːkɛnd.",
+   "speed": 1.0
+  },
+  {
+   "id": "l2",
+   "text": "Pick four teams from Ikeja, Surulere, Yaba and Lekki.",
+   "start": 96,
+   "max_frames": 146,
+   "seconds": 3.259,
+   "frames": 98,
+   "tempo": 1.0,
+   "phonemes": "pˈɪk fˈɔːɹ tˈiːmz fɹʌm iːkˈeɪdʒə, ʃˌuːɹuːlˈeɪɹeɪ, jˈɑːbə ænd lˈɛki.",
+   "speed": 1.0
+  },
+  {
+   "id": "l3",
+   "text": "Send one invite, and all twenty players are in.",
+   "start": 262,
+   "max_frames": 74,
+   "seconds": 2.343,
+   "frames": 71,
+   "tempo": 1.0,
+   "phonemes": "sˈɛnd wˈʌn ɪnvˈaɪt, ænd ˈɔːl twˈɛnti plˈeɪɚz ɑːɹ ˈɪn.",
+   "speed": 1.0
+  },
+  {
+   "id": "l4",
+   "text": "On Saturday at four PM, the scores come in and the bracket draws itself.",
+   "start": 356,
+   "max_frames": 170,
+   "seconds": 4.163,
+   "frames": 125,
+   "tempo": 1.0,
+   "phonemes": "ˌɔn sˈæɾɚdˌeɪ æt fˈɔːɹ pˌiːˈɛm, ðə skˈɔːɹz kˈʌm ɪn ænd ðə bɹˈækɪt dɹˈɔːz ɪtsˈɛlf.",
+   "speed": 1.0
+  },
+  {
+   "id": "l5",
+   "text": "Ikeja take the cup home, and you share the final with the group.",
+   "start": 546,
+   "max_frames": 102,
+   "seconds": 3.209,
+   "frames": 97,
+   "tempo": 1.0,
+   "phonemes": "iːkˈeɪdʒə tˈeɪk ðə kˈʌp hˈoʊm, ænd juː ʃˈɛɹ ðə fˈaɪnəl wɪððə ɡɹˈuːp.",
+   "speed": 1.0
+  },
+  {
+   "id": "l6",
+   "text": "Get the ARENA app. Launching in Lagos.",
+   "start": 668,
+   "max_frames": 68,
+   "seconds": 2.123,
+   "frames": 64,
+   "tempo": 1.0,
+   "phonemes": "ɡɛt ðɪ ɚɹˈiːnə ˈæp. lˈɑːntʃɪŋ ɪn lˈeɪɡɑːs.",
+   "speed": 1.0
+  }
+ ]
+}
