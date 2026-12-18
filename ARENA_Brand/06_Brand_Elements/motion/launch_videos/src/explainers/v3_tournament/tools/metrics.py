@@ -1,4 +1,4 @@
-"""Display-type metrics for video 3: Archivo at wdth 125, wght 800 (public/fonts/Archivo.ttf), shaped by HarfBuzz.
+"""Display-type metrics for video 3: Sora at wght 800 (public/fonts/Sora.ttf), shaped by HarfBuzz.
 
     python3 -I src/explainers/v3_tournament/tools/metrics.py
 
@@ -12,13 +12,13 @@ from pathlib import Path
 import uharfbuzz as hb
 
 HERE = Path(__file__).resolve().parent
-FONT = HERE.parents[3] / 'public' / 'fonts' / 'Archivo.ttf'
+FONT = HERE.parents[3] / 'public' / 'fonts' / 'Sora.ttf'
 CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789–-?·:\' '
 
 blob = hb.Blob.from_file_path(str(FONT))
 face = hb.Face(blob)
 font = hb.Font(face)
-font.set_variations({'wdth': 125, 'wght': 800})
+font.set_variations({'wght': 800})
 U = face.upem
 
 
@@ -48,6 +48,6 @@ for a in CHARS:
         if abs(k) > 1e-4:
             kern[a + c] = round(k, 5)
 cap = font.get_glyph_extents(font.get_nominal_glyph(ord('H'))).y_bearing / U
-out = {'font': 'Archivo wdth 125 wght 800', 'cap': round(cap, 5), 'glyphs': glyphs, 'kern': kern}
+out = {'font': 'Sora wght 800', 'cap': round(cap, 5), 'glyphs': glyphs, 'kern': kern}
 (HERE.parent / 'metrics.json').write_text(json.dumps(out, ensure_ascii=False) + '\n')
 print(f"cap {cap:.3f} em, {len(glyphs)} glyphs, {len(kern)} kerning pairs")

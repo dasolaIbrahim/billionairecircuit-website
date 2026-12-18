@@ -5,7 +5,7 @@ import {C, data, GlyphPaths, glyphVB, Placed} from '../../arena/parts';
 import baseTheme from '../../explainer/theme.json';
 import metrics from './metrics.json';
 
-// Video 3's type and marks. Display type is Archivo at wdth 125 and wght 800, in capitals, set in SVG on a baseline so
+// Video 3's type and marks. ARENA's one typeface is Sora: display in Sora 800 capitals, set in SVG on a baseline so
 // a word's ink lands exactly where it is asked to: metrics.json (tools/metrics.py, HarfBuzz) gives every glyph's
 // advance and ink bounds and the kerning, so a huge word is sized to an exact ink width with no measuring in the page.
 
@@ -13,11 +13,15 @@ export const THEME: VideoTheme = resolve({
   ...(baseTheme as Parameters<typeof resolve>[0]),
   color: {...(baseTheme as any).color, paper: C.night, dark: {...(baseTheme as any).color.dark, paper: C.black}},
   motion: {...(baseTheme as any).motion, blur: {whip: 6, move: 6}},
+  font: {
+    display: {family: 'Sora', weight: 800, fallback: 'Arial, sans-serif', src: {file: 'fonts/Sora.ttf'}, licence: 'ofl'},
+    text: {family: 'Sora', weight: 400, fallback: 'Arial, sans-serif', src: {file: 'fonts/Sora.ttf'}, licence: 'ofl'},
+  },
 } as Parameters<typeof resolve>[0]);
 
 export const DISPLAY = stack(THEME.font.display);
 export const TEXT = stack(THEME.font.text);
-export const WIDE: CSSProperties = {fontFamily: DISPLAY, fontVariationSettings: "'wdth' 125, 'wght' 800", fontWeight: 800, letterSpacing: 0, fontKerning: 'normal'};
+export const CAPS: CSSProperties = {fontFamily: DISPLAY, fontVariationSettings: "'wght' 800", fontWeight: 800, letterSpacing: 0, fontKerning: 'normal'};
 
 export const settle = Easing.bezier(0.16, 1, 0.3, 1);
 export const glide = Easing.bezier(0.83, 0, 0.17, 1);
@@ -51,7 +55,7 @@ export function Word({text, x, y, size, fill, align = 'left', style, opacity}: {
 }) {
   const m = em(text);
   const left = align === 'left' ? x - m.l * size : align === 'right' ? x - (m.adv - m.r) * size : x - (m.l + m.ink / 2) * size;
-  return <text x={left} y={y} fill={fill} opacity={opacity} style={{...WIDE, fontSize: size, ...style}}>{text}</text>;
+  return <text x={left} y={y} fill={fill} opacity={opacity} style={{...CAPS, fontSize: size, ...style}}>{text}</text>;
 }
 
 /** A window that only shows what falls inside it: for masked reveals. Static, so blur samples share it. */

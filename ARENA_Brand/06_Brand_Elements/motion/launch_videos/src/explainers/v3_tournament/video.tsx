@@ -10,9 +10,9 @@ const LOCKUP_VB = data('d4').lockup.viewBox;
 import {Face, PHOTOS, type Photo} from '../../product/photos';
 import {AREAS, BRIDGE, keys, type P, ROADS, ROUTE, SHORE, spline, STOP, STREETS} from './geo';
 import * as T from './timing';
-import {CAP, em, exitE, fit, glide, Layer, Lockup, lockupAspect, Mask, Pin, resolveE, settle, TEXT, THEME, WIDE, Word} from './type';
+import {CAP, em, exitE, fit, glide, Layer, Lockup, lockupAspect, Mask, Pin, resolveE, settle, TEXT, THEME, CAPS, Word} from './type';
 
-// ARENA explainer 03: run your own tournament. Kinetic type and line drawing on Night: huge Archivo capitals on the
+// ARENA explainer 03: run your own tournament. Kinetic type and line drawing on Night: huge Sora capitals on the
 // beat, a chalk map of Lagos the pin travels across, twenty players pinged, Saturday set, a bracket that draws
 // itself as the scores land, the pin on the champion, the share card and the end card.
 // Safe zone for Reels and TikTok: everything that matters between y 260 and 1540, at least 72 px from the sides.
@@ -130,8 +130,8 @@ function MapLines({frame}: {frame: number}) {
       {ROADS.map((d, i) => <path key={`r${i}`} d={d} fill="none" stroke={FAINT} strokeWidth={2} strokeLinecap="round" {...draw(ramp(frame, [a + 6 + i * 4, a + 40 + i * 4], [0, 1], settle))}/>)}
       {SHORE.map((d, i) => <path key={`s${i}`} d={d} fill="none" stroke={LINE} strokeWidth={3} strokeLinecap="round" {...draw(ramp(frame, [a + i * 5, a + 44 + i * 5], [0, 1], settle))}/>)}
       <path d={BRIDGE} fill="none" stroke={LINE} strokeWidth={5} strokeLinecap="round" strokeDasharray="1 1" pathLength={1} strokeDashoffset={1 - ramp(frame, [a + 20, a + 50], [0, 1], settle)}/>
-      <text x={720} y={990} fill={FAINT} style={{fontFamily: TEXT, fontSize: 26, fontWeight: 500}} opacity={fadeIn(frame, a + 30, 10)}>Lagos Lagoon</text>
-      <text x={700} y={1432} fill={FAINT} style={{fontFamily: TEXT, fontSize: 26, fontWeight: 500}} opacity={fadeIn(frame, a + 36, 10)}>Atlantic</text>
+      <text x={720} y={990} fill={FAINT} style={{fontFamily: TEXT, fontSize: 26, fontWeight: 400}} opacity={fadeIn(frame, a + 30, 10)}>Lagos Lagoon</text>
+      <text x={700} y={1432} fill={FAINT} style={{fontFamily: TEXT, fontSize: 26, fontWeight: 400}} opacity={fadeIn(frame, a + 36, 10)}>Atlantic</text>
       {/* the route, drawn in LIVE green behind the pin */}
       <path d={R.d} fill="none" stroke={C.live} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" pathLength={R.total}
         strokeDasharray={`${R.total} ${R.total}`} strokeDashoffset={R.total - routeAt(frame)}/>
@@ -218,7 +218,7 @@ function Invite({frame}: {frame: number}) {
   const all = ramp(frame, [T.ALL_IN, T.ALL_IN + 8], [0, 1], LINEAR);
   const numFill = all > 0 ? mix(C.chalk as any, C.live as any, all) : C.chalk;
   const S = 400, cap = CAP * S, base = 312 + cap;
-  const cell = Math.max(...'0123456789'.split('').map(c => em(c).adv)) * S;
+  const cell = (Math.max(...'0123456789'.split('').map(c => em(c).ink)) + 0.06) * S;
   const labelX = M + cell * 2 + 30;
   const labelS = Math.min(64, fit('PLAYERS', W - M - labelX));
   const cs = ramp(frame, [a - 4, z], [1.05, 1.0], LINEAR);
@@ -293,7 +293,7 @@ function Sat({frame}: {frame: number}) {
             <rect x={0} y={760} width={W} height={440} fill={C.live}/>
             <g transform={`translate(${-(1 - slab) * 260} 0)`}><Word text="4 PM" x={M + 20} y={pmBase} size={pmS} fill={C.black}/></g>
           </g>
-          <text x={M} y={1288} fill={C.chalk} opacity={fadeIn(frame, T.SLAB_AT + 8, 6)} style={{fontFamily: TEXT, fontSize: 40, fontWeight: 500}}
+          <text x={M} y={1288} fill={C.chalk} opacity={fadeIn(frame, T.SLAB_AT + 8, 6)} style={{fontFamily: TEXT, fontSize: 40, fontWeight: 400}}
             transform={`translate(0 ${(1 - ramp(frame, [T.SLAB_AT + 8, T.SLAB_AT + 22], [0, 1], settle)) * 24})`}>5-a-side at Yaba · 4 teams · 20 players</text>
         </Layer>
       </Cam>
@@ -416,7 +416,7 @@ function Bracket({frame}: {frame: number}) {
                 const x0 = ox + 0, y0 = oy;
                 const k = sc * (1 - p) + (SCORE_S * cs / bigS) * p;
                 const gx = x0 + (sx - x0) * p, gy = y0 + (sy - y0) * p;
-                return <g key={j} transform={`translate(${gx} ${gy}) scale(${k})`}><text x={0} y={0} fill={j === 0 ? C.live : C.chalk} style={{...WIDE, fontSize: bigS}}>{ch}</text></g>;
+                return <g key={j} transform={`translate(${gx} ${gy}) scale(${k})`}><text x={0} y={0} fill={j === 0 ? C.live : C.chalk} style={{...CAPS, fontSize: bigS}}>{ch}</text></g>;
               })}
             </g>
           );
@@ -459,9 +459,9 @@ function Share({frame}: {frame: number}) {
         <div style={{position: 'absolute', left: cx, top: cy, width: cw, height: ch, borderRadius: 48, background: C.black, overflow: 'hidden',
           opacity: ramp(frame, [a - 2, a + 3], [0, 1], LINEAR), transform: `translateY(${(1 - up) * 220}px) rotate(${(1 - up) * -4}deg)`}}>
           <Lockup x={48} y={52} w={250}/>
-          <div style={{position: 'absolute', right: 48, top: 56, fontFamily: TEXT, fontSize: 30, fontWeight: 500, color: DIM}}>Saturday Cup</div>
+          <div style={{position: 'absolute', right: 48, top: 56, fontFamily: TEXT, fontSize: 30, fontWeight: 400, color: DIM}}>Saturday Cup</div>
           <div style={{position: 'absolute', left: 48, right: 48, top: 140, height: 2, background: 'rgba(243,241,234,0.12)'}}/>
-          <div style={{position: 'absolute', left: 48, top: 180, fontFamily: TEXT, fontSize: 34, fontWeight: 500, color: DIM}}>Champions</div>
+          <div style={{position: 'absolute', left: 48, top: 180, fontFamily: TEXT, fontSize: 34, fontWeight: 400, color: DIM}}>Champions</div>
           <svg width={cw} height={ch} style={{position: 'absolute', left: 0, top: 0, overflow: 'visible'}}>
             <Riser id="card-ik" text="IKEJA" x={48} y={250 + CAP * ik} size={ik} fill={C.live} frame={frame} inAt={a + 6}/>
             {/* mini bracket */}
@@ -490,7 +490,7 @@ function Share({frame}: {frame: number}) {
             </div>
           ))}
           <div style={{position: 'absolute', left: 48, top: 452, fontFamily: TEXT, fontSize: 40, fontWeight: 600, color: C.chalk}}>Final 3–2 against Yaba</div>
-          <div style={{position: 'absolute', left: 48, bottom: 56, fontFamily: TEXT, fontSize: 28, fontWeight: 500, color: DIM, lineHeight: 1.35}}>Saturday · 5-a-side<br/>20 players</div>
+          <div style={{position: 'absolute', left: 48, bottom: 56, fontFamily: TEXT, fontSize: 28, fontWeight: 400, color: DIM, lineHeight: 1.35}}>Saturday · 5-a-side<br/>20 players</div>
           <div style={{position: 'absolute', right: 48, bottom: 48, height: 96, padding: '0 48px', borderRadius: 48, background: C.live, color: C.black, fontFamily: TEXT,
             fontWeight: 600, fontSize: 34, display: 'flex', alignItems: 'center', transform: `scale(${1 - 0.03 * tap})`,
             opacity: fadeIn(frame, a + 20, 6)}}>Share</div>
@@ -522,7 +522,7 @@ function End({frame}: {frame: number}) {
           return <div key={t} style={{position: 'absolute', left: (W - lw) / 2 + (-490.05 - vb[0]) * k - d / 2, top: 700 + (-830.5 - vb[1]) * k - d / 2, width: d, height: d,
             borderRadius: '50%', border: `4px solid ${C.live}`, boxSizing: 'border-box', opacity: 1 - r, transform: `scale(${1 + r * 2.6})`}}/>;
         })}
-        <div style={{position: 'absolute', left: 0, width: W, top: 700 + lh + 90, textAlign: 'center', fontFamily: TEXT, fontSize: 46, fontWeight: 500, color: C.chalk, ...rise(T.INFO_AT)}}>
+        <div style={{position: 'absolute', left: 0, width: W, top: 700 + lh + 90, textAlign: 'center', fontFamily: TEXT, fontSize: 46, fontWeight: 400, color: C.chalk, ...rise(T.INFO_AT)}}>
           Run your own tournament
         </div>
         <div style={{position: 'absolute', left: 0, width: W, top: 700 + lh + 190, display: 'flex', justifyContent: 'center', gap: 20, ...rise(T.INFO_AT + 6)}}>
