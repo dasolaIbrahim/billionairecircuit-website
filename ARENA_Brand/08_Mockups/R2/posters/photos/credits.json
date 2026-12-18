@@ -1,0 +1,85 @@
+{
+ "note": "Unsplash License: free to use, credit kindly asked. CC0 1.0 checked against Openverse (source StockSnap). No other brand's logo is shown prominently; crops avoid the court-floor graphic in hoop_shot and hoop_night.",
+ "items": [
+  {
+   "file": "hoop_dribble.jpg",
+   "title": "Basketball player dribbling",
+   "creator": "Eze Joseph",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/Hs8Pzy36qic",
+   "used_in": "Court Lines poster 1"
+  },
+  {
+   "file": "hoop_shot.jpg",
+   "title": "Shot on a floodlit court",
+   "creator": "Ben Iwara",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/ORHfedxlbA4",
+   "used_in": "Pin in the A poster 2"
+  },
+  {
+   "file": "hoop_night.jpg",
+   "title": "Floodlit court at night",
+   "creator": "Ben Iwara",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/ouzPgajQlKs",
+   "used_in": "Centre Light poster 2"
+  },
+  {
+   "file": "hoop_hold.jpg",
+   "title": "Seated with a basketball",
+   "creator": "Ben Iwara",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/vy0mMMlrlQo",
+   "used_in": "Convergence Crest poster 2"
+  },
+  {
+   "file": "ball_beach.jpg",
+   "title": "Football on a beach",
+   "creator": "Yannaty Kouyate",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/unPrQUcWfI4",
+   "used_in": "Match Day poster 2"
+  },
+  {
+   "file": "phone_wall.jpg",
+   "title": "Man looking at his phone",
+   "creator": "Emmanuel Ikwuegbu",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/81fRHbVliQI",
+   "used_in": "Live Pin poster 2"
+  },
+  {
+   "file": "phone_smile.jpg",
+   "title": "Man smiling with his phone",
+   "creator": "Abraham George",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/0Ftgn7-a4dc",
+   "used_in": "Pixel Scoreboard poster 2"
+  },
+  {
+   "file": "ball_head.jpg",
+   "title": "Ball balanced on a head",
+   "creator": "Nasiru Othman",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/JUGLJ0jcCYk",
+   "used_in": "Convergence Crest poster 2"
+  },
+  {
+   "file": "court_player.jpg",
+   "title": "Basketball Court",
+   "creator": "Matt Moloney",
+   "licence": "CC0 1.0",
+   "source": "https://stocksnap.io/photo/basketball-court-RB6GR12UAK",
+   "used_in": "Street mockup 1 background (every direction)"
+  },
+  {
+   "file": "court_dusk.jpg",
+   "title": "Basketball Court",
+   "creator": "Nick Jio",
+   "licence": "CC0 1.0",
+   "source": "https://stocksnap.io/photo/basketball-court-BTIEX3RTYY",
+   "used_in": "Street mockup 2 background (every direction)"
+  }
+ ]
+}

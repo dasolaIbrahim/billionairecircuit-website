@@ -218,11 +218,13 @@ def main():
             ownb(RB.status_page, d)
         for part in ("use", "build", "sizes"):  # colour is one shared palette now, shown once in Foundations
             ml(f"d{i}-{part}")
+        ownb(RB.street_page, d)  # two launch posters in the street
     marks["Side by side"] = len(seq) + 1
     own(title("Close", "Side by side", "Every lead option with its name and the idea behind it, on two pages."), dark=True)
     ownb(RB.side_by_side, RB.DIRS[:4]); ownb(RB.side_by_side, RB.DIRS[4:] + [RB.CENTRE_LIGHT_SOLID])
     marks["One icon, one language"] = len(seq) + 1; ownb(RB.phones)
     marks["Icons"] = len(seq) + 1; ownb(RB.icon_page)
+    marks["Photo credits"] = len(seq) + 1; ownb(RB.photo_credits)
     own(thanks(), foot=False, dark=True)
 
     pages = {"Colour": marks["Green and black"] + 1, "Status": marks["Green and black"] + 2, "Each opener": marks["1|Court Lines"],

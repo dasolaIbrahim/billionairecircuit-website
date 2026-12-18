@@ -632,3 +632,40 @@ def status_page(b, d):
 
 CENTRE_LIGHT_SOLID = {"n": 7, "name": "Centre Light", "id": "7.2", "lock": os.path.join(R2, "D7_CentreLight", "solid_lockup.svg"),
                       "idea": "The centre of the pitch as a solid disc, with the centre circle and halfway line carved in like painted lines. The spot lights green when a game is on."}
+
+
+STREET = os.path.join(BR, "08_Mockups", "R2", "posters")
+
+
+def street_page(b, d):
+    """Two launch posters for the direction, shown in the street, as if it were already ARENA's brand."""
+    import io
+    from PIL import Image
+    key = LEAD[d["n"]].rsplit("_", 1)[0]
+    pw = SP(6)
+    cells = ""
+    for k in (1, 2):
+        im = Image.open(os.path.join(STREET, f"{key}_street_{k}.jpg")).convert("RGB")
+        im.thumbnail((int(pw * 2), int((BOT - TOP) * 2)))
+        buf = io.BytesIO(); im.save(buf, "JPEG", quality=86)
+        uri = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+        cells += (f'<div class="panel" style="left:{X(1 + 6 * (k - 1)):.0f}px;top:{TOP}px;width:{pw:.0f}px;height:{BOT - TOP}px;background:{T.BLACK}">'
+                  f'<img src="{uri}" style="width:100%;height:100%;object-fit:cover;display:block"></div>')
+    b.add(f"""{title_h1(f'{d["name"]} on the street')}
+      {lede(f"Two launch posters for Lagos, made as if {d['name']} were already ARENA's brand: its logo, app icon, colours and status badges")}
+      {cells}""", title=d["name"])
+
+
+def photo_credits(b):
+    """Every photo in the deck's posters and mockups, with its photographer, licence and source."""
+    cr = json.load(open(os.path.join(STREET, "photos", "credits.json")))["items"]
+    rows = [(c["creator"], c["used_in"].replace(" (every direction)", ", and the use pages"), c["licence"], c["source"].replace("https://", "")) for c in cr]
+    rows.append(("Aaron Burden", "The use pages", "CC0 1.0", "stocksnap.io/photo/basketball-court-1ZOXD2YD1H"))
+    grid = f"display:grid;grid-template-columns:{SP(3):.0f}px {SP(4):.0f}px {SP(2):.0f}px 1fr;gap:{G}px;align-items:baseline"
+    head = (f'<div style="{grid};padding-bottom:12px;font-size:14px;color:{MUTE}"><span>Photographer</span><span>Where</span>'
+            f'<span>Licence</span><span>Source</span></div>')
+    li = "".join(f'<li style="{grid};padding:11px 0;font-size:17px"><span style="font-weight:600">{esc(a)}</span><span>{esc(u)}</span>'
+                 f'<span>{esc(l)}</span><span style="color:{MUTE};font-size:14px">{esc(s)}</span></li>' for a, u, l, s in rows)
+    b.add(f"""{title_h1("Photo credits")}
+      {lede("Unsplash photos are used under the Unsplash License, with thanks to each photographer. StockSnap photos are CC0.")}
+      <div class="a" style="left:{ML}px;right:{MR}px;top:{TOP}px">{head}<ul class="clean">{li}</ul></div>""", title="Photo credits")
