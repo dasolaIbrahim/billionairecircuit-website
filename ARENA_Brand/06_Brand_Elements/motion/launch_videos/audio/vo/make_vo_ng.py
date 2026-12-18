@@ -524,13 +524,13 @@ def judge():
 
 def reel(voices=VOICES):
     """voices_ng/ARENA_nigerian_voice_samples.mp4: each voice's sample after a short silence, its name on a Black card
-    in Chalk, Inter Tight."""
+    in Chalk, Sora."""
     import soundfile as sf
     from PIL import Image, ImageDraw, ImageFont
     out = SAMPLES_OUT
     cards = out / 'cards'
     cards.mkdir(exist_ok=True)
-    font = ROOT / 'public' / 'fonts' / 'InterTight.ttf'
+    font = ROOT / 'public' / 'fonts' / 'Sora.ttf'
     BLACK, CHALK = (0x0A, 0x0B, 0x0A), (0xF3, 0xF1, 0xEA)
     W = H = 1080
 
@@ -542,7 +542,7 @@ def reel(voices=VOICES):
             pass
         return f
 
-    big, small = face(150, 700), face(38, 450)
+    big, small = face(150, 700), face(38, 400)
     audio, concat = [], []
     for i, v in enumerate(voices):
         x, sr = sf.read(out / f'{v}.wav', dtype='float32')
