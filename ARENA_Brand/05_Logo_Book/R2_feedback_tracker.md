@@ -15,7 +15,7 @@ Book: `05_Logo_Book/ARENA_Logo_Book_R2.pdf` (59 pages: make-logo's book pages fo
 | 8 | Page 20: green background, not orange | All app icon backgrounds are dark green or black | pp.17, 23, 28, 56 | |
 | 9 | Explain each direction before its options (Convergence Crest, Centre Light confused people) | Every direction opens with a plain-words page: one sentence, what each part means, why it fits | pp.14, 19, 25, 30, 36, 41, 46 | |
 | 10 | Executive summary to vote "Direction 3, option 2" | Summary grid of every option with its ID | p.3 | |
-| 11 | Selection sheet / poll | Eight decisions with checkboxes, plus the designer's pick | p.58 | |
+| 11 | Selection sheet / poll | Built, then removed at the user's request; the team can vote from the side-by-side pages | | |
 | 12 | Book much shorter than 63 pages | 59 pages; per-direction colour pages dropped (one shared palette) | 59 pages (36 pages of round 1's 63 replaced; colour shown once)
 | 13 | More of the words to the pictures; labels under icons | Every option, icon, pin and pose is labelled | pp.3, 32, 57 | |
 | 14 | Court Lines: use the A from option 4 | Narrow flat-top key A (round 1 sketch option 4) in both A's; floating E bar kept, in pitch green | pp.14–18 | `04_Directions/R2/D1_CourtLines/` |

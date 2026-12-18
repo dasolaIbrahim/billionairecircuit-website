@@ -128,7 +128,7 @@ def contents(toc):
                         f'<span style="flex:1;font-size:22px;letter-spacing:-.02em">{esc(name)}</span>'
                         f'<span style="font-size:15px;color:{MUTED};font-variant-numeric:tabular-nums">{page:02d}</span></div>')
     return f"""<section class="pg"><div class="h" style="font-size:96px;top:60px">Contents</div>
-      <p style="position:absolute;left:68px;top:250px;width:420px;color:{MUTED};font-size:18px">We start with what changed since the call, then colour, status and sketches. After that come the seven directions, and the vote at the end.</p>
+      <p style="position:absolute;left:68px;top:250px;width:420px;color:{MUTED};font-size:18px">We start with what changed since the call, then colour, status and sketches. After that come the seven directions, then all seven side by side.</p>
       <div style="position:absolute;left:640px;right:64px;top:34px">{''.join(rows)}</div></section>"""
 
 
@@ -206,11 +206,10 @@ def main():
     ownb(RB.side_by_side, RB.DIRS[:4]); ownb(RB.side_by_side, RB.DIRS[4:])
     marks["One icon, one language"] = len(seq) + 1; ownb(RB.phones)
     marks["Icons"] = len(seq) + 1; ownb(RB.icon_page)
-    marks["Your vote"] = len(seq) + 1; ownb(RB.vote)
     own(thanks(), foot=False, dark=True)
 
     pages = {"Colour": marks["Green and black"] + 1, "Status": marks["Green and black"] + 2, "Each opener": marks["1|Court Lines"],
-             "Notifications": marks["One icon, one language"], "Icons": marks["Icons"], "Vote": marks["Your vote"]}
+             "Notifications": marks["One icon, one language"], "Icons": marks["Icons"]}
     for k, v in marks.items():
         if "|" in k:
             pages[f"Direction {k.split('|')[0]}"] = v
@@ -218,7 +217,7 @@ def main():
                       ("", "Colour and status", marks["Green and black"]), ("", "Sketches", marks["Sketches"])]),
            ("Directions", [(k.split("|")[0], k.split("|")[1], v) for k, v in marks.items() if "|" in k]),
            ("Close", [("", "Side by side", marks["Side by side"]),
-                      ("", "Notifications and icons", marks["One icon, one language"]), ("", "Your vote", marks["Your vote"])])]
+                      ("", "Notifications and icons", marks["One icon, one language"])])]
     chg = RB.Book(); RB.changes(chg, pages)
     html_pages = []
     for x in seq:
