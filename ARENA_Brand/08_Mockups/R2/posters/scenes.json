@@ -453,5 +453,70 @@
    960,
    640
   ]
+ },
+ "D4_LivePin_street_3": {
+  "bg": "photos/court_player.jpg",
+  "poster": "D4_LivePin_poster_3.png",
+  "mount": "kiosk",
+  "light": 0.97,
+  "glare": 0.1,
+  "shadow": 0.5,
+  "quad": [
+   [
+    60,
+    45
+   ],
+   [
+    385,
+    72
+   ],
+   [
+    385,
+    565
+   ],
+   [
+    60,
+    590
+   ]
+  ],
+  "crop": [
+   0,
+   0,
+   762,
+   640
+  ]
+ },
+ "D4_LivePin_street_4": {
+  "bg": "photos/court_dusk.jpg",
+  "poster": "D4_LivePin_poster_4.png",
+  "mount": "kiosk",
+  "light": 0.88,
+  "glare": 0.08,
+  "shadow": 0,
+  "tone": 0.45,
+  "quad": [
+   [
+    560,
+    118
+   ],
+   [
+    880,
+    98
+   ],
+   [
+    882,
+    700
+   ],
+   [
+    558,
+    706
+   ]
+  ],
+  "crop": [
+   198,
+   0,
+   960,
+   640
+  ]
  }
 }

@@ -637,22 +637,24 @@ CENTRE_LIGHT_SOLID = {"n": 7, "name": "Centre Light", "id": "7.2", "lock": os.pa
 STREET = os.path.join(BR, "08_Mockups", "R2", "posters")
 
 
-def street_page(b, d):
+def street_page(b, d, ks=(1, 2), title=None, text=None):
     """Two launch posters for the direction, shown in the street, as if it were already ARENA's brand."""
     import io
     from PIL import Image
     key = LEAD[d["n"]].rsplit("_", 1)[0]
     pw = SP(6)
     cells = ""
-    for k in (1, 2):
+    for i, k in enumerate(ks, 1):
         im = Image.open(os.path.join(STREET, f"{key}_street_{k}.jpg")).convert("RGB")
         im.thumbnail((int(pw * 2), int((BOT - TOP) * 2)))
         buf = io.BytesIO(); im.save(buf, "JPEG", quality=86)
         uri = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
-        cells += (f'<div class="panel" style="left:{X(1 + 6 * (k - 1)):.0f}px;top:{TOP}px;width:{pw:.0f}px;height:{BOT - TOP}px;background:{T.BLACK}">'
+        cells += (f'<div class="panel" style="left:{X(1 + 6 * (i - 1)):.0f}px;top:{TOP}px;width:{pw:.0f}px;height:{BOT - TOP}px;background:{T.BLACK}">'
                   f'<img src="{uri}" style="width:100%;height:100%;object-fit:cover;display:block"></div>')
-    b.add(f"""{title_h1(f'{d["name"]} on the street')}
-      {lede(f"Two launch posters for Lagos, made as if {d['name']} were already ARENA's brand: its logo, app icon, colours and status badges")}
+    title = title or f'{d["name"]} on the street'
+    text = text or f"Two launch posters for Lagos, made as if {d['name']} were already ARENA's brand: its logo, app icon, colours and status badges"
+    b.add(f"""{title_h1(title)}
+      {lede(text)}
       {cells}""", title=d["name"])
 
 

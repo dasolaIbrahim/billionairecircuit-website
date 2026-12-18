@@ -195,9 +195,9 @@ def poster(n, k, photos=()):
 # 1 Court Lines ----------------------------------------------------------------------------------------------
 @poster(1, 1, ("hoop_dribble.jpg",))
 def court_lines_1():
-    # photo in the shape of the key (narrow top, wide base), the court's painted A
+    # a plain rounded rectangle: the photo reads first
     fw, fh, fx, fy = W - 2 * M, 860, M, 220
-    key = rounded_poly([(fw * .2, 0), (fw * .8, 0), (fw, fh), (0, fh)], 56)
+    key = rounded_poly([(0, 0), (fw, 0), (fw, fh), (0, fh)], 32)
     body = f"""
       <div class="a" style="left:{M}px;top:{M}px">{lockup(1, 300, False)}</div>
       {framed(photo("hoop_dribble.jpg"), fx, fy, fw, fh, key, "50% 30%")}
@@ -281,20 +281,18 @@ def pixel_1():
 
 @poster(3, 2, ("phone_smile.jpg",))
 def pixel_2():
-    # photo with pixel-stepped corners, the scoreboard's grid
-    fw, fh, s = W - 2 * M, 860, 28
-    st = [(0, 3 * s), (s, 3 * s), (s, s), (3 * s, s), (3 * s, 0)]
-    pts = []
-    for (x, y) in st:
-        pts.append((x, y))
-    pts += [(fw - 3 * s, 0), (fw - 3 * s, s), (fw - s, s), (fw - s, 3 * s), (fw, 3 * s),
-            (fw, fh - 3 * s), (fw - s, fh - 3 * s), (fw - s, fh - s), (fw - 3 * s, fh - s), (fw - 3 * s, fh),
-            (3 * s, fh), (3 * s, fh - s), (s, fh - s), (s, fh - 3 * s), (0, fh - 3 * s)]
+    # photo with big pixel-stepped corners, three 56 px steps each: plainly the scoreboard's pixels
+    fw, fh, s = W - 2 * M, 860, 56
+    stair = [(0, 3 * s), (s, 3 * s), (s, 2 * s), (2 * s, 2 * s), (2 * s, s), (3 * s, s), (3 * s, 0)]  # top-left, clockwise
+    pts = list(stair)
+    pts += [(fw - x, y) for x, y in reversed(stair)]
+    pts += [(fw - x, fh - y) for x, y in stair]
+    pts += [(x, fh - y) for x, y in reversed(stair)]
     path = "M" + " L".join(f"{x} {y}" for x, y in pts) + " Z"
     body = f"""
       {framed(photo("phone_smile.jpg"), M, 240, fw, fh, path, "50% 45%")}
       <div class="a" style="left:{M}px;top:{M}px">{lockup(3, 260, False)}</div>
-      <div class="a" style="left:{M + 48}px;top:{240 + 48}px">{pill("booked", "Booked, Thursday 7 pm", T.BLACK, T.CHALK, 64)}</div>
+      <div class="a" style="left:{M + 3 * s + 16}px;top:{240 + 40}px">{pill("booked", "Booked, Thursday 7 pm", T.BLACK, T.CHALK, 64)}</div>
       {copy("Your slot<br>is locked in", 112, T.BLACK, "Book a court in Yaba and the pin keeps it for you", ON_LIGHT2, 760)}
       {footer(3, False)}"""
     return page(body, LIME)
@@ -344,6 +342,43 @@ def live_pin_2():
       {copy("Tap the<br>green dot", 112, T.BLACK, "Someone's playing there now. Go and join them", ON_LIGHT2, 760)}
       {footer(4, False)}"""
     return page(body, T.CHALK)
+
+
+@poster(4, 3, ("hoop_night.jpg",))
+def live_pin_3():
+    # a court at night with the pin dropped on it like a map marker, and the card the app would show
+    fw, fh, fy = W - 2 * M, 900, 220
+    rect = rounded_poly([(0, 0), (fw, 0), (fw, fh), (0, fh)], 32)
+    pinsvg = build(4, "mark-colour.svg")
+    px, py, ps = M + 150, fy + 560, 150  # pin tip on the court
+    card = (f'<div style="background:{T.CHALK};border-radius:28px;padding:22px 30px 24px 22px;box-shadow:0 12px 32px rgba(0,0,0,.28);color:{T.BLACK}">'
+            f'<div style="display:flex;align-items:center;gap:12px;font-size:24px;font-weight:600">{T.badge("live", 34)}<span>Live now</span></div>'
+            f'<div style="font-size:38px;font-weight:700;letter-spacing:-.01em;margin-top:10px">Legends Court</div>'
+            f'<div style="font-size:24px;color:{ON_LIGHT2};margin-top:4px">Surulere, 2.1 km away, 8 playing</div></div>')
+    body = f"""
+      {framed(photo("hoop_night.jpg"), M, fy, fw, fh, rect, "50% 22%")}
+      <div class="a" style="left:{px - ps * (24 - 6) / 38.75:.0f}px;top:{py - ps * 45.25 / 38.75:.0f}px">{svg(pinsvg, ps, None, {T.BLACK: T.CHALK})}</div>
+      <div class="a" style="left:{px + 110}px;top:{py - 250}px">{card}</div>
+      <div class="a" style="left:{M}px;top:{M}px">{lockup(4, 300, True)}</div>
+      {copy("The game is<br>2.1 km away", 112, T.CHALK, "Legends Court in Surulere has 8 playing and room for 2 more", ON_DARK2, 960)}
+      {footer(4, True)}"""
+    return page(body, T.BLACK)
+
+
+@poster(4, 4)
+def live_pin_4():
+    # the pin at poster scale, run off the left edge, black on night green; its live dot is the hero
+    s_ = 44
+    dx, dy = 840, 430  # where the dot's centre lands
+    left, top = dx - (40.5 - 6) * s_, dy - (5.5 - 1.25) * s_
+    pin = svg(build(4, "mark-colour.svg"), 38.75 * s_, None)
+    body = f"""
+      <div class="a" style="left:{left:.0f}px;top:{top:.0f}px">{pin}</div>
+      <div class="a" style="left:{M}px;top:{M}px">{lockup(4, 300, True)}</div>
+      <div class="a" style="left:{dx - 160}px;top:{dy + 4.25 * s_ + 40:.0f}px">{pill("live", "Live now, Ikeja GRA", T.CHALK, T.BLACK, 64)}</div>
+      {copy("Kick-off<br>in 20 min", 120, T.CHALK, "5-a-side at Ikeja GRA. Leave now and you'll make it", ON_DARK2, 820)}
+      {footer(4, True)}"""
+    return page(body, T.NIGHT)
 
 
 # 5 Convergence Crest ----------------------------------------------------------------------------------------

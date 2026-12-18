@@ -219,6 +219,9 @@ def main():
         for part in ("use", "build", "sizes"):  # colour is one shared palette now, shown once in Foundations
             ml(f"d{i}-{part}")
         ownb(RB.street_page, d)  # two launch posters in the street
+        if i == 4:  # Live Pin has two more layouts
+            ownb(RB.street_page, d, (3, 4), "Two more Live Pin posters",
+                 "A night court with the pin dropped on it like a map marker, and the pin itself at poster size with its live dot")
     marks["Side by side"] = len(seq) + 1
     own(title("Close", "Side by side", "Every lead option with its name and the idea behind it, on two pages."), dark=True)
     ownb(RB.side_by_side, RB.DIRS[:4]); ownb(RB.side_by_side, RB.DIRS[4:] + [RB.CENTRE_LIGHT_SOLID])
