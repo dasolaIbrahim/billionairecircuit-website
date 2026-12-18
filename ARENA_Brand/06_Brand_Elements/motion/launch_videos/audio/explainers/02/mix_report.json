@@ -1,84 +1,91 @@
 {
  "video": "02",
  "voice": "kokoro:am_puck",
- "lufs": -14.02,
+ "lufs": -14.01,
  "truePeakDbtp": -2.5,
  "ceilingDbtp": -2.5,
- "limiterMaxDb": 2.57,
- "masterGainDb": 3.81,
+ "limiterMaxDb": 1.6,
+ "masterGainDb": 3.43,
  "clipped": 0,
  "duckDb": -9.0,
+ "bedDb": -3.0,
+ "sfxDipDb": -5.0,
  "voLufsEachLine": -16.0,
  "seconds": 25.5,
+ "words": 62,
  "voiceLines": {
   "issues": [],
-  "smallestGapFrames": 8,
+  "smallestGapFrames": 21,
   "lines": [
    {
     "id": "l1",
     "start": 6,
     "frames": 37,
-    "max": 80
+    "max": 66
    },
    {
     "id": "l2",
-    "start": 97,
-    "frames": 65,
-    "max": 80
+    "start": 92,
+    "frames": 61,
+    "max": 64
    },
    {
     "id": "l3",
-    "start": 183,
-    "frames": 80,
-    "max": 86
+    "start": 176,
+    "frames": 78,
+    "max": 79
    },
    {
     "id": "l4",
     "start": 275,
-    "frames": 72,
-    "max": 95
-   },
-   {
-    "id": "l5",
-    "start": 382,
-    "frames": 28,
-    "max": 32
-   },
-   {
-    "id": "l6",
-    "start": 418,
-    "frames": 65,
-    "max": 105
-   },
-   {
-    "id": "l7",
-    "start": 540,
-    "frames": 55,
+    "frames": 78,
     "max": 80
    },
    {
-    "id": "l8",
+    "id": "l5",
+    "start": 375,
+    "frames": 93,
+    "max": 120
+   },
+   {
+    "id": "l6",
+    "start": 532,
+    "frames": 55,
+    "max": 75
+   },
+   {
+    "id": "l7",
     "start": 627,
-    "frames": 64,
-    "max": 82
+    "frames": 69,
+    "max": 85
    }
   ]
  },
  "voiceOverBedDb": {
   "perLine": [
-   26.7,
-   20.3,
-   20.8,
-   16.3,
-   12.1,
-   18.0,
-   16.2,
-   20.0
+   29.6,
+   24.8,
+   24.0,
+   20.7,
+   18.8,
+   20.6,
+   23.0
   ],
-  "lowest": 12.1,
-  "median": 19.0
+  "lowest": 18.8,
+  "median": 23.0,
+  "worst50msP10": 15.1
  },
  "duckMeasuredDb": 9.0,
- "sub30Dbfs": -59.6,
- "over5kDbfs": -31.1
+ "sub30Dbfs": -60.0,
+ "over5kDbfs": -30.8,
+ "ending": {
+  "hitOverBreakDb": 21.5,
+  "tailDbfs": -137.1
+ },
+ "mp4": {
+  "file": "out/arena-final/explainers/ARENA_explainer_02_book_a_court.mp4",
+  "lufs": -14.0,
+  "truePeakDbtp": -2.5,
+  "lra": 3.0
+ }
 }

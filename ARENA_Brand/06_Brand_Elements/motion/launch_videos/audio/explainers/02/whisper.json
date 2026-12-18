@@ -1,0 +1,61 @@
+{
+ "model": "openai/whisper-base (transformers)",
+ "words": 62,
+ "heard": 60,
+ "near": 2,
+ "lines": [
+  {
+   "id": "l1",
+   "said": "Three taps to book a court.",
+   "heard": "Three taps to book a court.",
+   "missing": [],
+   "near": []
+  },
+  {
+   "id": "l2",
+   "said": "Pick your sport, and see what's free in Yaba.",
+   "heard": "Pick your sport and see what's free in Yaba.",
+   "missing": [],
+   "near": []
+  },
+  {
+   "id": "l3",
+   "said": "Seven PM is free at Yaba Five, so take it.",
+   "heard": "7pm is free at Yalba 5, so take it.",
+   "missing": [],
+   "near": [
+    "yaba~yalba"
+   ]
+  },
+  {
+   "id": "l4",
+   "said": "Split it ten ways, and it's three thousand naira each.",
+   "heard": "Split it 10 ways and it's 3,000 Nira each.",
+   "missing": [],
+   "near": [
+    "naira~nira"
+   ]
+  },
+  {
+   "id": "l5",
+   "said": "Then tap to pay, and you're booked for Thursday at seven PM.",
+   "heard": "then tap to pay and you're booked for Thursday at 7 p.m.",
+   "missing": [],
+   "near": []
+  },
+  {
+   "id": "l6",
+   "said": "We'll remind you an hour before kickoff.",
+   "heard": "We'll remind you an hour before kickoff.",
+   "missing": [],
+   "near": []
+  },
+  {
+   "id": "l7",
+   "said": "Get the ARENA app. It's launching in Lagos.",
+   "heard": "Get the arena app, it's launching in Lagos.",
+   "missing": [],
+   "near": []
+  }
+ ]
+}

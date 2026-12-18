@@ -75,7 +75,7 @@ export const NOTIFY_AT = b(35);
 export const INFO_AT = b(41);
 
 /** The voice-over (audio/explainers/02/vo_lines.json holds the text, start frame and budget of each line). */
-export const VO_STARTS = {l1: 6, l2: 97, l3: 183, l4: 275, l5: 382, l6: 418, l7: 540, l8: 627};
+export const VO_STARTS = {l1: 6, l2: 92, l3: 176, l4: 275, l5: 375, l6: 532, l7: 627};
 
 /** The sound effects on picture events (score.py synthesises them in E flat major). `duck: true` effects duck with
  * the music under the voice; the rest stay on top. */
