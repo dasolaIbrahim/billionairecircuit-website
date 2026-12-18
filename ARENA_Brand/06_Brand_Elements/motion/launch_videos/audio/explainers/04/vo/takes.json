@@ -1,0 +1,84 @@
+{
+ "voice": "kokoro:am_puck",
+ "fps": 30,
+ "words": 65,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Do you own a court? Still empty, at eight PM?",
+   "start": 8,
+   "max_frames": 88,
+   "seconds": 2.276,
+   "frames": 69,
+   "tempo": 1.0,
+   "phonemes": "dˈuː juː ˈoʊn ɐ kˈɔːɹt? stˈɪl ˈɛmpti, æɾ ˈeɪt pˌiːˈɛm?",
+   "speed": 1.0
+  },
+  {
+   "id": "l2",
+   "text": "List it on ARENA in minutes. Add photos, sports and prices.",
+   "start": 110,
+   "max_frames": 118,
+   "seconds": 3.598,
+   "frames": 108,
+   "tempo": 1.0,
+   "phonemes": "lˈɪst ɪɾ ˌɔn ɚɹˈiːnə ɪn mˈɪnɪts. ˈæd fˈoʊɾoʊz, spˈɔːɹts ænd pɹˈaɪsᵻz.",
+   "speed": 1.0
+  },
+  {
+   "id": "l3",
+   "text": "Your court shows on the map, with live slots players can see.",
+   "start": 243,
+   "max_frames": 118,
+   "seconds": 3.026,
+   "frames": 91,
+   "tempo": 1.0,
+   "phonemes": "jʊɹ kˈɔːɹt ʃˈoʊz ɔnðə mˈæp, wɪð lˈaɪv slˈɑːts plˈeɪɚz kæn sˈiː.",
+   "speed": 1.0
+  },
+  {
+   "id": "l4",
+   "text": "Bookings come in. Seven, eight, nine PM, all booked.",
+   "start": 377,
+   "max_frames": 118,
+   "seconds": 2.831,
+   "frames": 85,
+   "tempo": 1.0,
+   "phonemes": "bˈʊkɪŋz kˈʌm ˈɪn. sˈɛvən, ˈeɪt, nˈaɪn pˌiːˈɛm, ˈɔːl bˈʊkt.",
+   "speed": 1.0
+  },
+  {
+   "id": "l5",
+   "text": "Get verified, and put the sign up at your gate.",
+   "start": 508,
+   "max_frames": 72,
+   "seconds": 2.123,
+   "frames": 64,
+   "tempo": 1.0,
+   "phonemes": "ɡɛt vˈɛɹᵻfˌaɪd, ænd pˌʊt ðə sˈaɪn ˌʌp æt jʊɹ ɡˈeɪt.",
+   "speed": 1.0
+  },
+  {
+   "id": "l6",
+   "text": "Players all over Lagos can find you.",
+   "start": 591,
+   "max_frames": 72,
+   "seconds": 1.95,
+   "frames": 59,
+   "tempo": 1.0,
+   "phonemes": "plˈeɪɚz ˈɔːl ˌoʊvɚ lˈeɪɡɑːs kæn fˈaɪnd juː.",
+   "speed": 1.0
+  },
+  {
+   "id": "l7",
+   "text": "ARENA for venues. Launching in Lagos.",
+   "start": 673,
+   "max_frames": 90,
+   "seconds": 2.307,
+   "frames": 70,
+   "tempo": 1.0,
+   "phonemes": "ɚɹˈiːnə fɔːɹ vˈɛnjuːz. lˈɑːntʃɪŋ ɪn lˈeɪɡɑːs.",
+   "speed": 1.0
+  }
+ ]
+}

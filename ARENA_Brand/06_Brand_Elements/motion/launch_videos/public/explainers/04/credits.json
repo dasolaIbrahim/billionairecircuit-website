@@ -1,0 +1,12 @@
+{
+ "note": "Images used in explainer 04 (ARENA for venues). Mockups are ARENA's own application mockups (08_Mockups/Final/applications, made by tools/final_mockups.py) over the base photos credited here. People photos are read from public/arena/people (credits.json there).",
+ "items": [
+  {"file": "court_dusk.jpg", "shows": "Empty basketball court at dusk, palms", "creator": "Nick Jio", "licence": "CC0 1.0", "source": "https://stocksnap.io/photo/basketball-court-BTIEX3RTYY"},
+  {"file": "court_day.jpg", "shows": "Outdoor court by day (a listing photo)", "creator": "Matt Moloney", "licence": "CC0 1.0", "source": "https://stocksnap.io/photo/basketball-court-RB6GR12UAK"},
+  {"file": "verified_sign.jpg", "shows": "The Verified Arena plaque (mockup)", "creator": "Farhad Ibrahimzade", "licence": "Unsplash License", "source": "https://unsplash.com/photos/vcXLCpRhtD4"},
+  {"file": "billboard.jpg", "shows": "A billboard on a Signal field (mockup)", "creator": "Pawel Czerwinski", "licence": "Unsplash License", "source": "https://unsplash.com/photos/_9dSF0Hwitw"},
+  {"file": "shelter_night.jpg", "shows": "Poster 03 in a lit bus shelter at night (mockup)", "creator": "Patrick Robert Doyle", "licence": "Unsplash License", "source": "https://unsplash.com/photos/csDVMvtsS50"},
+  {"file": "phone_app.jpg", "shows": "The app's map screen on a phone in hand (mockup)", "creator": "Mediamodifier", "licence": "Unsplash License", "source": "https://unsplash.com/photos/McXvj_1VSFM"}
+ ],
+ "people": ["hoop_night.jpg (Ben Iwara)", "hoop_hold.jpg (Ben Iwara)", "hoop_dribble.jpg (Eze Joseph)", "phone_smile.jpg (Abraham George)", "phone_wall.jpg (Emmanuel Ikwuegbu)", "ball_head.jpg (Nasiru Othman)"]
+}

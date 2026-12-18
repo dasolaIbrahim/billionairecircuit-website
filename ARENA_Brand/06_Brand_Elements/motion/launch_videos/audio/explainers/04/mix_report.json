@@ -1,0 +1,87 @@
+{
+ "video": "04",
+ "voice": "kokoro:am_puck",
+ "lufs": -14.01,
+ "truePeakDbtp": -2.5,
+ "ceilingDbtp": -2.5,
+ "limiterMaxDb": 1.48,
+ "masterGainDb": 3.08,
+ "clipped": 0,
+ "duckDb": -9.0,
+ "voLufsEachLine": -16.0,
+ "seconds": 27.0,
+ "words": 65,
+ "voiceLines": {
+  "issues": [],
+  "smallestGapFrames": 19,
+  "lines": [
+   {
+    "id": "l1",
+    "start": 8,
+    "frames": 69,
+    "max": 88
+   },
+   {
+    "id": "l2",
+    "start": 110,
+    "frames": 108,
+    "max": 118
+   },
+   {
+    "id": "l3",
+    "start": 243,
+    "frames": 91,
+    "max": 118
+   },
+   {
+    "id": "l4",
+    "start": 377,
+    "frames": 85,
+    "max": 118
+   },
+   {
+    "id": "l5",
+    "start": 508,
+    "frames": 64,
+    "max": 72
+   },
+   {
+    "id": "l6",
+    "start": 591,
+    "frames": 59,
+    "max": 72
+   },
+   {
+    "id": "l7",
+    "start": 673,
+    "frames": 70,
+    "max": 90
+   }
+  ]
+ },
+ "voiceOverBedDb": {
+  "perLine": [
+   21.3,
+   22.0,
+   21.4,
+   16.5,
+   17.1,
+   21.8,
+   20.4
+  ],
+  "lowest": 16.5,
+  "median": 21.3,
+  "worst50msP10": 14.1
+ },
+ "duckMeasuredDb": 9.0,
+ "sub30Dbfs": -61.3,
+ "over5kDbfs": -30.1,
+ "ending": {
+  "hitOverBreakDb": 17.5,
+  "tailDbfs": -72.4
+ },
+ "kickGrid": {
+  "kicks": 40,
+  "worstMs": 0.84
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "voice": "kokoro:am_puck",
+ "fps": 30,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Do you own a court? Still empty, at eight PM?",
+   "start": 8,
+   "max_frames": 88
+  },
+  {
+   "id": "l2",
+   "text": "List it on ARENA in minutes. Add photos, sports and prices.",
+   "start": 110,
+   "max_frames": 118
+  },
+  {
+   "id": "l3",
+   "text": "Your court shows on the map, with live slots players can see.",
+   "start": 243,
+   "max_frames": 118
+  },
+  {
+   "id": "l4",
+   "text": "Bookings come in. Seven, eight, nine PM, all booked.",
+   "start": 377,
+   "max_frames": 118
+  },
+  {
+   "id": "l5",
+   "text": "Get verified, and put the sign up at your gate.",
+   "start": 508,
+   "max_frames": 72
+  },
+  {
+   "id": "l6",
+   "text": "Players all over Lagos can find you.",
+   "start": 591,
+   "max_frames": 72
+  },
+  {
+   "id": "l7",
+   "text": "ARENA for venues. Launching in Lagos.",
+   "start": 673,
+   "max_frames": 90
+  }
+ ]
+}

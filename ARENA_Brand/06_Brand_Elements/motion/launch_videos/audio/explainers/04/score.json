@@ -1,0 +1,32 @@
+{
+ "bpm": 108,
+ "key": "D flat major",
+ "seconds": 27.0,
+ "musicLufs": -22.5,
+ "musicPeakDbtp": -7.24,
+ "drop": 100,
+ "end": 667,
+ "button": 767,
+ "harmony": [
+  "Db",
+  "Db",
+  "Bbm",
+  "Gb",
+  "Ab",
+  "Db",
+  "Bbm",
+  "Gb",
+  "Ebm",
+  "Gb",
+  "V"
+ ],
+ "sfx": [
+  "tap-list",
+  "pin",
+  "booked-1",
+  "booked-2",
+  "booked-3",
+  "booked-4",
+  "verified"
+ ]
+}
