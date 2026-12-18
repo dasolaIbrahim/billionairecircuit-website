@@ -4,16 +4,16 @@
  "lufs": -14.01,
  "truePeakDbtp": -2.5,
  "ceilingDbtp": -2.5,
- "limiterMaxDb": 1.48,
- "masterGainDb": 3.08,
+ "limiterMaxDb": 1.5,
+ "masterGainDb": 3.1,
  "clipped": 0,
  "duckDb": -9.0,
  "voLufsEachLine": -16.0,
  "seconds": 27.0,
- "words": 65,
+ "words": 64,
  "voiceLines": {
   "issues": [],
-  "smallestGapFrames": 19,
+  "smallestGapFrames": 21,
   "lines": [
    {
     "id": "l1",
@@ -42,7 +42,7 @@
    {
     "id": "l5",
     "start": 508,
-    "frames": 64,
+    "frames": 62,
     "max": 72
    },
    {
@@ -65,16 +65,16 @@
    22.0,
    21.4,
    16.5,
-   17.1,
+   17.0,
    21.8,
    20.4
   ],
   "lowest": 16.5,
   "median": 21.3,
-  "worst50msP10": 14.1
+  "worst50msP10": 14.4
  },
  "duckMeasuredDb": 9.0,
- "sub30Dbfs": -61.3,
+ "sub30Dbfs": -61.1,
  "over5kDbfs": -30.1,
  "ending": {
   "hitOverBreakDb": 17.5,

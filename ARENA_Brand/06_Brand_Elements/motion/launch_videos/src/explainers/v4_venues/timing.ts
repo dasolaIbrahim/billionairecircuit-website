@@ -42,6 +42,8 @@ export const PHOTOS_AT = L2 + 52;
 export const SPORTS_AT = L2 + 74;
 export const PRICE_AT = L2 + 86;
 export const LIST_TAP = b(12.75);
+/** The court name types in while the card settles. */
+export const NAME_AT = SCENES.list[0] + 24;
 
 // Map: the other courts fade up, your pin drops, then its card with tonight's slots.
 export const COURTS_AT = SCENES.map[0] + 4;
@@ -61,7 +63,7 @@ export const TILES_AT = SCENES.find[0] + 4;
 
 // End card.
 export const LOCKUP_AT = END + 4;
-export const INFO_AT = END + 22;
+export const INFO_AT = END + 40;
 
 /** The voice lines' starts and the most frames each may run (audio/explainers/04/vo_lines.json holds the same). */
 export const VO = [

@@ -1,0 +1,72 @@
+{
+ "file": "out/arena-final/explainers/ARENA_explainer_04_venues.mp4",
+ "streams": {
+  "video": "h264 1080x1920 30/1",
+  "audio": "aac 48000 Hz 2 ch 317 kb/s",
+  "seconds": 27.008
+ },
+ "loudness": {
+  "lufs": -14.0,
+  "truePeakDbtp": -2.4,
+  "lra": 2.6
+ },
+ "clipping": {
+  "samplesAtFullScale": 0,
+  "samplePeakDbfs": -2.45
+ },
+ "whisper": {
+  "model": "whisper base (transformers, openai/whisper-base)",
+  "words": 65,
+  "heard": 64,
+  "lines": [
+   {
+    "id": "l1",
+    "said": "Do you own a court? Still empty, at eight PM?",
+    "heard": "Do you own a court still empty at 8 p.m.?",
+    "missing": []
+   },
+   {
+    "id": "l2",
+    "said": "List it on ARENA in minutes. Add photos, sports and prices.",
+    "heard": "List it on arena in minutes. Add photos, sports, and prices.",
+    "missing": []
+   },
+   {
+    "id": "l3",
+    "said": "Your court shows on the map, with live slots players can see.",
+    "heard": "Your court shows on the map with live slots players can see.",
+    "missing": []
+   },
+   {
+    "id": "l4",
+    "said": "Bookings come in. Seven, eight, nine PM, all booked.",
+    "heard": "Bookings come in, 7-8-9pm all booked.",
+    "missing": []
+   },
+   {
+    "id": "l5",
+    "said": "Get verified, and put the sign up at your gate.",
+    "heard": "Get verified and put the sign up of your gate.",
+    "missing": [
+     "at"
+    ]
+   },
+   {
+    "id": "l6",
+    "said": "Players all over Lagos can find you.",
+    "heard": "Players all over Lagos can find you.",
+    "missing": []
+   },
+   {
+    "id": "l7",
+    "said": "ARENA for venues. Launching in Lagos.",
+    "heard": "arena for venues launching in Lagos.",
+    "missing": []
+   }
+  ],
+  "wholeTrack": "Do you own a court still empty at 8 p.m.? List it on Arena in minutes, add photos, sports, and prices. Your court shows on the map with live slots players can see. Bookings come in 7-8-9 p.m. all booked. Get verified and put the sign up at your gate. Players all over Lagos can find you. Arena for venues, launching in Lagos."
+ },
+ "strip": "out/arena-final/explainers/04_strip.png",
+ "jumps": "810 frames, 0 jumps",
+ "energy": "810 frames\nFAIL visible motion in 34% of frames (bar 40%)\nok   1.00% of pixels moving in the median frame (bar 1%)\nFAIL dead time:\n       frames 124-163, 1.30 s with nothing moving\n       frames 451-490, 1.30 s with nothing moving\n       frames 699-733, 1.13 s with nothing moving\n  scene 0-100: motion in 26% of frames, 1.45% of pixels moving   <- under the bar\n  scene 100-233: motion in 35% of frames, 0.57% of pixels moving   <- under the bar\n  scene 233-367: motion in 40% of frames, 1.42% of pixels moving\n  scene 367-500: motion in 38% of frames, 0.44% of pixels moving   <- under the bar\n  scene 500-583: motion in 32% of frames, 0.96% of pixels moving   <- under the bar\n  scene 583-667: motion in 44% of frames, 1.17% of pixels moving\n  scene 667-810: motion in 16% of frames, 0.20% of pixels moving   <- under the bar"
+}

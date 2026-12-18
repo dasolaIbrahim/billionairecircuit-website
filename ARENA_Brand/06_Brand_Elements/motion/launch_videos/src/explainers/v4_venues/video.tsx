@@ -90,12 +90,15 @@ function Pin({x, y, size, ink = INK, status, ring}: {x: number; y: number; size:
 }
 
 /** The ARENA lockup, centred on x, `w` wide, its top at y. */
-function Lockup({x, y, w, ink, live = C.live}: {x: number; y: number; w: number; ink: string; live?: string}) {
+function Lockup({x, y, w, ink, live = C.live, frame, at}: {x: number; y: number; w: number; ink: string; live?: string; frame?: number; at?: number}) {
   const L = data('d4').lockup, vb = L.viewBox;
   const k = w / vb[2];
+  // With a frame and a start, each glyph rises in turn: the mark, then A R E N A.
+  const st = (i: number): React.CSSProperties => frame === undefined || at === undefined ? {} : {
+    opacity: ramp(frame, [at + i * 4, at + i * 4 + 8], [0, 1], LINEAR), transform: `translateY(${(1 - ramp(frame, [at + i * 4, at + i * 4 + 22], [0, 1], settle)) * 400}px)`};
   return (
     <Placed vb={vb} k={k} left={x - w / 2} top={y}>
-      {L.glyphs.map((g, i) => <GlyphPaths key={i} g={g} paint={{ground: 'none', ink, live}}/>)}
+      {L.glyphs.map((g, i) => <GlyphPaths key={i} g={g} paint={{ground: 'none', ink, live}} style={st(i)}/>)}
     </Placed>
   );
 }
@@ -189,6 +192,7 @@ function Hook({frame}: {frame: number}) {
 // ---------- 2 · list your court: photos, sports, price ----------
 
 const SPORTS = ['Football', 'Basketball', 'Padel', 'Tennis'];
+const NAME = 'Surulere Court';
 const LIST_PHOTOS: {p: Photo; focus: [number, number]; grade: boolean}[] = [
   {p: IMG.day, focus: [0.5, 0.6], grade: false},
   {p: PHOTOS.hoopNight, focus: [0.5, 0.4], grade: true},
@@ -202,6 +206,7 @@ function List({frame}: {frame: number}) {
   const press = frame >= TM.LIST_TAP && frame < TM.LIST_TAP + 10 ? Math.sin(((frame - TM.LIST_TAP) / 10) * Math.PI) : 0;
   const done = ramp(frame, [TM.LIST_TAP + 3, TM.LIST_TAP + 11], [0, 1], LINEAR);
   const price = scramble(frame, TM.PRICE_AT, '25,000', 10, 3);
+  const typed = Math.max(0, Math.min(NAME.length, Math.floor((whole(frame) - TM.NAME_AT) / 1.5)));
   return (
     <Page frame={frame} span={TM.SCENES.list}>
       <Head lines={['List your', 'court']} at={a + 4} frame={frame}/>
@@ -219,7 +224,10 @@ function List({frame}: {frame: number}) {
           </div>
         ))}
         <div style={{position: 'absolute', left: cx, top: 332}}><Label>Court name</Label></div>
-        <div style={{position: 'absolute', left: cx, top: 370, fontFamily: TEXT, fontSize: 44, fontWeight: 600, color: INK}}>Surulere Court</div>
+        <div style={{position: 'absolute', left: cx, top: 370, fontFamily: TEXT, fontSize: 44, fontWeight: 600, color: INK, display: 'flex', alignItems: 'center', whiteSpace: 'pre'}}>
+          {NAME.slice(0, typed)}
+          {typed < NAME.length + 4 && frame >= TM.NAME_AT && <span style={{display: 'inline-block', width: 3, height: 46, marginLeft: 2, background: C.night}}/>}
+        </div>
         <div style={{position: 'absolute', left: cx, width: iw, top: 444, height: 1.5, background: HAIR}}/>
         <div style={{position: 'absolute', left: cx, top: 476}}><Label>Sports</Label></div>
         <div style={{position: 'absolute', left: cx, top: 516, display: 'flex', gap: 12}}>
@@ -373,7 +381,8 @@ function Book({frame}: {frame: number}) {
     <Page frame={frame} span={TM.SCENES.book}>
       <Head lines={['Fill your', 'evenings']} at={a + 4} frame={frame}/>
       <div style={{position: 'absolute', left: M, top: MEDIA_Y, ...rise(frame, a + 6, 40, 26)}}>
-        <PhotoFrame photo={PHOTOS.hoopNight} w={CW} h={420} focus={[0.55, 0.39]} at={[0.52, 0.5]} radius={R} push={ramp(frame, [a, z + 10], [1.0, 1.07], LINEAR)}>
+        <PhotoFrame photo={PHOTOS.hoopNight} w={CW} h={420} focus={[0.55, 0.39]} at={[ramp(frame, [a, z + 10], [0.6, 0.42], LINEAR), ramp(frame, [a, z + 10], [0.54, 0.46], LINEAR)]} zoom={1.15}
+          radius={R} push={ramp(frame, [a, z + 10], [1.0, 1.08], LINEAR)}>
           <div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: 160, background: `linear-gradient(${C.black}00, ${C.black}73)`}}/>
           <div style={{position: 'absolute', left: 24, bottom: 24, ...rise(frame, TM.BOOK_AT[3] + 6, 16)}}><Pill status="live" text="8 pm · 10 playing" size={26}/></div>
         </PhotoFrame>
@@ -481,8 +490,8 @@ function EndCard({frame}: {frame: number}) {
     <Page frame={frame} span={TM.SCENES.end} last>
       <div style={{position: 'absolute', left: M, top: panelY, width: CW, height: panelH, borderRadius: 48, background: C.night, overflow: 'hidden', ...rise(frame, END, 60, 30)}}>
         <div style={{position: 'absolute', inset: 0, transform: `scale(${cam})`, transformOrigin: '50% 40%'}}>
-          <div style={{position: 'absolute', left: 0, top: 0, ...rise(frame, LOCKUP_AT, 30, 26)}}>
-            <Lockup x={CW / 2} y={250} w={660} ink={C.chalk}/>
+          <div style={{position: 'absolute', left: 0, top: 0}}>
+            <Lockup x={CW / 2} y={250} w={660} ink={C.chalk} frame={frame} at={LOCKUP_AT}/>
           </div>
           <div style={{position: 'absolute', left: 0, width: CW, top: 440, textAlign: 'center', fontFamily: TEXT, fontSize: 52, fontWeight: 500, color: C.chalk, ...rise(frame, LOCKUP_AT + 10, 20)}}>for venues</div>
           <div style={{position: 'absolute', left: 0, width: CW, top: 600, display: 'flex', justifyContent: 'center', gap: 16, ...rise(frame, INFO_AT, 24)}}>

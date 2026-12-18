@@ -1,7 +1,7 @@
 {
  "voice": "kokoro:am_puck",
  "fps": 30,
- "words": 65,
+ "words": 64,
  "lines": [
   {
    "id": "l1",
@@ -49,13 +49,13 @@
   },
   {
    "id": "l5",
-   "text": "Get verified, and put the sign up at your gate.",
+   "text": "Get verified, and put the sign on your gate.",
    "start": 508,
    "max_frames": 72,
-   "seconds": 2.123,
-   "frames": 64,
+   "seconds": 2.064,
+   "frames": 62,
    "tempo": 1.0,
-   "phonemes": "ɡɛt vˈɛɹᵻfˌaɪd, ænd pˌʊt ðə sˈaɪn ˌʌp æt jʊɹ ɡˈeɪt.",
+   "phonemes": "ɡɛt vˈɛɹᵻfˌaɪd, ænd pˌʊt ðə sˈaɪn ˌɔn jʊɹ ɡˈeɪt.",
    "speed": 1.0
   },
   {
