@@ -536,3 +536,43 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+LEAD = {1: "D1_CourtLines_1.1", 2: "D2_MatchDay_2.2", 3: "D3_PixelScoreboard_3.1", 4: "D4_LivePin_4.2",
+        5: "D5_ConvergenceCrest_5.1", 6: "D6_PinInTheA_6.4", 7: "D7_CentreLight_7.1"}
+
+
+def status_page(b, d):
+    """The lead mark carrying all six statuses, on light and on dark. The mark never changes colour; only the
+    badge does. The badge sits on the mark's shoulder with a knock-out ring in the tile's colour."""
+    mark = os.path.join(R2, "builds", LEAD[d["n"]], "build", "mark.svg")
+    tw = (SP(12) - 5 * G) / 6
+    pos = "right:-22px;top:-22px"
+    body = lambda ink: svgfile(mark, 112, 112, {"#151515": ink})
+    if d["n"] == 4:  # Live Pin: the status badge takes the place of its own live dot, inside the dot's cut-out
+        col = os.path.join(R2, "builds", LEAD[4], "build", "mark-colour.svg")
+        src = open(col).read()
+        base = re.findall(r'<path fill="[^"]*" d="([^"]*)"', src)[0]
+        vb = re.search(r'viewBox="([^"]+)"', src).group(1)
+        tmp = os.path.join(OUT, "_pin_base.svg")
+        open(tmp, "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vb}"><path fill="#151515" d="{base}"/></svg>')
+        x0, y0, w, h = map(float, vb.split())
+        sc = 112 / max(w, h)
+        pos = f"left:{(40.5 - x0) * sc - 22:.1f}px;top:{(5.5 - y0) * sc - 22:.1f}px"
+        body = lambda ink: svgfile(tmp, 112, 112, {"#151515": ink})
+
+    def row(top, bg, ink, label):
+        cells = ""
+        for i, (key, name, fill, g, outline, meaning) in enumerate(T.STATUS):
+            left = ML + i * (tw + G)
+            cells += (f'<div class="tile" style="position:absolute;left:{left:.0f}px;top:{top}px;width:{tw:.0f}px;height:250px;background:{bg}">'
+                      f'<div class="center" style="position:absolute;left:0;right:0;top:34px;height:150px">'
+                      f'<div style="position:relative">{body(ink)}'
+                      f'<div style="position:absolute;{pos}">{T.badge(key, 44, ring=bg)}</div></div></div>'
+                      f'<div style="position:absolute;left:18px;right:18px;bottom:18px;color:{ink if bg != PANEL else T.BLACK}">'
+                      f'<div style="font-size:16px;font-weight:600">{esc(name)}</div><div style="font-size:13px;opacity:.7">{esc(meaning)}</div></div></div>')
+        return cells
+
+    b.add(f"""<h1 class="a" style="left:{ML}px;top:{MT}px">{esc(d["name"])} with the six statuses</h1>
+      <p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">The mark stays the same. Only the badge on its shoulder changes, so the logo never turns red or grey.</p>
+      {row(176, PANEL, T.BLACK, "light")}{row(446, T.BLACK, T.CHALK, "dark")}""", title=d["name"])

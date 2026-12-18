@@ -193,6 +193,8 @@ def main():
         ownb(RB.opener, d)
         for fn in extra.get(i, [lambda b, d=d: RB.option_page(b, d)]):
             ownb(fn)
+        if i != 3:  # Pixel Scoreboard already shows its six status faces
+            ownb(RB.status_page, d)
         for part in ("use", "build", "sizes"):  # colour is one shared palette now, shown once in Foundations
             ml(f"d{i}-{part}")
     marks["The A's, side by side"] = len(seq) + 1; ownb(RB.a_system)
