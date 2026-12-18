@@ -154,6 +154,10 @@ h2 {{ font-family: "Display" !important; font-size: 60px !important; font-weight
 section.page {{ background: {PAPER}; }}
 /* inset the full-bleed mockup tiles so the document footer fits, and keep tile labels readable on dark green */
 section.page > .tile {{ transform: scale(.94); transform-origin: 50% 44%; }}
+.cmp table {{ display: none !important; }}
+.cmp .t {{ height: 520px !important; }}
+.cmp .t svg:first-child {{ transform: scale(1.8); }}
+.cmp h3 {{ font-size: 22px !important; margin-top: 20px !important; }}
 .sizes .t:nth-child(2) small, .sizes .t:nth-child(3) small {{ color: {PAPER} !important; opacity: .8 !important; }}
 </style></head>"""
     if "fonts/display.ttf" not in s:
@@ -198,9 +202,8 @@ def main():
         for part in ("use", "build", "sizes"):  # colour is one shared palette now, shown once in Foundations
             ml(f"d{i}-{part}")
     marks["Side by side"] = len(seq) + 1
-    own(title("Close", "Side by side", "Each lead option shown large and at 16 px, next to its checks."), dark=True)
-    for k in ("compare-1", "compare-2", "compare-3"):
-        ml(k)
+    own(title("Close", "Side by side", "Every lead option with its name and the idea behind it, on two pages."), dark=True)
+    ownb(RB.side_by_side, RB.DIRS[:4]); ownb(RB.side_by_side, RB.DIRS[4:])
     marks["One icon, one language"] = len(seq) + 1; ownb(RB.phones)
     marks["Icons"] = len(seq) + 1; ownb(RB.icon_page)
     marks["Your vote"] = len(seq) + 1; ownb(RB.vote)

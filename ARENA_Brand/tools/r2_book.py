@@ -576,3 +576,23 @@ def status_page(b, d):
     b.add(f"""<h1 class="a" style="left:{ML}px;top:{MT}px">{esc(d["name"])} with the six statuses</h1>
       <p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">The mark stays the same. Only the badge on its shoulder changes, so the logo never turns red or grey.</p>
       {row(176, PANEL, T.BLACK, "light")}{row(446, T.BLACK, T.CHALK, "dark")}""", title=d["name"])
+
+
+def side_by_side(b, group):
+    """Side by side: each lead option as its logo, its name and the one-line explanation of the idea."""
+    n = len(group)
+    cw = (SP(12) - (n - 1) * G) / n
+    cards = ""
+    for k, d in enumerate(group):
+        bd = os.path.join(R2, "builds", LEAD[d["n"]], "build")
+        info = json.load(open(os.path.join(bd, "build.json")))
+        lock = "lockup-colour.svg"
+        left = ML + k * (cw + G)
+        cards += (f'<div class="panel" style="left:{left:.0f}px;top:176px;width:{cw:.0f}px;height:{H - 176 - MB - 20}px">'
+                  f'<div class="center" style="position:absolute;left:16px;right:16px;top:16px;height:450px;border-radius:16px;background:{T.CHALK}">'
+                  f'{svgfile(os.path.join(bd, lock), cw * .74, 140)}</div>'
+                  f'<div class="a" style="left:28px;right:28px;top:494px">'
+                  f'<div style="display:flex;gap:12px;align-items:baseline"><span class="id" style="font-size:24px">{esc(LEAD[d["n"]].rsplit("_", 1)[1])}</span>'
+                  f'<span style="font-size:20px;font-weight:600">{esc(d["name"])}</span></div>'
+                  f'<p style="font-size:16px;line-height:1.5;margin-top:12px;color:#3D3F3E">{esc(info["idea"])}</p></div></div>')
+    b.add(f'<h1 class="a" style="left:{ML}px;top:{MT}px">Side by side</h1>{cards}', title="Side by side")
