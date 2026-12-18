@@ -1,0 +1,86 @@
+{
+ "voice": "kokoro:am_puck",
+ "lufs": -14.03,
+ "truePeakDbtp": -2.5,
+ "ceilingDbtp": -2.5,
+ "limiterMaxDb": 2.05,
+ "masterGainDb": 3.94,
+ "clippedSamples": 0,
+ "duckDb": -9.0,
+ "duckMeasuredDb": 9.0,
+ "voLufsEachLine": -16.0,
+ "seconds": 26.0,
+ "voiceOverBedDb": {
+  "perLine": [
+   28.0,
+   19.5,
+   17.0,
+   21.6,
+   18.6,
+   17.4,
+   20.7,
+   17.1
+  ],
+  "lowest": 17.0,
+  "median": 19.05,
+  "worst50msP10": 12.1
+ },
+ "voiceLines": {
+  "issues": [],
+  "smallestGapFrames": 5,
+  "lines": [
+   {
+    "id": "l1",
+    "start": 4,
+    "frames": 31,
+    "max": 88
+   },
+   {
+    "id": "l2",
+    "start": 96,
+    "frames": 98,
+    "max": 156
+   },
+   {
+    "id": "l3",
+    "start": 262,
+    "frames": 68,
+    "max": 88
+   },
+   {
+    "id": "l4",
+    "start": 356,
+    "frames": 67,
+    "max": 70
+   },
+   {
+    "id": "l5",
+    "start": 428,
+    "frames": 73,
+    "max": 112
+   },
+   {
+    "id": "l6",
+    "start": 552,
+    "frames": 42,
+    "max": 56
+   },
+   {
+    "id": "l7",
+    "start": 612,
+    "frames": 53,
+    "max": 58
+   },
+   {
+    "id": "l8",
+    "start": 676,
+    "frames": 59,
+    "max": 60
+   }
+  ]
+ },
+ "words": 55,
+ "sub30Dbfs": -58.8,
+ "over5kDbfs": -30.9,
+ "script": "Run your own tournament. Pick four teams from Ikeja, Surulere, Yaba and Lekki. Send one invite, and every player gets pinged. Saturday, four PM. Everybody's in. As the scores come in, the bracket draws itself. Ikeja take the cup home. Then post the final for the whole group. ARENA. Get the app. Launching in Lagos."
+}

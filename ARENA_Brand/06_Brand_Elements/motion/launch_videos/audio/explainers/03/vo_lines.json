@@ -1,0 +1,14 @@
+{
+ "voice": "kokoro:am_puck",
+ "fps": 30,
+ "lines": [
+  {"id": "l1", "text": "Run your own tournament.", "start": 4, "max_frames": 88},
+  {"id": "l2", "text": "Pick four teams from Ikeja, Surulere, Yaba and Lekki.", "start": 96, "max_frames": 156},
+  {"id": "l3", "text": "Send one invite, and every player gets pinged.", "start": 262, "max_frames": 88},
+  {"id": "l4", "text": "Saturday, four PM. Everybody's in.", "start": 356, "max_frames": 70},
+  {"id": "l5", "text": "As the scores come in, the bracket draws itself.", "start": 428, "max_frames": 112},
+  {"id": "l6", "text": "Ikeja take the cup home.", "start": 552, "max_frames": 56},
+  {"id": "l7", "text": "Then post the final for the whole group.", "start": 612, "max_frames": 58},
+  {"id": "l8", "text": "ARENA. Get the app. Launching in Lagos.", "start": 676, "max_frames": 60, "speed": 1.08}
+ ]
+}
