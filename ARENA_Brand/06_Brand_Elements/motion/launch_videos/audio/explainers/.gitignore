@@ -1,0 +1,4 @@
+# Rendered sound is not committed: revoice.py and each video's cue script rebuild it.
+*.wav
+*/out/
+__pycache__/
