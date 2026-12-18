@@ -4,3 +4,10 @@ out/**/frames/
 out/**/stills/
 out/**/review.mp4
 src/**/audio/*.wav
+# Rendered videos are not committed: re-render them (README.md, "Re-render")
+out/**/*.mp4
+# Working stems from audio/reel/score.py, for the checks
+audio/reel/out/
+# Kokoro model files live in ~/.cache/kokoro, never in the repo
+*.onnx
+voices-*.bin

@@ -1,0 +1,226 @@
+{
+ "cut": "hero",
+ "sampleRate": 48000,
+ "fps": 30,
+ "music": {
+  "file": "arena/sound/hero/music.wav",
+  "frames": 780
+ },
+ "vo": [
+  {
+   "id": "hook",
+   "text": "Game tonight? There's one near you.",
+   "file": "arena/sound/hero/vo/hook.wav",
+   "at": 6,
+   "frames": 45
+  },
+  {
+   "id": "find",
+   "text": "Open ARENA and find a court close by, right there on the map.",
+   "file": "arena/sound/hero/vo/find.wav",
+   "at": 104,
+   "frames": 102
+  },
+  {
+   "id": "who",
+   "text": "See who's already playing, and how many slots are left.",
+   "file": "arena/sound/hero/vo/who.wav",
+   "at": 232,
+   "frames": 79
+  },
+  {
+   "id": "book",
+   "text": "Book your slot. Seven PM, three thousand naira.",
+   "file": "arena/sound/hero/vo/book.wav",
+   "at": 358,
+   "frames": 82
+  },
+  {
+   "id": "booked",
+   "text": "You're in.",
+   "file": "arena/sound/hero/vo/booked.wav",
+   "at": 452,
+   "frames": 16
+  },
+  {
+   "id": "play",
+   "text": "Now go and play.",
+   "file": "arena/sound/hero/vo/play.wav",
+   "at": 486,
+   "frames": 27
+  },
+  {
+   "id": "win",
+   "text": "Winner stays on.",
+   "file": "arena/sound/hero/vo/win.wav",
+   "at": 532,
+   "frames": 27
+  },
+  {
+   "id": "share",
+   "text": "Then drop the score in the group chat.",
+   "file": "arena/sound/hero/vo/share.wav",
+   "at": 584,
+   "frames": 44
+  },
+  {
+   "id": "end",
+   "text": "ARENA. Get the app. Launching in Lagos.",
+   "file": "arena/sound/hero/vo/end.wav",
+   "at": 673,
+   "frames": 59
+  }
+ ],
+ "sfx": [
+  {
+   "name": "whoosh-1",
+   "file": "arena/sound/hero/sfx/whoosh-1.wav",
+   "at": 89,
+   "frames": 14
+  },
+  {
+   "name": "whoosh-2",
+   "file": "arena/sound/hero/sfx/whoosh-2.wav",
+   "at": 217,
+   "frames": 14
+  },
+  {
+   "name": "whoosh-3",
+   "file": "arena/sound/hero/sfx/whoosh-3.wav",
+   "at": 345,
+   "frames": 14
+  },
+  {
+   "name": "whoosh-4",
+   "file": "arena/sound/hero/sfx/whoosh-4.wav",
+   "at": 473,
+   "frames": 14
+  },
+  {
+   "name": "whoosh-5",
+   "file": "arena/sound/hero/sfx/whoosh-5.wav",
+   "at": 569,
+   "frames": 14
+  },
+  {
+   "name": "whoosh-6",
+   "file": "arena/sound/hero/sfx/whoosh-6.wav",
+   "at": 665,
+   "frames": 14
+  },
+  {
+   "name": "notify",
+   "file": "arena/sound/hero/sfx/notify.wav",
+   "at": 56,
+   "frames": 21
+  },
+  {
+   "name": "pin-1",
+   "file": "arena/sound/hero/sfx/pin-1.wav",
+   "at": 118,
+   "frames": 5
+  },
+  {
+   "name": "pin-2",
+   "file": "arena/sound/hero/sfx/pin-2.wav",
+   "at": 123,
+   "frames": 5
+  },
+  {
+   "name": "pin-3",
+   "file": "arena/sound/hero/sfx/pin-3.wav",
+   "at": 128,
+   "frames": 5
+  },
+  {
+   "name": "pin-4",
+   "file": "arena/sound/hero/sfx/pin-4.wav",
+   "at": 133,
+   "frames": 5
+  },
+  {
+   "name": "pin-5",
+   "file": "arena/sound/hero/sfx/pin-5.wav",
+   "at": 138,
+   "frames": 5
+  },
+  {
+   "name": "sheet",
+   "file": "arena/sound/hero/sfx/sheet.wav",
+   "at": 168,
+   "frames": 9
+  },
+  {
+   "name": "card-1",
+   "file": "arena/sound/hero/sfx/card-1.wav",
+   "at": 230,
+   "frames": 4
+  },
+  {
+   "name": "card-2",
+   "file": "arena/sound/hero/sfx/card-2.wav",
+   "at": 238,
+   "frames": 4
+  },
+  {
+   "name": "card-3",
+   "file": "arena/sound/hero/sfx/card-3.wav",
+   "at": 242,
+   "frames": 4
+  },
+  {
+   "name": "card-4",
+   "file": "arena/sound/hero/sfx/card-4.wav",
+   "at": 248,
+   "frames": 4
+  },
+  {
+   "name": "pick",
+   "file": "arena/sound/hero/sfx/pick.wav",
+   "at": 384,
+   "frames": 3
+  },
+  {
+   "name": "press",
+   "file": "arena/sound/hero/sfx/press.wav",
+   "at": 440,
+   "frames": 3
+  },
+  {
+   "name": "booked",
+   "file": "arena/sound/hero/sfx/booked.wav",
+   "at": 444,
+   "frames": 30
+  },
+  {
+   "name": "goal",
+   "file": "arena/sound/hero/sfx/goal.wav",
+   "at": 518,
+   "frames": 72
+  },
+  {
+   "name": "friend-1",
+   "file": "arena/sound/hero/sfx/friend-1.wav",
+   "at": 590,
+   "frames": 4
+  },
+  {
+   "name": "friend-2",
+   "file": "arena/sound/hero/sfx/friend-2.wav",
+   "at": 595,
+   "frames": 4
+  },
+  {
+   "name": "friend-3",
+   "file": "arena/sound/hero/sfx/friend-3.wav",
+   "at": 600,
+   "frames": 4
+  },
+  {
+   "name": "friend-4",
+   "file": "arena/sound/hero/sfx/friend-4.wav",
+   "at": 605,
+   "frames": 4
+  }
+ ]
+}

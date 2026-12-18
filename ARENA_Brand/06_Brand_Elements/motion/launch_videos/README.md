@@ -1,75 +1,199 @@
 # ARENA product reels
 
-Seven vertical videos for Instagram Reels and TikTok. Each one tells the same 26-second story about the product,
-ARENA, the app for finding, booking, playing and sharing local sport in Lagos. Each video is branded with one logo
-direction as if it were already ARENA's logo, so the team can see each one doing a real brand's job: app icon,
-in-app header, notification, map pins, status badges, share card and end card.
+ARENA's final brand is the Live Pin direction (D4, option 4.2: the stadium-head pin with a pitch inside). The
+videos here are vertical reels for Instagram Reels and TikTok. Each one tells the product story with real people, a
+voice-over, original music and sound effects. ARENA is the app for finding, booking, playing and sharing local
+sport in Lagos.
 
-1080 x 1920, 30 fps, 780 frames (26 s), with music and sound made in code.
+## Final videos
+
+| File | What it is | Length |
+|---|---|---|
+| `out/arena-final/ARENA_explainer_livepin.mp4` | The product explainer, the hero. A copy of `out/arena-final/master.mp4` | 26.0 s |
+| `out/arena-final/ARENA_explainer_livepin_15s.mp4` | The 15 s cut-down, with its own voice-over and music edit. A copy of `out/arena-final-15/master.mp4` | 15.0 s |
+
+Both are 1080 x 1920, 30 fps, H.264 (CRF 10) with AAC sound at 320 kb/s, mastered to -14 LUFS.
+
+Next to each master, in `out/arena-final/` and `out/arena-final-15/`:
+
+- `thumbnail.png`: the end card.
+- `strip.png`: one frame a second.
+- `contact.png`: every 10th frame.
+- `stills/`: the review stills named in the timing file.
+- `photos.png` (hero only): the four photo beats at full size, for checking crops.
+
+The MP4s are not in git (see `.gitignore`). Re-render them with the commands under [Re-render](#re-render).
+
+The Remotion compositions are `arena-final` (the hero) and `arena-final-15` (the cut-down). Both are built from the
+same scene code in `src/product/video.tsx`, with `src/product/timing.ts` or `timing15.ts` setting the clock.
 
 ## The story
 
-| Time | Scene | What you see |
-|---|---|---|
-| 0–3 s | Game tonight? | A court at dusk. A notification: "Yaba Court is live. 8 playing, 2 slots left at 7 pm". |
-| 3–8 s | Find a court near you | A phone rises with the app open on a map of Yaba. Branded pins drop in with their status badges, then Yaba Court's card opens. |
-| 8–12 s | See who's playing | A grid of cards: who's at Yaba Court, 14 games on near you, and the rest of Lagos tonight (Surulere available, Lekki full, Ikoyi ask, Ajah closed). |
-| 12–16 s | Book your slot | Pick 7 pm, tap Book (N3,000), the button turns to Booked and a "You're in" toast drops. |
-| 16–20 s | Then go play | The court, live with 10 playing; the score ticks to 4–3. |
-| 20–23 s | Share the game | A full-time card in the brand (4–3, Bibs win at Yaba Court) with friends gathering round. Invite friends, Share. |
-| 23–26 s | End card | The lockup, "Find a game near you", Get the app, Launching in Lagos, the direction's name and "Designed by Prodoktiv". |
+The hero video is 26 s long, at 112.5 BPM (16 frames a beat). Every cut lands on a bar line.
 
-All six statuses (live, available, booked, full, ask, closed) show up in the interface as badges and pills.
+| Time | Scene | What you see | Voice |
+|---|---|---|---|
+| 0–3.2 s | Game tonight? | A full-bleed night-court photo, pushing in slowly. Notification: "Yaba Court is live. 8 playing, 2 slots left at 7 pm" | "Game tonight? There's one near you." |
+| 3.2–7.5 s | Find a court near you | A phone rises with a map of Yaba. Live Pin markers drop in with their status badges, then Yaba Court's card opens | "Open ARENA and find a court close by, right there on the map." |
+| 7.5–11.7 s | See who's playing | Yaba Court with photo avatars, a player card ("Live · on court"), 14 games near you, and the rest of Lagos tonight (available, full, ask, closed) | "See who's already playing, and how many slots are left." |
+| 11.7–16 s | Book your slot | Pick 7 pm, tap "Book 7 pm · ₦3,000". The button turns to "Booked for 7 pm" and a "You're in" toast drops | "Book your slot. Seven PM, three thousand naira." / "You're in." |
+| 16–19.2 s | Then go play | A full-bleed action photo with "Live · 10 playing". Bibs v Skins goes from 3–3 to 4–3 | "Now go and play." / "Winner stays on." |
+| 19.2–22.4 s | Share the game | A phone photo. The share card reads "Final 7–5, Bibs win at Yaba Court", and friends join | "Then drop the score in the group chat." |
+| 22.4–26 s | End card | The ARENA lockup, "Find a game near you", "Get the app", "Launching in Lagos" | "ARENA. Get the app. Launching in Lagos." |
 
-| Video | Direction | What changes |
-|---|---|---|
-| arena-d1 | Court Lines | The A tile, the ARENA wordmark with the lit lane line |
-| arena-d2 | Match Day (2.2) | The two-storey a tile, the lowercase wordmark with the green full stop |
-| arena-d3 | Pixel Scoreboard | The pixel pin on black; status shows as the pin's face instead of a badge |
-| arena-d4 | Live Pin (stadium head) | The sport pins on the map, with the badge where the pin's live light sits |
-| arena-d5 | Convergence Crest | The bracket tile and lockup |
-| arena-d6 | Pin in the A | The A-with-pin tile and lockup |
-| arena-d7 | Centre Light (7.1) | The centre-circle tile and lockup |
+The 15 s cut runs hook, find, book, play and end (0–2.1, 2.1–5.3, 5.3–9.6, 9.6–11.7 and 11.7–15 s). It uses the
+lines "Game tonight?", "Find a court near you.", "Book seven PM, three thousand naira.", "You're in.",
+"Now go and play." and "ARENA. Launching in Lagos." That is 23 words.
 
-## Files
+## Live Pin in the videos
 
-For each video, in `out/arena-dN/`:
-
-- `master.mp4`: the final, 1080 x 1920, H.264 with AAC sound
-- `thumbnail.png`: the end card
-- `contact.png`: every 10th frame on one sheet
-- `review.mp4` and `stills/` are half-size working files, not for posting
+- The pin comes from the D4 build files and nowhere else. These are
+  `ARENA_Brand/04_Directions/R2/builds/D4_LivePin_4.2/build/` (`mark.svg`, `mark-colour.svg`, `lockup*.svg`),
+  read into `src/arena/marks.json` by `python3 -I tools/extract_marks.py`. The app icon, header, notification and
+  map markers use the mark, and the end card and share card use the lockup.
+- On the map, each marker is the mark in chalk with its status badge where the live light sits. On light cards it
+  sits on a night-green tile.
+- Status colours appear only on badges. Amber, grey and red never fill a pin, a card or type.
+- The live dot is LIVE green, #22E27A.
+- The end card shows the brand only. The "Direction N, designed by Prodoktiv" line from the comparison round is gone.
 
 ## Look
 
-- Display: Archivo at width 125, weight 800, in capitals. Interface and supporting text: Inter Tight. Both load
-  from `public/fonts` (SIL Open Font License; the licences are next to the fonts).
-- Colour: night green, black, chalk and mint grounds, live green as the one accent. Pixel Scoreboard keeps its
-  #B8FF2C. Amber, grey and red appear only inside status badges.
-- Layout follows the apple-taste playbook (one accent, 8 px grid, soft large corners, faint shadows, one focal point
-  per scene) and the unslop checklist (no gradients, glows or emoji, interface weights 400 to 600, plain copy).
-- Safe zone: headlines start at y 304, nothing that matters sits below y 1540 or within 60 px of the sides.
+- Display type is Archivo at width 125, weight 800, in capitals. Interface and supporting text is Inter Tight. Both
+  load from `public/fonts` (SIL Open Font License; the licences sit next to the fonts).
+- Colours are black #0A0B0A, night #0F3B2B, pitch #1F9D63, live #22E27A and chalk #F3F1EA, with a mint ground.
+  Live green is the one accent.
+- Everything that matters sits between y 260 and y 1540 and at least 60 px in from the sides, clear of the Reels and
+  TikTok overlays.
 
 ## Photos
 
-Only CC0 photos are used:
+Every photo has a face box in `src/product/photos.tsx`. Crops are framed from that box (`PhotoFrame`, `Face`), not
+from the centre of the image. Each photo gets a subtle grade (contrast 1.06, saturation 0.9) and a night-green tint
+in its deepest shadows only. The legibility gradients over people are neutral black, so skin never goes green. This
+was measured on the face boxes. For the hook face, green-to-red was 0.676 in the source and 0.678 in the render. For
+the share face it was 0.511 in the source and 0.524 in the render.
 
-| File | Photo | By | Licence |
-|---|---|---|---|
-| `public/arena/court-dusk.jpg` | Basketball Court | Nick Jio | CC0 1.0, stocksnap.io/photo/basketball-court-BTIEX3RTYY |
-| `public/arena/photos/court-day.jpg` | Basketball Court | Matt Moloney | CC0 1.0, stocksnap.io/photo/basketball-court-RB6GR12UAK |
+Where they are used:
 
-The brief asked for photos of young Nigerian and African players. None are in yet: the Openverse search was
-rate-limited for about three hours and the other photo hosts are blocked from this machine. The photo slots are
-`court-dusk.jpg` (hook and the who's-playing card) and `photos/court-day.jpg` (map card, booking header and the play
-scene); replace those files with CC0 photos of people and re-render.
+- Hook: `hoop_night`, full bleed, pushing in from 1.0 to 1.1.
+- Who's playing: avatars from six photos, plus `hoop_dribble` on the player card.
+- Booking header: `hoop_night`.
+- Play: `hoop_shot`, full bleed, pushing in from 1.02 to 1.14.
+- Share: `phone_smile`.
+
+All photos are from Unsplash, under the Unsplash License, and are stored in `public/arena/people/` (also listed in
+`credits.json`):
+
+| File | Photographer | Source |
+|---|---|---|
+| `hoop_night.jpg` | Ben Iwara | https://unsplash.com/photos/ouzPgajQlKs |
+| `hoop_shot.jpg` | Ben Iwara | https://unsplash.com/photos/ORHfedxlbA4 |
+| `hoop_hold.jpg` | Ben Iwara | https://unsplash.com/photos/vy0mMMlrlQo |
+| `hoop_dribble.jpg` | Eze Joseph | https://unsplash.com/photos/Hs8Pzy36qic |
+| `ball_beach.jpg` | Yannaty Kouyate | https://unsplash.com/photos/unPrQUcWfI4 |
+| `ball_team.jpg` | Dwayne Joe | https://unsplash.com/photos/qgtcsVWTokQ |
+| `ball_head.jpg` | Nasiru Othman | https://unsplash.com/photos/JUGLJ0jcCYk |
+| `phone_wall.jpg` | Emmanuel Ikwuegbu | https://unsplash.com/photos/81fRHbVliQI |
+| `phone_smile.jpg` | Abraham George | https://unsplash.com/photos/0Ftgn7-a4dc |
+
+The photos are of basketball, so the copy says basketball and the match card reads "first to 7".
+
+## Voice-over
+
+The voice-over is made with Kokoro TTS (kokoro-onnx 0.6.1, model v1.0) by `audio/vo/make_vo.py`, in US English.
+The model files are not in git. Set them up once:
+
+```
+pip install kokoro-onnx soundfile librosa
+mkdir -p ~/.cache/kokoro && cd ~/.cache/kokoro
+curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
+curl -LO https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
+```
+
+The voice is `am_puck`, a male US voice, at speed 1.0. The end line runs at 1.08 so it finishes before the music's
+last hit. "Naira" is given as phonemes (nˈaɪɹə), because Kokoro's default says "nerra".
+
+The voice was chosen by measurement: `python3 audio/vo/make_vo.py --try ...` renders the script in each voice.
+
+| Voice | Pitch span | Pace | Dynamics | Warmth (low-mid over presence) | Score |
+|---|---|---|---|---|---|
+| am_puck | 8.2 st | 3.81 words/s | 5.6 dB | 15.2 dB | 1.90 |
+| am_fenrir | 11.8 st | 3.58 words/s | 5.9 dB | 12.0 dB | 1.34 |
+| af_heart | 7.3 st | | | 13.5 dB | 0.26 |
+| am_michael | | | | | -1.01 |
+| bf_emma | | | | | -2.50 |
+
+Puck scored warmest and quickest. Fenrir has the widest pitch range and is the alternative if Puck sounds too
+smooth. Kokoro v1.0 has no Nigerian or West African English voice.
+
+**Nobody has listened to these takes.** A person should listen before anything is posted.
+
+Hero script, 61 words:
+
+> Game tonight? There's one near you. / Open ARENA and find a court close by, right there on the map. / See who's
+> already playing, and how many slots are left. / Book your slot. Seven PM, three thousand naira. / You're in. /
+> Now go and play. / Winner stays on. / Then drop the score in the group chat. / ARENA. Get the app. Launching in
+> Lagos.
+
+## Music and sound
+
+`audio/reel/score.py` makes everything from sines and noise, with no samples:
+
+- The music is an original amapiano groove at 112.5 BPM in F major (Fmaj9, Dm9, Gm9, C13).
+  - A two-beat pickup comes in under "Game tonight?".
+  - The drop lands on the map with a four-on-the-floor kick, a pitched log drum that slides, claps on 2 and 4, swung
+    shaker sixteenths, open hats, congas and electric-piano stabs.
+  - From the booking on, the log drum gets busier and a pad comes in.
+  - On the end card the groove gates out two sixteenths early. It finishes on a hit on the tonic that rings out.
+- The effects sit on picture events:
+  - a whoosh into each cut
+  - a notification ping
+  - pin plops in the music's scale
+  - a sheet swipe
+  - card and button taps
+  - a three-note "booked" chime
+  - a crowd swell with two whistles on the goal
+  - pops as friends join
+- The mix:
+  - The music ducks 9 dB under every line, as do the whooshes, the crowd and the swipe.
+  - Each line is levelled to -16 LUFS.
+  - Everything is mastered with one gain curve to -14 LUFS with a -2.5 dBTP ceiling, then split back into the
+    files Remotion plays.
+
+To regenerate the sound:
+
+```
+python3 audio/vo/make_vo.py                      # the voice lines (needs Kokoro)
+python3 -I audio/reel/score.py                   # hero: public/arena/sound/hero/, src/product/sound.json
+python3 -I audio/reel/score.py --cut 15          # 15 s: public/arena/sound/15/, src/product/sound-15.json
+python3 -I audio/reel/check.py [--cut 15]        # the checks below; exits 1 on any failure
+python3 -I audio/reel/check.py --mp4 out/arena-final/master.mp4 out/arena-final-15/master.mp4
+```
 
 ## Checks
 
-Checked by measurement, as the make-motion skill asks: frame jumps and motion energy on the master, and the sound
-checks (loudness -14 LUFS, true peak, limiter under 4 dB, beat and key). Results are at the end of this file. Nobody
-has listened to the sound yet; it was checked by numbers only. The look checks were done by the agent that built
-the videos, against apple-look.md's checklist and unslop's, not by a separate reviewer.
+The checks were made by measurement only. Nobody listened.
+
+| Check | Hero (26 s) | 15 s cut | Target |
+|---|---|---|---|
+| Loudness in the MP4 (ffmpeg ebur128) | -14.0 LUFS, LRA 2.5 LU | -14.1 LUFS, LRA 2.9 LU | -14 ± 0.5 |
+| True peak in the MP4 (ebur128) | -2.0 dBTP | -2.2 dBTP | ≤ -1 dBTP |
+| Loudness and true peak of the mix (PCM) | -14.02 LUFS, -2.50 dBTP | -14.02 LUFS, -2.50 dBTP | |
+| Limiter gain reduction | 1.7 dB | 3.2 dB | < 4 dB |
+| Clipped samples | 0 | 0 | 0 |
+| Voice over music, 300 Hz–4 kHz, per line | lowest 15.2 dB, median 19.5 dB | lowest 14.7 dB, median 18.1 dB | ≥ 12 dB |
+| Voice over music, worst 50 ms moments (10th percentile) | 8.2 dB | 7.2 dB | ≥ 6 dB |
+| Duck depth | -9.0 dB on the curve, 9.2 dB measured | -9.0 dB on the curve, 9.8 dB measured | -8 to -10 dB |
+| Voice lines | no overlaps, smallest gap 12 frames, the last ends 4 frames before the button | no overlaps, smallest gap 15 frames | |
+| Kicks on the beat grid | worst 0.6 ms over 40 kicks | worst 0.6 ms over 20 kicks | ≤ 4 ms |
+| Ending | hit 28.7 dB over the break, tail -102 dBFS | hit 22.4 dB, tail -79 dBFS | ≥ 10 dB, < -50 dBFS |
+| Frame jumps (master) | 0 unplanned, 6 planned cuts | 0 unplanned, 4 planned cuts | 0 |
+| Motion (master) | 83% of frames, 2.53% of pixels, no still second | 82% of frames, 2.99% of pixels, no still second | ≥ 40%, ≥ 1% |
+| Streams (ffprobe) | H.264 1080x1920 30 fps and AAC 48 kHz stereo, 26.0 s | the same, 15.0 s | |
+
+The energy check marks three scenes as quiet: the two slow photo push-ins (0.7–0.8% of pixels move, but in every
+frame) and the end card, which holds after it lands.
 
 ## Re-render
 
@@ -77,32 +201,40 @@ the videos, against apple-look.md's checklist and unslop's, not by a separate re
 npm install
 export NODE_USE_ENV_PROXY=1
 npm run typecheck
-REVIEW_SCALE=0.5 npm run stills arena-d1     # quick stills
-REVIEW_SCALE=0.5 npm run review arena-d1     # quick silent cut
-npm run audio src/arena-d1 && npm run audio:check src/arena-d1
-npm run master arena-d1                      # final MP4 and thumbnail
-npm run jumps arena-d1 -- --file out/arena-d1/master.mp4
-npm run energy arena-d1 -- --file out/arena-d1/master.mp4
-npm run audio:check src/arena-d1 -- --mp4 out/arena-d1/master.mp4
+npm run stills arena-final                     # review stills to out/arena-final/stills/
+npm run master arena-final                     # the hero MP4 with sound, and its thumbnail
+npm run master arena-final-15                  # the 15 s cut
+cp out/arena-final/master.mp4 out/arena-final/ARENA_explainer_livepin.mp4
+cp out/arena-final-15/master.mp4 out/arena-final/ARENA_explainer_livepin_15s.mp4
+npm run jumps arena-final -- --file out/arena-final/master.mp4
+npm run energy arena-final -- --file out/arena-final/master.mp4
 ```
 
-Code: `src/product/` (timing, the scenes, the sound map), `src/explainer/` (shared caption, tile and badge parts
-and the earlier logo explainer), `src/arena/parts.tsx` and `src/arena/marks.json` (the marks, made by
-`python3 -I tools/extract_marks.py` from the R2 builds).
+Where the code lives:
+
+- `src/product/`: timing, scenes, photos and the sound manifests.
+- `src/explainer/` and `src/arena/parts.tsx`: shared caption, tile and badge parts.
+- `src/arena/marks.json`: the marks.
+- `src/kit/`: whips, blur and the theme.
 
 Remotion is free for individuals and companies of up to three people. A larger company needs a company licence to
 render with it.
 
-## Check results
+## Archived: the seven-direction round
 
-Measured on each `master.mp4` (sound levels on the MP4 itself).
+Before the brand was chosen, the same story was branded once per logo direction so the team could compare them:
+`arena-d1` Court Lines, `arena-d2` Match Day, `arena-d3` Pixel Scoreboard, `arena-d4` Live Pin, `arena-d5`
+Convergence Crest, `arena-d6` Pin in the A, `arena-d7` Centre Light. **That round is archived.** Live Pin is the
+brand, and only `arena-final` and `arena-final-15` are deliverables.
 
-| Video | Length | Jumps | Motion | Sound | Result |
-|---|---|---|---|---|---|
-| arena-d1 | 26.0 s | 0 | 71% of frames, 2.68% of pixels, no dead second | -14.0 LUFS, -2.5 dBTP, limiter 3.3 dB | pass |
-| arena-d2 | 26.0 s | 0 | 74% of frames, 2.75% of pixels, no dead second | -14.0 LUFS, -2.5 dBTP, limiter 3.3 dB | pass |
-| arena-d3 | 26.0 s | 0 | 69% of frames, 2.72% of pixels, no dead second | -14.0 LUFS, -2.5 dBTP, limiter 3.3 dB | pass |
-| arena-d4 | 26.0 s | 0 | 70% of frames, 2.64% of pixels, no dead second | -14.0 LUFS, -2.5 dBTP, limiter 3.3 dB | pass |
-| arena-d5 | 26.0 s | 0 | 73% of frames, 2.74% of pixels, no dead second | -14.0 LUFS, -2.5 dBTP, limiter 3.3 dB | pass |
-| arena-d6 | 26.0 s | 0 | 72% of frames, 2.69% of pixels, no dead second | -14.0 LUFS, -2.5 dBTP, limiter 3.3 dB | pass |
-| arena-d7 | 26.0 s | 0 | 73% of frames, 2.75% of pixels, no dead second | -14.0 LUFS, -2.5 dBTP, limiter 3.3 dB | pass |
+Nothing was deleted:
+
+- The `arena-d1` … `arena-d7` compositions are still registered, so they open in Remotion Studio. They now use the
+  new timing and sound, but they are not rendered any more.
+- `src/arena-dN/` keeps their timing and `audio/cues.mjs`.
+- `public/arena-dN/` keeps their old music and effects.
+- `out/arena-dN/` keeps their thumbnails and contact sheets from that round. Those used the earlier 120 BPM cut
+  with CC0 court photos and no voice.
+- The JavaScript audio pipeline that made them (`audio/render.mjs`, `synth.js`, `check.mjs`) is still there.
+- The older 12 s launch film (`src/arena/`) and the logo explainer (`src/explainer/`) are also from that round. They
+  are not registered as compositions.

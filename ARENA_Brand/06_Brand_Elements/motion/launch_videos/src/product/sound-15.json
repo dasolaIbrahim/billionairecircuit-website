@@ -1,0 +1,145 @@
+{
+ "cut": "15",
+ "sampleRate": 48000,
+ "fps": 30,
+ "music": {
+  "file": "arena/sound/15/music.wav",
+  "frames": 450
+ },
+ "vo": [
+  {
+   "id": "hook15",
+   "text": "Game tonight?",
+   "file": "arena/sound/15/vo/hook15.wav",
+   "at": 4,
+   "frames": 24
+  },
+  {
+   "id": "find15",
+   "text": "Find a court near you.",
+   "file": "arena/sound/15/vo/find15.wav",
+   "at": 70,
+   "frames": 31
+  },
+  {
+   "id": "book15",
+   "text": "Book seven PM, three thousand naira.",
+   "file": "arena/sound/15/vo/book15.wav",
+   "at": 166,
+   "frames": 63
+  },
+  {
+   "id": "booked",
+   "text": "You're in.",
+   "file": "arena/sound/15/vo/booked.wav",
+   "at": 244,
+   "frames": 16
+  },
+  {
+   "id": "play",
+   "text": "Now go and play.",
+   "file": "arena/sound/15/vo/play.wav",
+   "at": 292,
+   "frames": 27
+  },
+  {
+   "id": "end15",
+   "text": "ARENA. Launching in Lagos.",
+   "file": "arena/sound/15/vo/end15.wav",
+   "at": 353,
+   "frames": 46
+  }
+ ],
+ "sfx": [
+  {
+   "name": "whoosh-1",
+   "file": "arena/sound/15/sfx/whoosh-1.wav",
+   "at": 57,
+   "frames": 14
+  },
+  {
+   "name": "whoosh-2",
+   "file": "arena/sound/15/sfx/whoosh-2.wav",
+   "at": 153,
+   "frames": 14
+  },
+  {
+   "name": "whoosh-3",
+   "file": "arena/sound/15/sfx/whoosh-3.wav",
+   "at": 281,
+   "frames": 14
+  },
+  {
+   "name": "whoosh-4",
+   "file": "arena/sound/15/sfx/whoosh-4.wav",
+   "at": 345,
+   "frames": 14
+  },
+  {
+   "name": "notify",
+   "file": "arena/sound/15/sfx/notify.wav",
+   "at": 24,
+   "frames": 21
+  },
+  {
+   "name": "pin-1",
+   "file": "arena/sound/15/sfx/pin-1.wav",
+   "at": 82,
+   "frames": 5
+  },
+  {
+   "name": "pin-2",
+   "file": "arena/sound/15/sfx/pin-2.wav",
+   "at": 87,
+   "frames": 5
+  },
+  {
+   "name": "pin-3",
+   "file": "arena/sound/15/sfx/pin-3.wav",
+   "at": 92,
+   "frames": 5
+  },
+  {
+   "name": "pin-4",
+   "file": "arena/sound/15/sfx/pin-4.wav",
+   "at": 97,
+   "frames": 5
+  },
+  {
+   "name": "pin-5",
+   "file": "arena/sound/15/sfx/pin-5.wav",
+   "at": 102,
+   "frames": 5
+  },
+  {
+   "name": "sheet",
+   "file": "arena/sound/15/sfx/sheet.wav",
+   "at": 120,
+   "frames": 9
+  },
+  {
+   "name": "pick",
+   "file": "arena/sound/15/sfx/pick.wav",
+   "at": 182,
+   "frames": 3
+  },
+  {
+   "name": "press",
+   "file": "arena/sound/15/sfx/press.wav",
+   "at": 232,
+   "frames": 3
+  },
+  {
+   "name": "booked",
+   "file": "arena/sound/15/sfx/booked.wav",
+   "at": 236,
+   "frames": 30
+  },
+  {
+   "name": "goal",
+   "file": "arena/sound/15/sfx/goal.wav",
+   "at": 322,
+   "frames": 72
+  }
+ ]
+}

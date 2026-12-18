@@ -1,5 +1,26 @@
 # Audio
 
+## The final reels: `audio/reel/` and `audio/vo/`
+
+The Live Pin reels (`arena-final`, `arena-final-15`) use a Python pipeline. It has the Kokoro voice-over, an
+amapiano groove at 112.5 BPM and effects on picture events, all mastered together:
+
+```
+python3 audio/vo/make_vo.py                 # voice lines with Kokoro (setup in its docstring); writes audio/vo/vo.json
+python3 -I audio/reel/score.py [--cut 15]   # music, effects and mix: public/arena/sound/<cut>/, src/product/sound*.json
+python3 -I audio/reel/check.py [--cut 15]   # measured checks; add --mp4 <file>... for the rendered masters
+```
+
+- `dsp.py` holds the shared parts: the paths per cut, the timing loader, filters, BS.1770 loudness, true peak, the
+  limiter and the compressor.
+- `score.py` takes everything it places (the clock, the harmony, the VO lines and the SFX cues) from
+  `src/product/timing.ts` or `timing15.ts`.
+- `ReelSound` in `src/product/video.tsx` plays the manifest those scripts write.
+
+See the main README for the numbers.
+
+## The archived seven-direction reels: the JavaScript pipeline below
+
 The soundtrack is made in code: a beat on the video's own frame grid and a palette of effects in the same key,
 rendered in a headless browser and mastered in Node. Nobody in the loop can listen, so `check.mjs` measures it.
 
