@@ -76,7 +76,7 @@ ul.clean {{ list-style: none; }}
 ul.clean li {{ padding: 10px 0; border-top: 1px solid #D9D5CC; font-size: 16px; line-height: 1.45; }}
 .dk ul.clean li {{ border-color: #262A28; }}
 /* display face = the wordmark face: Archivo Expanded, heavy, set without negative tracking */
-.mega, .h, h1, h2, .disp, .id {{ font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; }}
+.mega, .h, h1, h2, .disp, .id {{ font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; text-transform: uppercase !important; }}
 h1 {{ font-size: 40px !important; line-height: 1.08 !important; }}
 """
 
@@ -130,7 +130,7 @@ def contents(toc):
                         f'<span style="width:44px;font-size:15px;font-weight:600">{esc(num)}</span>'
                         f'<span style="flex:1;font-size:22px;letter-spacing:-.02em">{esc(name)}</span>'
                         f'<span style="font-size:15px;color:{MUTED};font-variant-numeric:tabular-nums">{page:02d}</span></div>')
-    return f"""<section class="pg"><div class="h" style="font-size:96px;top:60px">Contents</div>
+    return f"""<section class="pg"><div class="h" style="font-size:64px;top:60px">Contents</div>
       <p style="position:absolute;left:68px;top:250px;width:420px;color:{MUTED};font-size:18px">We start with what changed since the call, then colour and status. After that come the seven directions, then all seven side by side.</p>
       <div style="position:absolute;left:640px;right:64px;top:34px">{''.join(rows)}</div></section>"""
 
@@ -151,10 +151,10 @@ def patch_book():
     s = re.sub(r"<tr><td>nearest reference</td>.*?</tr>", "", s)
     over = f"""<style id="r2patch">
 @font-face {{ font-family: "ArenaDisplay"; src: url("fonts/display.ttf"); font-weight: 100 900; font-stretch: 62% 125%; }}
-.label h2, section.page h2 {{ font-family: "ArenaDisplay" !important; font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; font-size: 40px !important; }}
+.label h2, section.page h2 {{ font-family: "ArenaDisplay" !important; font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; font-size: 40px !important; text-transform: uppercase !important; }}
 h2 {{ line-height: 1 !important; color: {INK} !important; }}
 /* display face = the wordmark face: Archivo Expanded, heavy, set without negative tracking */
-.mega, .h, h1, h2, .disp, .id {{ font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; }}
+.mega, .h, h1, h2, .disp, .id {{ font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; text-transform: uppercase !important; }}
 h1 {{ font-size: 40px !important; line-height: 1.08 !important; }}
 .label {{ top: 52px !important; }}
 .foot, .num {{ display: none !important; }}

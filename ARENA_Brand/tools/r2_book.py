@@ -268,9 +268,10 @@ def colour(b):
 def status(b):
     rows = ""
     for i, (key, label, fill, g, outline, meaning) in enumerate(T.STATUS):
-        rows += (f'<div style="display:flex;align-items:center;gap:28px;padding:20px 0;border-top:1px solid {LINE}">{T.badge(key, 64)}'
-                 f'<div style="flex:1"><div style="font-size:24px;font-weight:600">{label}</div><div style="font-size:17px;color:{MUTE};margin-top:2px">{esc(meaning)}</div></div>'
-                 f'<div style="display:flex;gap:12px;background:{T.BLACK};padding:12px;border-radius:16px">{T.badge(key, 44)}</div></div>')
+        # light and dark versions side by side, then the label: the pair reads as one unit
+        rows += (f'<div style="display:flex;align-items:center;gap:16px;padding:20px 0;border-top:1px solid {LINE}">{T.badge(key, 64)}'
+                 f'<div style="display:flex;background:{T.BLACK};padding:10px;border-radius:16px">{T.badge(key, 44)}</div>'
+                 f'<div style="flex:1;margin-left:16px"><div style="font-size:24px;font-weight:600">{label}</div><div style="font-size:17px;color:{MUTE};margin-top:2px">{esc(meaning)}</div></div></div>')
     full = "".join(f'<div style="display:flex;align-items:center;gap:20px;margin-top:28px;padding-top:28px;border-top:1px solid {LINE}">'
                    f'<span style="width:64px;height:64px;border-radius:50%;background:{c};display:inline-block;flex:none"></span>'
                    f'<div style="flex:1"><div style="font-size:20px;font-weight:600">{esc(n)}</div><div class="small">{c}</div></div>'
