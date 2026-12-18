@@ -1,0 +1,211 @@
+{
+ "note": "ARENA poster gallery, Live Pin (4.2). Dark is the base; light is the chalk variant. source_direction is internal (the round-2 layout each poster came from) and is never shown in the document. Posters 1 to 7 are the client's picks.",
+ "count": 28,
+ "posters": [
+  {
+   "number": 1,
+   "headline": "TAP THE GREEN DOT",
+   "layout": "A person on their phone, cut into the pin itself, with the live dot on its shoulder",
+   "source_direction": "Live Pin poster 2",
+   "user_pick": true,
+   "variants": {
+    "dark": "ARENA_poster_01_dark.png",
+    "light": "ARENA_poster_01_light.png"
+   },
+   "photos": [
+    "phone_wall.jpg"
+   ]
+  },
+  {
+   "number": 2,
+   "headline": "THERE'S A GAME ON NEAR YOU",
+   "layout": "A map of the mainland with pins where games are on",
+   "source_direction": "Live Pin poster 1",
+   "user_pick": true,
+   "variants": {
+    "dark": "ARENA_poster_02_dark.png",
+    "light": "ARENA_poster_02_light.png"
+   },
+   "photos": []
+  },
+  {
+   "number": 3,
+   "headline": "IT'S ON IN LEKKI",
+   "layout": "A floodlit court in an arch, the shape of the pin's head",
+   "source_direction": "Pin in the A poster 2",
+   "user_pick": true,
+   "variants": {
+    "dark": "ARENA_poster_03_dark.png",
+    "light": "ARENA_poster_03_light.png"
+   },
+   "photos": [
+    "hoop_shot.jpg"
+   ]
+  },
+  {
+   "number": 4,
+   "headline": "LIGHTS ON AT 8 TONIGHT",
+   "layout": "A floodlit court in a circle, with the live dot on its rim",
+   "source_direction": "Centre Light poster 2",
+   "user_pick": true,
+   "variants": {
+    "dark": "ARENA_poster_04_dark.png",
+    "light": "ARENA_poster_04_light.png"
+   },
+   "photos": [
+    "hoop_night.jpg"
+   ]
+  },
+  {
+   "number": 5,
+   "headline": "EVERY COURT IN SURULERE",
+   "layout": "A half-court drawn in its own lines, with a giant pin standing on the free-throw circle",
+   "source_direction": "Court Lines poster 2",
+   "user_pick": true,
+   "variants": {
+    "dark": "ARENA_poster_05_dark.png",
+    "light": "ARENA_poster_05_light.png"
+   },
+   "photos": []
+  },
+  {
+   "number": 6,
+   "headline": "YOUR COURT IS FREE AT 6",
+   "layout": "A player in a plain rounded rectangle, with an 'available' pill",
+   "source_direction": "Court Lines poster 1",
+   "user_pick": true,
+   "variants": {
+    "dark": "ARENA_poster_06_dark.png",
+    "light": "ARENA_poster_06_light.png"
+   },
+   "photos": [
+    "hoop_dribble.jpg"
+   ]
+  },
+  {
+   "number": 7,
+   "headline": "GAME ON IN SURULERE",
+   "layout": "Beach football in a rounded rectangle, a 'Live now' pill beside the lockup",
+   "source_direction": "Match Day poster 2",
+   "user_pick": true,
+   "variants": {
+    "dark": "ARENA_poster_07_dark.png",
+    "light": "ARENA_poster_07_light.png"
+   },
+   "photos": [
+    "ball_beach.jpg"
+   ]
+  },
+  {
+   "number": 8,
+   "headline": "THE GAME IS 2.1 KM AWAY",
+   "layout": "A night court with the pin dropped on it like a map marker, and the card the app shows",
+   "source_direction": "Live Pin poster 3",
+   "user_pick": false,
+   "variants": {
+    "dark": "ARENA_poster_08_dark.png",
+    "light": "ARENA_poster_08_light.png"
+   },
+   "photos": [
+    "hoop_night.jpg"
+   ]
+  },
+  {
+   "number": 9,
+   "headline": "KICK-OFF IN 20 MIN",
+   "layout": "The pin at poster size, run off the left edge, tone on tone, with its live dot as the hero",
+   "source_direction": "Live Pin poster 4",
+   "user_pick": false,
+   "variants": {
+    "dark": "ARENA_poster_09_dark.png",
+    "light": "ARENA_poster_09_light.png"
+   },
+   "photos": []
+  },
+  {
+   "number": 10,
+   "headline": "5-A-SIDE TONIGHT",
+   "layout": "A match-day bill: the lockup as the masthead, the fixture under it",
+   "source_direction": "Match Day poster 1",
+   "user_pick": false,
+   "variants": {
+    "dark": "ARENA_poster_10_dark.png",
+    "light": "ARENA_poster_10_light.png"
+   },
+   "photos": []
+  },
+  {
+   "number": 11,
+   "headline": "8 PLAYING IN YABA NOW",
+   "layout": "The pin large, with the six status badges it can carry",
+   "source_direction": "Pixel Scoreboard poster 1",
+   "user_pick": false,
+   "variants": {
+    "dark": "ARENA_poster_11_dark.png"
+   },
+   "photos": []
+  },
+  {
+   "number": 12,
+   "headline": "YOUR SLOT IS LOCKED IN",
+   "layout": "A smiling player with his phone in a plain rounded rectangle, a 'booked' pill",
+   "source_direction": "Pixel Scoreboard poster 2",
+   "user_pick": false,
+   "variants": {
+    "dark": "ARENA_poster_12_dark.png",
+    "light": "ARENA_poster_12_light.png"
+   },
+   "photos": [
+    "phone_smile.jpg"
+   ]
+  },
+  {
+   "number": 13,
+   "headline": "RUN YOUR OWN TOURNAMENT",
+   "layout": "A bracket at poster scale: four Lagos teams, two semis, and the pin on the winner",
+   "source_direction": "Convergence Crest poster 1",
+   "user_pick": false,
+   "variants": {
+    "dark": "ARENA_poster_13_dark.png"
+   },
+   "photos": []
+  },
+  {
+   "number": 14,
+   "headline": "WHO TAKES IT ON SATURDAY",
+   "layout": "Two semi-final photos whose lines meet at the pin",
+   "source_direction": "Convergence Crest poster 2",
+   "user_pick": false,
+   "variants": {
+    "dark": "ARENA_poster_14_dark.png",
+    "light": "ARENA_poster_14_light.png"
+   },
+   "photos": [
+    "ball_head.jpg",
+    "hoop_hold.jpg"
+   ]
+  },
+  {
+   "number": 15,
+   "headline": "FIND IT, THEN PLAY IT",
+   "layout": "The stacked lockup at poster size, centred like a title card",
+   "source_direction": "Pin in the A poster 1",
+   "user_pick": false,
+   "variants": {
+    "dark": "ARENA_poster_15_dark.png"
+   },
+   "photos": []
+  },
+  {
+   "number": 16,
+   "headline": "EVERY GAME STARTS HERE",
+   "layout": "The pin standing on the centre spot, inside the centre circle and halfway line",
+   "source_direction": "Centre Light poster 1",
+   "user_pick": false,
+   "variants": {
+    "dark": "ARENA_poster_16_dark.png"
+   },
+   "photos": []
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "note": "Unsplash License: free to use, credit kindly asked. Each photo is kept once, in 08_Mockups/R2/posters/photos.",
+ "items": [
+  {
+   "file": "08_Mockups/R2/posters/photos/phone_wall.jpg",
+   "creator": "Emmanuel Ikwuegbu",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/81fRHbVliQI",
+   "used_in": [
+    "ARENA_poster_01_dark",
+    "ARENA_poster_01_light"
+   ]
+  },
+  {
+   "file": "08_Mockups/R2/posters/photos/hoop_shot.jpg",
+   "creator": "Ben Iwara",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/ORHfedxlbA4",
+   "used_in": [
+    "ARENA_poster_03_dark",
+    "ARENA_poster_03_light"
+   ]
+  },
+  {
+   "file": "08_Mockups/R2/posters/photos/hoop_night.jpg",
+   "creator": "Ben Iwara",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/ouzPgajQlKs",
+   "used_in": [
+    "ARENA_poster_04_dark",
+    "ARENA_poster_04_light",
+    "ARENA_poster_08_dark",
+    "ARENA_poster_08_light"
+   ]
+  },
+  {
+   "file": "08_Mockups/R2/posters/photos/hoop_dribble.jpg",
+   "creator": "Eze Joseph",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/Hs8Pzy36qic",
+   "used_in": [
+    "ARENA_poster_06_dark",
+    "ARENA_poster_06_light"
+   ]
+  },
+  {
+   "file": "08_Mockups/R2/posters/photos/ball_beach.jpg",
+   "creator": "Yannaty Kouyate",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/unPrQUcWfI4",
+   "used_in": [
+    "ARENA_poster_07_dark",
+    "ARENA_poster_07_light"
+   ]
+  },
+  {
+   "file": "08_Mockups/R2/posters/photos/phone_smile.jpg",
+   "creator": "Abraham George",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/0Ftgn7-a4dc",
+   "used_in": [
+    "ARENA_poster_12_dark",
+    "ARENA_poster_12_light"
+   ]
+  },
+  {
+   "file": "08_Mockups/R2/posters/photos/ball_head.jpg",
+   "creator": "Nasiru Othman",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/JUGLJ0jcCYk",
+   "used_in": [
+    "ARENA_poster_14_dark",
+    "ARENA_poster_14_light"
+   ]
+  },
+  {
+   "file": "08_Mockups/R2/posters/photos/hoop_hold.jpg",
+   "creator": "Ben Iwara",
+   "licence": "Unsplash License",
+   "source": "https://unsplash.com/photos/vy0mMMlrlQo",
+   "used_in": [
+    "ARENA_poster_14_dark",
+    "ARENA_poster_14_light"
+   ]
+  }
+ ]
+}
