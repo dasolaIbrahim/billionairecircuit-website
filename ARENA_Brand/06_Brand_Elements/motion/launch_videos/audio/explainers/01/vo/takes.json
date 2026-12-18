@@ -1,0 +1,83 @@
+{
+ "voice": "kokoro:am_puck",
+ "fps": 30,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Game tonight? There's one on near you.",
+   "start": 8,
+   "max_frames": 80,
+   "seconds": 1.62,
+   "frames": 49,
+   "tempo": 1.0,
+   "phonemes": "ɡˈeɪm tənˈaɪt? ðɛɹz wˈʌn ˌɔn nˈɪɹ juː.",
+   "speed": 1.0
+  },
+  {
+   "id": "l2",
+   "text": "Open ARENA. Every live pin is a game going on right now.",
+   "start": 104,
+   "max_frames": 112,
+   "seconds": 3.292,
+   "frames": 99,
+   "tempo": 1.0,
+   "phonemes": "ˈoʊpən ɚɹˈiːnə. ˈɛvɹi lˈaɪv pˈɪn ɪz ɐ ɡˈeɪm ɡˌoʊɪŋ ˌɔn ɹˈaɪt nˈaʊ.",
+   "speed": 1.0
+  },
+  {
+   "id": "l3",
+   "text": "See who's playing, and how many spots are left.",
+   "start": 228,
+   "max_frames": 72,
+   "seconds": 2.234,
+   "frames": 68,
+   "tempo": 1.0,
+   "phonemes": "sˈiː hˌuːz plˈeɪɪŋ, ænd hˌaʊ mˈɛni spˈɑːts ɑːɹ lˈɛft.",
+   "speed": 1.0
+  },
+  {
+   "id": "l4",
+   "text": "Tap join. You're in.",
+   "start": 302,
+   "max_frames": 50,
+   "seconds": 1.02,
+   "frames": 31,
+   "tempo": 1.0,
+   "phonemes": "tˈæp dʒˈɔɪn. jʊɹ ˈɪn.",
+   "speed": 1.0
+  },
+  {
+   "id": "l5",
+   "text": "Then go and play. First to eleven, winner stays on.",
+   "start": 360,
+   "max_frames": 112,
+   "seconds": 2.634,
+   "frames": 80,
+   "tempo": 1.0,
+   "phonemes": "ðˈɛn ɡˌoʊ ænd plˈeɪ. fˈɜːst tʊ ᵻlˈɛvən, wˈɪnɚ stˈeɪz ˈɔn.",
+   "speed": 1.0
+  },
+  {
+   "id": "l6",
+   "text": "Post the result, and your friends tap in for the next one.",
+   "start": 488,
+   "max_frames": 176,
+   "seconds": 2.665,
+   "frames": 80,
+   "tempo": 1.0,
+   "phonemes": "pˈoʊst ðə ɹɪzˈʌlt, ænd jʊɹ fɹˈɛndz tˈæp ɪn fɚðə nˈɛkst wˌʌn.",
+   "speed": 1.0
+  },
+  {
+   "id": "l7",
+   "text": "ARENA. Find a game tonight.",
+   "start": 680,
+   "max_frames": 54,
+   "seconds": 1.409,
+   "frames": 43,
+   "tempo": 1.0,
+   "phonemes": "ɚɹˈiːnə. fˈaɪnd ɐ ɡˈeɪm tənˈaɪt.",
+   "speed": 1.0
+  }
+ ]
+}

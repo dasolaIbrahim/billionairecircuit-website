@@ -250,6 +250,39 @@ Where the code lives:
 Remotion is free for individuals and companies of up to three people. A larger company needs a company licence to
 render with it.
 
+## Explainer series (four videos, `out/arena-final/explainers/`)
+
+Each video has its own folder and Remotion entry point under `src/explainers/`. Its sound lives in
+`audio/explainers/<NN>/`.
+
+| # | File | Direction | Length |
+|---|---|---|---|
+| 01 | `ARENA_explainer_01_game_tonight.mp4` | GAME TONIGHT?: cinematic night. Find a game, see who's on, join, play, share. See `src/explainers/v1_game_tonight/SCRIPT.md` | 26.0 s |
+
+### Re-voicing an explainer: `audio/explainers/revoice.py`
+
+```
+python3 audio/explainers/revoice.py --video 01 --voice kokoro:am_puck [--whisper] [--no-mux] [--lines l2,l5]
+python3 audio/explainers/revoice.py --video 01 --voice yarngpt:<voice> --out-tag ng   # writes ..._ng.mp4 next to the master
+python3 audio/explainers/revoice.py --video 01 --mix-only
+```
+
+The script works in four steps:
+
+1. It reads `audio/explainers/<NN>/vo_lines.json` and voices every line.
+2. It fits each take within its `max_frames`, with atempo up to 1.08x. Anything still over is a warning.
+3. It mixes the takes with the video's `music.wav`, `sfx.wav` and `sfx_duck.wav`:
+   - The music ducks 9 dB under the voice, and each voice line is set to -16 LUFS.
+   - The mix is mastered to -14 LUFS under a -2.5 dBTP file ceiling.
+   - If the video has its own `mix.py`, that runs instead.
+4. It writes `public/explainers/<NN>/mix.wav` and swaps the sound in the rendered MP4 without re-rendering.
+
+With `--whisper`, Whisper base listens to every line. It loads openai-whisper if `~/.cache/whisper/base.pt` is there;
+otherwise it uses `openai/whisper-base` through transformers. The report goes to `whisper.json` and the numbers to
+`mix_report.json`.
+
+`yarngpt:` calls `synthesize(text, voice)` in `audio/vo/make_vo_ng.py`, or `$YARNGPT_CMD`.
+
 ## Archived: the seven-direction round
 
 Before the brand was chosen, the same story was branded once per logo direction so the team could compare them:

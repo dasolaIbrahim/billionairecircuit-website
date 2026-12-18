@@ -1,0 +1,59 @@
+{
+ "model": "openai/whisper-base (transformers)",
+ "words": 59,
+ "heard": 58,
+ "near": 1,
+ "lines": [
+  {
+   "id": "l1",
+   "said": "Game tonight? There's one on near you.",
+   "heard": "Game tonight, there's one on near you.",
+   "missing": [],
+   "near": []
+  },
+  {
+   "id": "l2",
+   "said": "Open ARENA. Every live pin is a game going on right now.",
+   "heard": "Open Arena, every live pin is a game going on right now.",
+   "missing": [],
+   "near": []
+  },
+  {
+   "id": "l3",
+   "said": "See who's playing, and how many spots are left.",
+   "heard": "See who's playing and how many spots are left.",
+   "missing": [],
+   "near": []
+  },
+  {
+   "id": "l4",
+   "said": "Tap join. You're in.",
+   "heard": "Top join you're in.",
+   "missing": [],
+   "near": [
+    "tap~top"
+   ]
+  },
+  {
+   "id": "l5",
+   "said": "Then go and play. First to eleven, winner stays on.",
+   "heard": "Then go and play first to 11 winner stays on.",
+   "missing": [],
+   "near": []
+  },
+  {
+   "id": "l6",
+   "said": "Post the result, and your friends tap in for the next one.",
+   "heard": "Post the result and your friends tap in for the next one.",
+   "missing": [],
+   "near": []
+  },
+  {
+   "id": "l7",
+   "said": "ARENA. Find a game tonight.",
+   "heard": "Arena find a game tonight.",
+   "missing": [],
+   "near": []
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+  "name": "ARENA explainer 01: Game tonight",
+  "preset": "punchy",
+  "color": {
+    "paper": "#F3F1EA",
+    "ink": "#0A0B0A",
+    "muted": "#585D5A",
+    "faint": "#B4B7B1",
+    "hair": "#D9DAD2",
+    "well": "#E8E7DF",
+    "accent": "#1F9D63",
+    "onAccent": "#0A0B0A",
+    "dark": {
+      "paper": "#0A0B0A",
+      "ink": "#F3F1EA",
+      "muted": "#9BA19D",
+      "faint": "#454A47",
+      "hair": "#262A28",
+      "well": "#141715",
+      "accent": "#22E27A",
+      "onAccent": "#0A0B0A"
+    }
+  },
+  "font": {
+    "display": {
+      "family": "Archivo",
+      "weight": 800,
+      "fallback": "Arial, sans-serif",
+      "src": {
+        "file": "fonts/Archivo.ttf"
+      },
+      "licence": "ofl"
+    },
+    "text": {
+      "family": "Inter Tight",
+      "weight": 400,
+      "fallback": "Arial, sans-serif",
+      "src": {
+        "file": "fonts/InterTight.ttf"
+      },
+      "licence": "ofl"
+    }
+  },
+  "type": {
+    "caption": {
+      "size": 68,
+      "weight": 800,
+      "leading": 1.08,
+      "tracking": 0
+    },
+    "display": 56,
+    "body": 28,
+    "meta": 24
+  },
+  "shape": {
+    "radius": {
+      "panel": 36,
+      "control": 16,
+      "device": 54
+    },
+    "hairline": 2,
+    "shadow": "none"
+  },
+  "motion": {
+    "caption": {
+      "style": "kinetic",
+      "spreadIn": 0.06,
+      "spreadOut": 0.04
+    },
+    "frames": {
+      "whipIn": 6,
+      "whipOut": 5,
+      "wordStagger": 2,
+      "wordSettle": 12,
+      "wordExit": 7
+    },
+    "whipPx": 320,
+    "blur": {
+      "whip": 10,
+      "move": 6
+    }
+  },
+  "frame": {
+    "w": 1080,
+    "h": 1920,
+    "fps": 30,
+    "scale": 1
+  }
+}

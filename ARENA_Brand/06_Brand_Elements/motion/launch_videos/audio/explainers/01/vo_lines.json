@@ -1,0 +1,48 @@
+{
+ "voice": "kokoro:am_puck",
+ "fps": 30,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Game tonight? There's one on near you.",
+   "start": 8,
+   "max_frames": 80
+  },
+  {
+   "id": "l2",
+   "text": "Open ARENA. Every live pin is a game going on right now.",
+   "start": 104,
+   "max_frames": 112
+  },
+  {
+   "id": "l3",
+   "text": "See who's playing, and how many spots are left.",
+   "start": 228,
+   "max_frames": 72
+  },
+  {
+   "id": "l4",
+   "text": "Tap join. You're in.",
+   "start": 302,
+   "max_frames": 50
+  },
+  {
+   "id": "l5",
+   "text": "Then go and play. First to eleven, winner stays on.",
+   "start": 360,
+   "max_frames": 112
+  },
+  {
+   "id": "l6",
+   "text": "Post the result, and your friends tap in for the next one.",
+   "start": 488,
+   "max_frames": 176
+  },
+  {
+   "id": "l7",
+   "text": "ARENA. Find a game tonight.",
+   "start": 680,
+   "max_frames": 54
+  }
+ ]
+}
