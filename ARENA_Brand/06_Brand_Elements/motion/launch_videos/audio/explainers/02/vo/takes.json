@@ -1,0 +1,94 @@
+{
+ "voice": "kokoro:am_puck",
+ "fps": 30,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Three taps to book a court.",
+   "start": 6,
+   "max_frames": 80,
+   "seconds": 1.221,
+   "frames": 37,
+   "tempo": 1.0,
+   "phonemes": "θɹˈiː tˈæps tə bˈʊk ɐ kˈɔːɹt.",
+   "speed": 1.0
+  },
+  {
+   "id": "l2",
+   "text": "Pick your sport, and see what's free in your area.",
+   "start": 97,
+   "max_frames": 80,
+   "seconds": 2.141,
+   "frames": 65,
+   "tempo": 1.0,
+   "phonemes": "pˈɪk jʊɹ spˈɔːɹt, ænd sˈiː wʌts fɹˈiː ɪn jʊɹ ˈɛɹiə.",
+   "speed": 1.0
+  },
+  {
+   "id": "l3",
+   "text": "Seven PM is free at Yaba Five. Grab it.",
+   "start": 183,
+   "max_frames": 86,
+   "seconds": 2.648,
+   "frames": 80,
+   "tempo": 1.0,
+   "phonemes": "sˈɛvən pˌiːˈɛm ɪz fɹˈiː æt jˈabɑ fˈaɪv. ɡɹˈæb ɪt.",
+   "speed": 1.0
+  },
+  {
+   "id": "l4",
+   "text": "Split ten ways, that's three thousand naira each.",
+   "start": 275,
+   "max_frames": 95,
+   "seconds": 2.385,
+   "frames": 72,
+   "tempo": 1.0,
+   "phonemes": "splˈɪt tˈɛn wˈeɪz, ðæts θɹˈiː θˈaʊzənd nˈaɪɹɑː ˈiːtʃ.",
+   "speed": 1.0
+  },
+  {
+   "id": "l5",
+   "text": "Then tap to pay.",
+   "start": 382,
+   "max_frames": 32,
+   "seconds": 0.927,
+   "frames": 28,
+   "tempo": 1.0,
+   "phonemes": "ðˈɛn tˈæp tə pˈeɪ.",
+   "speed": 1.0
+  },
+  {
+   "id": "l6",
+   "text": "That's you booked for Thursday, seven PM.",
+   "start": 418,
+   "max_frames": 105,
+   "seconds": 2.144,
+   "frames": 65,
+   "tempo": 1.0,
+   "phonemes": "ðæts juː bˈʊkt fɔːɹ θˈɜːzdeɪ, sˈɛvən pˌiːˈɛm.",
+   "speed": 1.0
+  },
+  {
+   "id": "l7",
+   "text": "We'll remind you an hour before kickoff.",
+   "start": 540,
+   "max_frames": 80,
+   "seconds": 1.832,
+   "frames": 55,
+   "tempo": 1.0,
+   "phonemes": "wiːl ɹᵻmˈaɪnd juː ɐn ˈaʊɚ bᵻfˌɔːɹ kˈɪkɔf.",
+   "speed": 1.0
+  },
+  {
+   "id": "l8",
+   "text": "ARENA. Get the app. Launching in Lagos.",
+   "start": 627,
+   "max_frames": 82,
+   "seconds": 2.12,
+   "frames": 64,
+   "tempo": 1.0,
+   "phonemes": "ɚɹˈiːnə. ɡɛt ðɪ ˈæp. lˈɑːntʃɪŋ ɪn lˈeɪɡɑːs.",
+   "speed": 1.0
+  }
+ ]
+}
