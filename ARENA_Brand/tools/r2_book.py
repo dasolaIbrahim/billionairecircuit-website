@@ -142,7 +142,7 @@ DIRS = [
      "why": "One friendly character can show everything the app needs to say. On older Android phones it swaps the animation for a still."},
     {"n": 4, "name": "Live Pin", "kind": "Symbol",
      "say": "There's a game near you, and it's on right now.",
-     "parts": [("The pin", "Where to play. The head is now a stadium shape, a rectangle with round ends, so it doesn't look like any old map pin."),
+     "parts": [("The pin", "Where to play. The head is now a stadium shape, a rectangle with round ends, so it doesn't look like any old map pin. This is the only way it's drawn."),
                ("The slot", "The pitch inside, seen from above."),
                ("The green dot", "Someone is playing there right now. It's always green.")],
      "why": "Your favourite from round 1 (page 36), tightened up. It works on its own without the name, and there's a version for every sport."},
@@ -176,9 +176,7 @@ def options_for(n):
             ("2.3", "Anybody Expanded, all lowercase", p("D2_MatchDay", "M3_anybody_expanded_dot.svg"), None),
             ("2.4", "Syne in capitals", p("D2_MatchDay", "M4_syne_caps_dot.svg"), None)],
         3: [("3.1", "Pixel pin", p("D3_PixelScoreboard", "pose_available.svg"), None)],
-        4: [("4.1", "Round head, the one you approved", p("D4_LivePin", "pin_A_round_colour.svg"), None),
-            ("4.2", "Stadium head with a pitch inside", p("D4_LivePin", "pin_B_stadium_colour.svg"), None),
-            ("4.3", "Stadium head, open bowl", p("D4_LivePin", "pin_C_stadium_open_colour.svg"), None)],
+        4: [("4.2", "Stadium head with a pitch inside", p("D4_LivePin", "pin_B_stadium_colour.svg"), None)],
         5: [("5.1", "Open bracket", p("D5_ConvergenceCrest", "bracket_colour.svg"), None),
             ("5.2", "In a tile, with the name on top", p("D5_ConvergenceCrest", "lockup_name_on_top.svg"), None)],
         6: [("6.1", "Narrow, pin and pointed A", p("D6_PinInTheA", "opt1.svg"), None),
@@ -240,7 +238,7 @@ def changes(b, pages):
              ("Live should always be green; red only for closed", "Live, available and booked are green. Full is amber, ask is grey, and only closed is red. The X is gone.", "Status"),
              ("Convergence Crest and Centre Light needed explaining", "Each direction now starts with a page that explains the idea in plain words.", "Each opener"),
              ("Match Day's lowercase a isn't giving", "Four new options, three with a two-storey a. You'll see each with and without the full stop.", "Direction 2"),
-             ("Pins per type of court; pin looks like a map pin", "A stadium-shaped pin that's still ours in plain black, and a pin for each of seven sports.", "Direction 4"),
+             ("Pins per type of court; pin looks like a map pin", "One pin, drawn one way with a stadium-shaped head, and a version for each of seven sports.", "Direction 4"),
              ("Crest looked like a coat of arms; gold isn't ours", "Now a left-to-right bracket in green and black, with ARENA on top.", "Direction 5"),
              ("Different A's; last A looked like a spaceship; letters not level", "We refined 1, 3, 4 and 5. The last A now comes to a point and the letters look level.", "Direction 6"),
              ("More icons, with labels", "32 icons with labels, for sports, amenities, navigation and status.", "Icons"),
@@ -270,9 +268,9 @@ def colour(b):
 def status(b):
     rows = ""
     for i, (key, label, fill, g, outline, meaning) in enumerate(T.STATUS):
-        rows += (f'<div style="display:flex;align-items:center;gap:16px;padding:14px 0;border-top:1px solid {LINE}">{T.badge(key, 40)}'
-                 f'<div style="flex:1"><div style="font-size:18px;font-weight:600">{label}</div><div class="small">{esc(meaning)}</div></div>'
-                 f'<div style="display:flex;gap:10px;background:{T.BLACK};padding:8px;border-radius:12px">{T.badge(key, 28)}</div></div>')
+        rows += (f'<div style="display:flex;align-items:center;gap:28px;padding:20px 0;border-top:1px solid {LINE}">{T.badge(key, 64)}'
+                 f'<div style="flex:1"><div style="font-size:24px;font-weight:600">{label}</div><div style="font-size:17px;color:{MUTE};margin-top:2px">{esc(meaning)}</div></div>'
+                 f'<div style="display:flex;gap:12px;background:{T.BLACK};padding:12px;border-radius:16px">{T.badge(key, 44)}</div></div>')
     full = "".join(f'<div style="display:flex;align-items:center;gap:20px;margin-top:28px;padding-top:28px;border-top:1px solid {LINE}">'
                    f'<span style="width:64px;height:64px;border-radius:50%;background:{c};display:inline-block;flex:none"></span>'
                    f'<div style="flex:1"><div style="font-size:20px;font-weight:600">{esc(n)}</div><div class="small">{c}</div></div>'
@@ -281,9 +279,7 @@ def status(b):
     cvd = img(os.path.join(BR, "06_Brand_Elements", "status_system", "status_cvd_simulations.png"))
     b.add(f"""<h1 class="a" style="left:{ML}px;top:{MT}px">The six statuses</h1>
       <p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">Green means you can go and play. Red means the arena is closed. The others look clearly different, and each one has a symbol, so it works without colour.</p>
-      <div class="a" style="left:{ML}px;top:190px;width:{SP(6):.0f}px">{rows}</div>
-      <div class="panel" style="left:{X(7):.0f}px;top:200px;width:{SP(6):.0f}px;height:{H-200-MB-20}px;padding:32px">
-        <div style="font-size:18px;font-weight:600">Full needs a colour that isn't red</div><div class="small" style="margin-top:4px">Pick one. We'd go with A, because next to green, amber reads as "nearly a no".</div>{full}</div>
+      <div class="a" style="left:{ML}px;top:190px;width:{SP(12):.0f}px">{rows}</div>
 """, title="Status")
 
 
@@ -376,14 +372,10 @@ def pixel_page(b):
 
 def live_pin_pages(b):
     p = lambda f: os.path.join(R2, "D4_LivePin", f)
-    bw = [("Ordinary map pin", "generic_map_pin_black.svg"), ("4.1 Round head", "pin_A_round_black.svg"), ("4.2 Stadium head", "pin_B_stadium_black.svg"), ("4.3 Open bowl", "pin_C_stadium_open_black.svg")]
-    strip = "".join(f'<div class="tile center" style="flex:1;height:200px;flex-direction:column;gap:12px">{svgfile(p(f), 110, 120)}<span class="small">{esc(n)}</span></div>' for n, f in bw)
-    icons = "".join(f'<div class="tile center" style="flex:1;height:250px;background:transparent;flex-direction:column;gap:14px"><div style="border-radius:44px;overflow:hidden">{svgfile(p(f), 180, 180)}</div>'
-                    f'<span class="id">{oid}</span></div>' for oid, f in [("4.1", "pin_A_round_appicon.svg"), ("4.2", "pin_B_stadium_appicon.svg"), ("4.3", "pin_C_stadium_open_appicon.svg")])
-    b.add(f"""<h1 class="a" style="left:{ML}px;top:{MT}px">Three ways to draw the pin</h1>
-      <p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">All in plain black, next to an ordinary map pin. Even without colour, 4.2 and 4.3 look like ARENA and nobody else.</p>
-      <div class="panel" style="left:{ML}px;top:176px;width:{SP(12):.0f}px;height:250px;padding:24px;display:flex;gap:18px">{strip}</div>
-      <div class="panel" style="left:{ML}px;top:450px;width:{SP(12):.0f}px;height:{H-450-MB-20}px;padding:20px;display:flex;gap:18px;background:{T.MINT}">{icons}</div>""", title="Live Pin")
+    b.add(f"""<h1 class="a" style="left:{ML}px;top:{MT}px">The pin</h1>
+      <p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">One pin, drawn one way: a stadium-shaped head with the pitch inside. It's the same pin in the app icon, on the map and for every sport.</p>
+      <div class="panel center" style="left:{ML}px;top:176px;width:{SP(7):.0f}px;height:{H-176-MB-20}px">{svgfile(p("pin_B_stadium_black.svg"), 360, 400)}</div>
+      <div class="panel center" style="left:{X(8):.0f}px;top:176px;width:{SP(5):.0f}px;height:{H-176-MB-20}px;background:{T.MINT}"><div style="border-radius:62px;overflow:hidden">{svgfile(p("pin_B_stadium_appicon.svg"), 270, 270)}</div></div>""", title="Live Pin")
     P2 = os.path.join(BR, "06_Brand_Elements", "icons", "pins_by_sport")
     sports = [("football", "Football (5-a-side)"), ("basketball", "Basketball"), ("tennis", "Tennis"), ("volleyball", "Volleyball"),
               ("padel", "Padel"), ("track", "Track and field"), ("swimming", "Swimming")]
@@ -542,12 +534,38 @@ LEAD = {1: "D1_CourtLines_1.1", 2: "D2_MatchDay_2.2", 3: "D3_PixelScoreboard_3.1
         5: "D5_ConvergenceCrest_5.1", 6: "D6_PinInTheA_6.4", 7: "D7_CentreLight_7.1"}
 
 
+def _badge_anchor(mark, mw, mh, badge=44, inset=8):
+    """Where the status badge sits so it is layered on the mark: find the mark's top-right-most inked point
+    (rasterised), then step inward so the badge overlaps the ink and its ring knocks into the shape."""
+    import io, cairosvg
+    from PIL import Image
+    k = 4
+    png = cairosvg.svg2png(url=mark, output_width=round(mw * k), output_height=round(mh * k))
+    a = Image.open(io.BytesIO(png)).convert("RGBA").getchannel("A")
+    W, H_ = a.size
+    px = a.load()
+    best = None
+    for y in range(0, H_, 2):
+        for x in range(W - 1, -1, -2):
+            if px[x, y] > 128:
+                if best is None or x - 2 * y > best[0] - 2 * best[1]:
+                    best = (x, y)
+                break
+    cx, cy = best[0] / k - inset, best[1] / k + inset
+    return f"left:{cx - badge / 2:.1f}px;top:{cy - badge / 2:.1f}px"
+
+
 def status_page(b, d):
     """The lead mark carrying all six statuses, on light and on dark. The mark never changes colour; only the
     badge does. The badge sits on the mark's shoulder with a knock-out ring in the tile's colour."""
     mark = os.path.join(R2, "builds", LEAD[d["n"]], "build", "mark.svg")
     tw = (SP(12) - 5 * G) / 6
-    pos = "right:-22px;top:-22px"
+    # layered on the mark: the badge's centre sits inside the mark's outline (80% across, 12% down its ink box),
+    # and its ring (the tile's colour) knocks it into the mark, as in round 1
+    _vb = [float(v) for v in re.search(r'viewBox="([^"]+)"', open(mark).read()).group(1).split()]
+    _sc = 112 / max(_vb[2], _vb[3])
+    _mw, _mh = _vb[2] * _sc, _vb[3] * _sc
+    pos = _badge_anchor(mark, _mw, _mh)
     body = lambda ink: svgfile(mark, 112, 112, {"#151515": ink})
     if d["n"] == 4:  # Live Pin: the status badge takes the place of its own live dot, inside the dot's cut-out
         col = os.path.join(R2, "builds", LEAD[4], "build", "mark-colour.svg")

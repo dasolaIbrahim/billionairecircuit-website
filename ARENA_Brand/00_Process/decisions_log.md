@@ -18,3 +18,4 @@
 - 2026-12-18 · Side-by-side pages rebuilt (user): check tables removed; each card shows the lead option's logo, its number and name, and the one-line explanation. 62 pages.
 - 2026-12-18 · Vote page removed (user). 61 pages.
 - 2026-12-18 · Display face changed from Outfit to Inter Tight (SIL OFL), a free Helvetica-style neo-grotesque; the deck is now one family. Campton-style alternative noted: Figtree (SIL OFL). Launch-video brief updated to match.
+- 2026-12-18 · Deck cleanup: Full-colour options panel and sketches section removed; status rows enlarged. Status badges are now layered on every lead mark (anchored on the mark's top-right ink with a knock-out ring), not floating beside it. Live Pin is drawn one way only: the stadium head (4.2). 4.1 round head, 4.3 open bowl and the ordinary-pin comparison are out of the deck; the comparison page is replaced by a single "The pin" page.

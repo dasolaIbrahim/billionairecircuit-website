@@ -24,8 +24,8 @@ Book: `05_Logo_Book/ARENA_Logo_Book_R2.pdf` (59 pages: make-logo's book pages fo
 | 17 | Keep the page-26 green | Pitch green #1F9D63 kept as the brand's mid green | p.6 | |
 | 18 | Pixel scoreboard animation on old Android | Lottie (shape layers, opacity only, 42 KB) + static fallback; emulated low-end Android test: 45/45 frames, 0 dropped (emulated, not a physical device) | pp.25–26 | `06_Brand_Elements/motion/` |
 | 19 | Supporting text beside the mark "not giving" | Removed from lockups; copy now lives only on the explanation pages | 
-| 20 | Live Pin: page 36 option 1 preferred | Refined, not replaced: 4.1 keeps the round head; 4.2/4.3 push the silhouette | pp.30–31 | `04_Directions/R2/D4_LivePin/` |
-| 21 | Pin looks like a map pin; only colour differs | Stadium-head pin (4.2, 4.3) compared in black against a generic pin | p.31 | |
+| 20 | Live Pin: page 36 option 1 preferred | Refined into one drawing: the stadium head (4.2). Other pin drawings removed on request | pp.30–31 | `04_Directions/R2/D4_LivePin/` |
+| 21 | Pin looks like a map pin; only colour differs | One stadium-head pin, shown in black and as the app icon | p.31 | |
 | 22 | Pins per type of court; itemise sports | Seven sport pins (football, basketball, tennis, volleyball, padel, track and field, swimming); list to confirm | p.32 | `06_Brand_Elements/icons/pins_by_sport/` |
 | 23 | Pin should work alone, without the wordmark | Pin shown as a complete app icon and on notifications | pp.31, 56 | |
 | 24 | Convergence Crest: explain it; looks like a coat of arms (circle with Y) | Explained up front; redrawn as a left-to-right bracket ending in a green winner dot; no shield, no Y | pp.36–37 | `04_Directions/R2/D5_ConvergenceCrest/` |

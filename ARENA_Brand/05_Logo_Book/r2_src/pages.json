@@ -1,14 +1,14 @@
 {
  "Colour": 5,
  "Status": 6,
- "Each opener": 13,
- "Notifications": 59,
- "Icons": 60,
- "Direction 1": 13,
- "Direction 2": 19,
- "Direction 3": 26,
- "Direction 4": 31,
- "Direction 5": 38,
- "Direction 6": 44,
- "Direction 7": 50
+ "Each opener": 8,
+ "Notifications": 54,
+ "Icons": 55,
+ "Direction 1": 8,
+ "Direction 2": 14,
+ "Direction 3": 21,
+ "Direction 4": 26,
+ "Direction 5": 33,
+ "Direction 6": 39,
+ "Direction 7": 45
 }

@@ -128,7 +128,7 @@ def contents(toc):
                         f'<span style="flex:1;font-size:22px;letter-spacing:-.02em">{esc(name)}</span>'
                         f'<span style="font-size:15px;color:{MUTED};font-variant-numeric:tabular-nums">{page:02d}</span></div>')
     return f"""<section class="pg"><div class="h" style="font-size:96px;top:60px">Contents</div>
-      <p style="position:absolute;left:68px;top:250px;width:420px;color:{MUTED};font-size:18px">We start with what changed since the call, then colour, status and sketches. After that come the seven directions, then all seven side by side.</p>
+      <p style="position:absolute;left:68px;top:250px;width:420px;color:{MUTED};font-size:18px">We start with what changed since the call, then colour and status. After that come the seven directions, then all seven side by side.</p>
       <div style="position:absolute;left:640px;right:64px;top:34px">{''.join(rows)}</div></section>"""
 
 
@@ -181,13 +181,6 @@ def main():
     marks["Green and black"] = len(seq) + 1
     own(title("Foundations", "Colour and status", "The brand is green and black. The status colours appear in the status system and nowhere else."), dark=True)
     ownb(RB.colour); ownb(RB.status)
-    marks["Sketches"] = len(seq) + 1
-    own(title("Foundations", "Sketches", "Quick black thumbnails we drew before choosing any option: 54 pins, 54 brackets, 18 type settings, 12 ideas for the A."), dark=True)
-    for f, h, s in [("LivePin_silhouettes", "Live Pin silhouettes", "54 pin shapes, drawn quickly in black"),
-                    ("ConvergenceCrest_brackets", "Brackets", "54 ways to draw the bracket"),
-                    ("MatchDay_type", "Match Day type", "18 ways to set the word"),
-                    ("PinInTheA_counters", "Pin in the A counters", "12 ideas for the shape inside each A")]:
-        own(picture(h, s, os.path.join(BR, "03_Sketches", "R2", f + "_contact_sheet.png")))
     marks["Seven directions"] = len(seq) + 1
     own(title("Directions", "Seven directions", "Each one starts with the idea, then its options, then the lead option in use and at every size."), dark=True)
     extra = {1: [RB.court_lines_page], 2: [RB.match_day_page], 3: [RB.pixel_page], 4: [RB.live_pin_pages]}
@@ -214,7 +207,7 @@ def main():
         if "|" in k:
             pages[f"Direction {k.split('|')[0]}"] = v
     toc = [("Start", [("", "What you said, what changed", marks["What you said, what changed"]),
-                      ("", "Colour and status", marks["Green and black"]), ("", "Sketches", marks["Sketches"])]),
+                      ("", "Colour and status", marks["Green and black"])]),
            ("Directions", [(k.split("|")[0], k.split("|")[1], v) for k, v in marks.items() if "|" in k]),
            ("Close", [("", "Side by side", marks["Side by side"]),
                       ("", "Notifications and icons", marks["One icon, one language"])])]
