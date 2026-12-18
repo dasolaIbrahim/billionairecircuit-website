@@ -1,0 +1,26 @@
+{
+ "opt1": {
+  "width": 72,
+  "first": "stadium_pin",
+  "last": "apex_live",
+  "note": "Narrow A's. First A: the stadium pin. Last A: an upward point holding the live light."
+ },
+ "opt3": {
+  "width": 80,
+  "first": "stadium_pin",
+  "last": "round_pin",
+  "note": "First A: the stadium pin. Last A: the round pin from round 1."
+ },
+ "opt4": {
+  "width": 80,
+  "first": "stadium_pin",
+  "last": "apex_live",
+  "note": "Round-1 favourite, fixed: the last A now has an apex and a crossbar, so it reads as an A."
+ },
+ "opt5": {
+  "width": 88,
+  "first": "round_pin",
+  "last": "apex_live",
+  "note": "Wide A's. First A: the round pin. Last A: apex with the live light."
+ }
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "group": "sports",
+    "name": "football",
+    "label": "Football (5-a-side)",
+    "file": "svg/sports/football.svg"
+  },
+  {
+    "group": "sports",
+    "name": "basketball",
+    "label": "Basketball",
+    "file": "svg/sports/basketball.svg"
+  },
+  {
+    "group": "sports",
+    "name": "tennis",
+    "label": "Tennis",
+    "file": "svg/sports/tennis.svg"
+  },
+  {
+    "group": "sports",
+    "name": "volleyball",
+    "label": "Volleyball",
+    "file": "svg/sports/volleyball.svg"
+  },
+  {
+    "group": "sports",
+    "name": "padel",
+    "label": "Padel",
+    "file": "svg/sports/padel.svg"
+  },
+  {
+    "group": "sports",
+    "name": "track_and_field",
+    "label": "Track and field",
+    "file": "svg/sports/track_and_field.svg"
+  },
+  {
+    "group": "sports",
+    "name": "swimming",
+    "label": "Swimming",
+    "file": "svg/sports/swimming.svg"
+  },
+  {
+    "group": "amenities",
+    "name": "floodlights",
+    "label": "Floodlights",
+    "file": "svg/amenities/floodlights.svg"
+  },
+  {
+    "group": "amenities",
+    "name": "showers",
+    "label": "Showers",
+    "file": "svg/amenities/showers.svg"
+  },
+  {
+    "group": "amenities",
+    "name": "parking",
+    "label": "Parking",
+    "file": "svg/amenities/parking.svg"
+  },
+  {
+    "group": "amenities",
+    "name": "tuck_shop",
+    "label": "Tuck shop",
+    "file": "svg/amenities/tuck_shop.svg"
+  },
+  {
+    "group": "amenities",
+    "name": "seating",
+    "label": "Seating",
+    "file": "svg/amenities/seating.svg"
+  },
+  {
+    "group": "amenities",
+    "name": "cctv",
+    "label": "CCTV",
+    "file": "svg/amenities/cctv.svg"
+  },
+  {
+    "group": "amenities",
+    "name": "accessibility",
+    "label": "Accessibility",
+    "file": "svg/amenities/accessibility.svg"
+  },
+  {
+    "group": "amenities",
+    "name": "verified",
+    "label": "Verified arena",
+    "file": "svg/amenities/verified.svg"
+  },
+  {
+    "group": "amenities",
+    "name": "location",
+    "label": "Location pin",
+    "file": "svg/amenities/location.svg"
+  },
+  {
+    "group": "navigation",
+    "name": "home",
+    "label": "Home",
+    "file": "svg/navigation/home.svg"
+  },
+  {
+    "group": "navigation",
+    "name": "search",
+    "label": "Search",
+    "file": "svg/navigation/search.svg"
+  },
+  {
+    "group": "navigation",
+    "name": "map",
+    "label": "Map",
+    "file": "svg/navigation/map.svg"
+  },
+  {
+    "group": "navigation",
+    "name": "list",
+    "label": "List",
+    "file": "svg/navigation/list.svg"
+  },
+  {
+    "group": "navigation",
+    "name": "filter",
+    "label": "Filter",
+    "file": "svg/navigation/filter.svg"
+  },
+  {
+    "group": "navigation",
+    "name": "tournaments",
+    "label": "Tournaments",
+    "file": "svg/navigation/tournaments.svg"
+  },
+  {
+    "group": "navigation",
+    "name": "live_feed",
+    "label": "Live feed",
+    "file": "svg/navigation/live_feed.svg"
+  },
+  {
+    "group": "navigation",
+    "name": "notifications",
+    "label": "Notifications",
+    "file": "svg/navigation/notifications.svg"
+  },
+  {
+    "group": "navigation",
+    "name": "profile",
+    "label": "Profile",
+    "file": "svg/navigation/profile.svg"
+  },
+  {
+    "group": "navigation",
+    "name": "bookings",
+    "label": "Bookings",
+    "file": "svg/navigation/bookings.svg"
+  },
+  {
+    "group": "status",
+    "name": "live",
+    "label": "Live",
+    "file": "svg/status/live.svg"
+  },
+  {
+    "group": "status",
+    "name": "available",
+    "label": "Available",
+    "file": "svg/status/available.svg"
+  },
+  {
+    "group": "status",
+    "name": "booked",
+    "label": "Booked",
+    "file": "svg/status/booked.svg"
+  },
+  {
+    "group": "status",
+    "name": "full",
+    "label": "Full",
+    "file": "svg/status/full.svg"
+  },
+  {
+    "group": "status",
+    "name": "ask",
+    "label": "Ask",
+    "file": "svg/status/ask.svg"
+  },
+  {
+    "group": "status",
+    "name": "closed",
+    "label": "Closed",
+    "file": "svg/status/closed.svg"
+  }
+]

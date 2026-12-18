@@ -12,3 +12,9 @@
 | 8 | DEFAULT TAKEN | Name styling | Using **ARENA** (all caps) in wordmarks; "Arena" in running text where grammar needs. Say if you prefer otherwise. |
 | 9 | OPEN (optional) | Google Drive connector needs re-authentication (claude.ai connector settings) | Only needed if the inspiration sheets or other files live in Drive. |
 | 10 | OPEN (optional) | Network: Openverse photo hosts | make-logo's free-photo pull returned 0 photos (image hosts not on the allowlist), so the book uses colour fields instead of photos. Fine for choosing; real photography comes in Phase 8. |
+| 11 | **OPEN (R2)** | Confirm the sports list | Football, basketball, tennis, volleyball, padel, track and field, swimming (R2 book p.15). |
+| 12 | **OPEN (R2)** | Pick the Full status colour | A Amber (recommended), B Tangerine, C Sun. |
+| 13 | **OPEN (R2)** | Crest colours | Green and black (recommended) or silver alternative. |
+| 14 | **OPEN (R2)** | Match Day full stop | With or without. |
+| 15 | **OPEN (R2, gate)** | Team vote on the R2 summary grid | Packaging waits for it. |
+| 16 | RECOMMENDED | Physical old-Android check of the animation | The test used an emulated low-end profile. |

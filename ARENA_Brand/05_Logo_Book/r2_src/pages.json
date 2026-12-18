@@ -1,0 +1,16 @@
+{
+ "Colour": 4,
+ "Status": 5,
+ "Direction 1": 6,
+ "Direction 2": 8,
+ "Direction 3": 11,
+ "Direction 4": 13,
+ "Direction 5": 16,
+ "Direction 6": 18,
+ "Direction 7": 20,
+ "Each opener": 6,
+ "A-system": 22,
+ "Notifications": 23,
+ "Icons": 24,
+ "Vote": 25
+}

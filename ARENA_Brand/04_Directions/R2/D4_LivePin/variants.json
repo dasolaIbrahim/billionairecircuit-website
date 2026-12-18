@@ -1,0 +1,37 @@
+{
+ "variants": {
+  "A_round": "Approved option 1, refined: same round head, slot and live light.",
+  "B_stadium": "The head becomes a stadium (bowl from above). Ownable in pure black.",
+  "C_stadium_open": "Stadium head with one open bowl: simplest, strongest at favicon size."
+ },
+ "sports": [
+  [
+   "football",
+   "Football \u00b7 5-a-side"
+  ],
+  [
+   "basketball",
+   "Basketball"
+  ],
+  [
+   "tennis",
+   "Tennis"
+  ],
+  [
+   "volleyball",
+   "Volleyball"
+  ],
+  [
+   "padel",
+   "Padel"
+  ],
+  [
+   "track",
+   "Track & field"
+  ],
+  [
+   "swimming",
+   "Swimming"
+  ]
+ ]
+}
