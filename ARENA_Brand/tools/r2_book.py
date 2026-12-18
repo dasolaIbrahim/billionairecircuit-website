@@ -185,7 +185,8 @@ def options_for(n):
             ("6.3", "Stadium pin and round pin", p("D6_PinInTheA", "opt3.svg"), None),
             ("6.4", "Stadium pin and pointed A (our pick)", p("D6_PinInTheA", "opt4.svg"), None),
             ("6.5", "Wide, round pin and pointed A", p("D6_PinInTheA", "opt5.svg"), None)],
-        7: [("7.1", "Centre Light, green", p("D7_CentreLight", "lockup.svg"), None)],
+        7: [("7.1", "Open ring, split by the halfway line", p("D7_CentreLight", "lockup.svg"), None),
+            ("7.2", "Solid disc, court lines carved in", p("D7_CentreLight", "solid_lockup.svg"), None)],
     }[n]
 
 
@@ -242,7 +243,6 @@ def changes(b, pages):
              ("Pins per type of court; pin looks like a map pin", "A stadium-shaped pin that's still ours in plain black, and a pin for each of seven sports.", "Direction 4"),
              ("Crest looked like a coat of arms; gold isn't ours", "Now a left-to-right bracket in green and black, with ARENA on top.", "Direction 5"),
              ("Different A's; last A looked like a spaceship; letters not level", "We refined 1, 3, 4 and 5. The last A now comes to a point and the letters look level.", "Direction 6"),
-             ("Finalise the A's", "One page puts the A from Court Lines, Match Day and Pin in the A side by side.", "A-system"),
              ("More icons, with labels", "32 icons with labels, for sports, amenities, navigation and status.", "Icons"),
              ("Animation on old Android", "A lighter animation that falls back to a still image. We tested it on a simulated budget phone.", "Direction 3")]
     li = "".join(f'<li style="display:grid;grid-template-columns:{SP(5):.0f}px 1fr;gap:{G}px"><span style="font-weight:600">{esc(a)}</span>'

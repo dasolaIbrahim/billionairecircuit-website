@@ -38,8 +38,8 @@ Book: `05_Logo_Book/ARENA_Logo_Book_R2.pdf` (59 pages: make-logo's book pages fo
 | 31 | R-E-N looked higher than the A's | Round tops overshoot the cap line by 2.5% | p.42 | |
 | 32 | Use a more distinctive pin; update Match Day if it changes | First A uses the stadium pin from Live Pin 4.2; Match Day 2.5 carries the pin in its a's | pp.20, 42 | |
 | 33 | No sport icons inside the A's pin; dot green not blue | Done | p.42 | |
-| 34 | Finalise the A's for Court Lines, Match Day and Pin in the A | One comparison page with a recommendation (share the stadium pin, keep each wordmark's A its own) | p.51 | |
-| 35 | Centre Light: option 1, green dot not blue | Recoloured: dark green ring, green centre spot; explained up front | pp.46–47 | `04_Directions/R2/D7_CentreLight/` |
+| 34 | Finalise the A's for Court Lines, Match Day and Pin in the A | A comparison page was built, then removed at the user's request; the A's are shown within each direction | pp.14–18, 19–21, 40–45 | |
+| 35 | Centre Light: option 1, green dot not blue | Recoloured (7.1), plus a second option on request: 7.2, a solid disc with the court lines carved in | pp.46–47 | `04_Directions/R2/D7_CentreLight/` |
 | 36 | More app icons | 32 labelled icons: sports, amenities, navigation, status | p.57 | `06_Brand_Elements/icons/` |
 | 37 | Notifications must use the app's icon and status language | iPhone lock screen + Android notifications with the app icon and status symbols | p.56 | `08_Mockups/R2/notifications_ios_android.png` |
 | 38 | The designer's own pick, heard before the vote | 6.4 + 4.2: Pin in the A as the wordmark, the stadium pin as app icon and map pins | p.58 | |

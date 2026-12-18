@@ -197,7 +197,6 @@ def main():
             ownb(RB.status_page, d)
         for part in ("use", "build", "sizes"):  # colour is one shared palette now, shown once in Foundations
             ml(f"d{i}-{part}")
-    marks["The A's, side by side"] = len(seq) + 1; ownb(RB.a_system)
     marks["Side by side"] = len(seq) + 1
     own(title("Close", "Side by side", "Each lead option shown large and at 16 px, next to its checks."), dark=True)
     for k in ("compare-1", "compare-2", "compare-3"):
@@ -208,14 +207,14 @@ def main():
     own(thanks(), foot=False, dark=True)
 
     pages = {"Colour": marks["Green and black"] + 1, "Status": marks["Green and black"] + 2, "Each opener": marks["1|Court Lines"],
-             "A-system": marks["The A's, side by side"], "Notifications": marks["One icon, one language"], "Icons": marks["Icons"], "Vote": marks["Your vote"]}
+             "Notifications": marks["One icon, one language"], "Icons": marks["Icons"], "Vote": marks["Your vote"]}
     for k, v in marks.items():
         if "|" in k:
             pages[f"Direction {k.split('|')[0]}"] = v
     toc = [("Start", [("", "What you said, what changed", marks["What you said, what changed"]),
                       ("", "Colour and status", marks["Green and black"]), ("", "Sketches", marks["Sketches"])]),
            ("Directions", [(k.split("|")[0], k.split("|")[1], v) for k, v in marks.items() if "|" in k]),
-           ("Close", [("", "The A's, side by side", marks["The A's, side by side"]), ("", "Side by side", marks["Side by side"]),
+           ("Close", [("", "Side by side", marks["Side by side"]),
                       ("", "Notifications and icons", marks["One icon, one language"]), ("", "Your vote", marks["Your vote"])])]
     chg = RB.Book(); RB.changes(chg, pages)
     html_pages = []
