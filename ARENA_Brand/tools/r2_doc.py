@@ -26,7 +26,7 @@ OUT = os.path.join(BR, "05_Logo_Book", "r2_src")
 FINAL = os.path.join(BR, "05_Logo_Book", "ARENA_Logo_Book_R2.pdf")
 ML = os.path.join(BR, "..", ".claude", "skills", "make-logo", "scripts")
 os.makedirs(OUT, exist_ok=True)
-UNB = os.path.expanduser("~/.cache/make-logo/fonts/intertight/InterTight[wght].ttf")  # display face: Inter Tight (SIL OFL), free Helvetica-style neo-grotesque
+UNB = os.path.expanduser("~/.cache/make-logo/fonts/archivo/Archivo[wdth,wght].ttf")  # display face: Archivo Expanded (wdth 125, SIL OFL), the wordmark face
 shutil.copy(os.path.join(BOOK, "fonts", "book.ttf"), os.path.join(OUT, "book.ttf"))
 shutil.copy(UNB, os.path.join(OUT, "display.ttf"))
 
@@ -49,8 +49,8 @@ def img(path):
 # round-1 document CSS, plus the R2 component classes mapped onto it (display = Unbounded 600, text = Book)
 CSS = f"""
 @font-face {{ font-family: "Book"; src: url("book.ttf"); font-weight: 100 900; }}
-@font-face {{ font-family: "Display"; src: url("display.ttf"); font-weight: 200 900; }}
-@font-face {{ font-family: "D"; src: url("display.ttf"); font-weight: 200 900; }}
+@font-face {{ font-family: "Display"; src: url("display.ttf"); font-weight: 100 900; font-stretch: 62% 125%; }}
+@font-face {{ font-family: "D"; src: url("display.ttf"); font-weight: 100 900; font-stretch: 62% 125%; }}
 @font-face {{ font-family: "T"; src: url("book.ttf"); font-weight: 100 900; }}
 * {{ box-sizing: border-box; margin: 0; padding: 0; }}
 @page {{ size: 1600px 900px; margin: 0; }}
@@ -75,6 +75,9 @@ p {{ font-size: 18px; line-height: 1.5; }}
 ul.clean {{ list-style: none; }}
 ul.clean li {{ padding: 10px 0; border-top: 1px solid #D9D5CC; font-size: 16px; line-height: 1.45; }}
 .dk ul.clean li {{ border-color: #262A28; }}
+/* display face = the wordmark face: Archivo Expanded, heavy, set without negative tracking */
+.mega, .h, h1, h2, .disp, .id {{ font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; }}
+h1 {{ font-size: 40px !important; line-height: 1.08 !important; }}
 """
 
 TAG = re.compile(r"<h1 class=\"a\"")
@@ -146,9 +149,13 @@ def patch_book():
     p = os.path.join(BOOK, "index.html")
     s = open(p).read()
     s = re.sub(r"<tr><td>nearest reference</td>.*?</tr>", "", s)
-    over = f"""<style>
-@font-face {{ font-family: "Display"; src: url("fonts/display.ttf"); font-weight: 200 900; }}
-h2 {{ font-family: "Display" !important; font-size: 60px !important; font-weight: 600 !important; letter-spacing: -0.03em !important; line-height: 1 !important; color: {INK} !important; }}
+    over = f"""<style id="r2patch">
+@font-face {{ font-family: "ArenaDisplay"; src: url("fonts/display.ttf"); font-weight: 100 900; font-stretch: 62% 125%; }}
+.label h2, section.page h2 {{ font-family: "ArenaDisplay" !important; font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; font-size: 40px !important; }}
+h2 {{ line-height: 1 !important; color: {INK} !important; }}
+/* display face = the wordmark face: Archivo Expanded, heavy, set without negative tracking */
+.mega, .h, h1, h2, .disp, .id {{ font-stretch: 125% !important; font-weight: 800 !important; letter-spacing: -0.005em !important; }}
+h1 {{ font-size: 40px !important; line-height: 1.08 !important; }}
 .label {{ top: 52px !important; }}
 .foot, .num {{ display: none !important; }}
 section.page {{ background: {PAPER}; }}
@@ -160,8 +167,9 @@ section.page > .tile {{ transform: scale(.94); transform-origin: 50% 44%; }}
 .cmp h3 {{ font-size: 22px !important; margin-top: 20px !important; }}
 .sizes .t:nth-child(2) small, .sizes .t:nth-child(3) small {{ color: {PAPER} !important; opacity: .8 !important; }}
 </style></head>"""
-    if "fonts/display.ttf" not in s:
-        s = s.replace("</head>", over, 1)
+    # replace any earlier patch (old ones have no id: they start with the Display @font-face) with the current one
+    s = re.sub(r'<style( id="r2patch")?>\s*@font-face \{ font-family: "(Arena)?Display"; src: url\("fonts/display.ttf"\).*?</style></head>', "</head>", s, count=1, flags=re.S)
+    s = s.replace("</head>", over, 1)
     open(p, "w").write(s)
 
 
@@ -196,7 +204,7 @@ def main():
             ml(f"d{i}-{part}")
     marks["Side by side"] = len(seq) + 1
     own(title("Close", "Side by side", "Every lead option with its name and the idea behind it, on two pages."), dark=True)
-    ownb(RB.side_by_side, RB.DIRS[:4]); ownb(RB.side_by_side, RB.DIRS[4:])
+    ownb(RB.side_by_side, RB.DIRS[:4]); ownb(RB.side_by_side, RB.DIRS[4:] + [RB.CENTRE_LIGHT_SOLID])
     marks["One icon, one language"] = len(seq) + 1; ownb(RB.phones)
     marks["Icons"] = len(seq) + 1; ownb(RB.icon_page)
     own(thanks(), foot=False, dark=True)

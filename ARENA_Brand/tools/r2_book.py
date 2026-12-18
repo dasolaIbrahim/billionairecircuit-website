@@ -596,21 +596,28 @@ def status_page(b, d):
       {row(176, PANEL, T.BLACK, "light")}{row(446, T.BLACK, T.CHALK, "dark")}""", title=d["name"])
 
 
+CENTRE_LIGHT_SOLID = {"n": 7, "name": "Centre Light", "id": "7.2", "lock": os.path.join(R2, "D7_CentreLight", "solid_lockup.svg"),
+                      "idea": "The centre of the pitch as a solid disc, with the centre circle and halfway line carved in like painted lines. The spot lights green when a game is on."}
+
+
 def side_by_side(b, group):
     """Side by side: each lead option as its logo, its name and the one-line explanation of the idea."""
     n = len(group)
     cw = (SP(12) - (n - 1) * G) / n
     cards = ""
     for k, d in enumerate(group):
-        bd = os.path.join(R2, "builds", LEAD[d["n"]], "build")
-        info = json.load(open(os.path.join(bd, "build.json")))
-        lock = "lockup-colour.svg"
+        if "lock" in d:  # an extra option shown beside its direction's lead (e.g. 7.2)
+            lockp, oid, idea = d["lock"], d["id"], d["idea"]
+        else:
+            bd = os.path.join(R2, "builds", LEAD[d["n"]], "build")
+            lockp, oid = os.path.join(bd, "lockup-colour.svg"), LEAD[d["n"]].rsplit("_", 1)[1]
+            idea = json.load(open(os.path.join(bd, "build.json")))["idea"]
         left = ML + k * (cw + G)
         cards += (f'<div class="panel" style="left:{left:.0f}px;top:176px;width:{cw:.0f}px;height:{H - 176 - MB - 20}px">'
-                  f'<div class="center" style="position:absolute;left:16px;right:16px;top:16px;height:450px;border-radius:16px;background:{T.CHALK}">'
-                  f'{svgfile(os.path.join(bd, lock), cw * .74, 140)}</div>'
-                  f'<div class="a" style="left:28px;right:28px;top:494px">'
-                  f'<div style="display:flex;gap:12px;align-items:baseline"><span class="id" style="font-size:24px">{esc(LEAD[d["n"]].rsplit("_", 1)[1])}</span>'
+                  f'<div class="center" style="position:absolute;left:16px;right:16px;top:16px;height:390px;border-radius:16px;background:{T.CHALK}">'
+                  f'{svgfile(lockp, cw * .74, 140)}</div>'
+                  f'<div class="a" style="left:28px;right:28px;top:434px">'
+                  f'<div style="display:flex;gap:12px;align-items:baseline"><span class="id" style="font-size:24px">{esc(oid)}</span>'
                   f'<span style="font-size:20px;font-weight:600">{esc(d["name"])}</span></div>'
-                  f'<p style="font-size:16px;line-height:1.5;margin-top:12px;color:#3D3F3E">{esc(info["idea"])}</p></div></div>')
+                  f'<p style="font-size:16px;line-height:1.5;margin-top:12px;color:#3D3F3E">{esc(idea)}</p></div></div>')
     b.add(f'<h1 class="a" style="left:{ML}px;top:{MT}px">Side by side</h1>{cards}', title="Side by side")
