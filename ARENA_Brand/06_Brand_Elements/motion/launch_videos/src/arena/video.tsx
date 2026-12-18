@@ -20,8 +20,8 @@ export const THEME: VideoTheme = resolve(themeJson as Parameters<typeof resolve>
 const T = THEME;
 const settle = bezier(T.motion.ease.settle), glide = bezier(T.motion.ease.glide), resolveE = bezier(T.motion.ease.resolve);
 const DISPLAY = stack(T.font.display), TEXT = stack(T.font.text);
-/** The display face: Archivo Expanded, 125 wide at 800, tracking left at 0, always in capitals. */
-const WIDE: React.CSSProperties = {fontVariationSettings: "'wdth' 125, 'wght' 800", fontWeight: 800, letterSpacing: 0, textTransform: 'uppercase'};
+/** The display face: Sora 800, tracking left at 0, always in capitals. */
+const WIDE: React.CSSProperties = {fontWeight: 800, letterSpacing: 0, textTransform: 'uppercase'};
 const TILE = 360;
 
 // ---------- hook: a game is on near you ----------
@@ -87,11 +87,11 @@ function Hook({frame, final}: {frame: number; final?: boolean}) {
           <Badge status="live" size={72}/>
         </div>
         <div style={{flex: 1}}>
-          <div style={{fontFamily: DISPLAY, ...WIDE, fontSize: 36, color: C.black, lineHeight: 1.15}}>Yaba Court</div>
+          <div style={{fontFamily: DISPLAY, ...WIDE, fontSize: 41, color: C.black, lineHeight: 1.15}}>Yaba Court</div>
           <div style={{fontFamily: TEXT, fontSize: 28, color: T.color.muted, marginTop: 6}}>Live now · 1.2 km away</div>
         </div>
         <div style={{textAlign: 'right'}}>
-          <Roll frame={frame} ticks={COUNT_AT} first={5} style={{fontFamily: DISPLAY, ...WIDE, fontSize: 56, color: C.black, fontVariantNumeric: 'tabular-nums', lineHeight: 1.1}}/>
+          <Roll frame={frame} ticks={COUNT_AT} first={5} style={{fontFamily: DISPLAY, ...WIDE, fontSize: 74, color: C.black, fontVariantNumeric: 'tabular-nums', lineHeight: 1.1}}/>
           <div style={{fontFamily: TEXT, fontSize: 26, color: T.color.muted}}>playing</div>
         </div>
       </div>
@@ -172,7 +172,7 @@ function AppScene({frame, dir}: {frame: number; dir: Direction}) {
           <div style={{display: 'flex', alignItems: 'center', gap: 28, height: HEAD, padding: '0 40px', borderBottom: `2px solid ${g.hair}`}}>
             <IconTile id={dir.id} size={104} paint={iconPaint}/>
             <div style={{flex: 1}}>
-              <div style={{fontFamily: DISPLAY, ...WIDE, fontSize: 36, color: g.ink, lineHeight: 1.15}}>Games near you</div>
+              <div style={{fontFamily: DISPLAY, ...WIDE, fontSize: 41, color: g.ink, lineHeight: 1.15}}>Games near you</div>
               <div style={{fontFamily: TEXT, fontSize: 26, color: g.muted, marginTop: 6}}>Yaba, Lagos · Tonight</div>
             </div>
           </div>
@@ -266,7 +266,7 @@ function EndCard({frame, dir, final}: {frame: number; dir: Direction; final?: bo
               <div style={{fontFamily: TEXT, fontSize: 30, color: muted}}>Direction {dir.n}</div>
             </div>
             <div style={{position: 'absolute', left, top: 680, ...rise(INFO_AT + 5)}}>
-              <div style={{fontFamily: DISPLAY, ...WIDE, fontSize: 64, color: ink, lineHeight: 1.1}}>{dir.name}</div>
+              <div style={{fontFamily: DISPLAY, ...WIDE, fontSize: 74, color: ink, lineHeight: 1.1}}>{dir.name}</div>
             </div>
             <div style={{position: 'absolute', left, top: 790, width: 1000, ...rise(INFO_AT + 10)}}>
               <div style={{fontFamily: TEXT, fontSize: 30, lineHeight: 1.4, color: muted}}>{dir.line}</div>

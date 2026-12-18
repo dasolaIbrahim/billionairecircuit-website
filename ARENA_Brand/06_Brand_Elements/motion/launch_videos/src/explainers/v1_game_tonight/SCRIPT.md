@@ -50,5 +50,6 @@ All photos are under the Unsplash License.
   - hoop_dribble: Eze Joseph
   - phone_smile: Abraham George
   - phone_wall: Emmanuel Ikwuegbu
+- Type: Sora, SIL OFL: display at 800 in capitals, text at 400, labels at 600.
 - Voice: Kokoro-82M (Apache-2.0), voice am_puck.
 - Music and effects: made in code in `audio/explainers/01/music.py`, using the instruments from `audio/reel/score.py`.

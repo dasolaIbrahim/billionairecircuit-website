@@ -23,20 +23,20 @@
   },
   "font": {
     "display": {
-      "family": "Archivo",
+      "family": "Sora",
       "weight": 800,
       "fallback": "Arial, sans-serif",
       "src": {
-        "file": "fonts/Archivo.ttf"
+        "file": "fonts/Sora.ttf"
       },
       "licence": "ofl"
     },
     "text": {
-      "family": "Inter Tight",
+      "family": "Sora",
       "weight": 400,
       "fallback": "Arial, sans-serif",
       "src": {
-        "file": "fonts/InterTight.ttf"
+        "file": "fonts/Sora.ttf"
       },
       "licence": "ofl"
     }
@@ -45,7 +45,7 @@
     "caption": {
       "size": 68,
       "weight": 800,
-      "leading": 1.08,
+      "leading": 0.98,
       "tracking": 0
     },
     "display": 56,

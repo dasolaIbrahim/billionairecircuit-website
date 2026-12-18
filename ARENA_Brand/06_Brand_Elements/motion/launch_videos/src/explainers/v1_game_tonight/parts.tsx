@@ -17,7 +17,7 @@ export const CAP_Y = 300;     // the safe zone starts at y 260
 export const SAFE_BOTTOM = 1540;
 export const settle = bezier(THEME.motion.ease.settle), glide = bezier(THEME.motion.ease.glide), exitE = bezier(THEME.motion.ease.exit);
 export const TEXT = stack(THEME.font.text), DISPLAY = stack(THEME.font.display);
-export const WIDE: React.CSSProperties = {fontFamily: DISPLAY, fontVariationSettings: "'wdth' 125, 'wght' 800", fontWeight: 800, letterSpacing: 0};
+export const WIDE: React.CSSProperties = {fontFamily: DISPLAY, fontWeight: 800, letterSpacing: 0};
 export {C};
 /** Muted chalk for secondary text on Black and Night. */
 export const MUTED = 'rgba(243,241,234,0.68)';
@@ -250,7 +250,7 @@ export function lockupLight({x, y, h, maxW = 900, center = false}: {x: number; y
 // ---------- type ----------
 
 /** Lines of all-caps display type. Each word rises into place, then the block leaves upward. */
-export function Lines({lines, from, to, frame, x = M, y = CAP_Y, size = 112, color = C.chalk, align = 'left'}: {
+export function Lines({lines, from, to, frame, x = M, y = CAP_Y, size = 130, color = C.chalk, align = 'left'}: {
   lines: string[]; from: number; to: number; frame: number; x?: number; y?: number; size?: number; color?: string; align?: 'left' | 'center';
 }) {
   if (frame < from - 1 || frame > to + 16) return null;
@@ -281,7 +281,7 @@ export function Pill({status, detail, size = 28, label}: {status: Status; detail
     <div style={{display: 'inline-flex', alignItems: 'center', gap: size * 0.4, height: size * 1.9, padding: `0 ${size * 0.72}px 0 ${size * 0.36}px`, borderRadius: 999,
       background: 'rgba(10,11,10,0.72)', border: `2px solid ${HAIR}`, fontFamily: TEXT, fontSize: size, fontWeight: 600, color: C.chalk, whiteSpace: 'nowrap', flex: 'none', boxSizing: 'border-box'}}>
       <Badge status={status} size={size * 1.2}/>
-      <span>{label ?? LABEL[status]}{detail && <span style={{fontWeight: 500, color: MUTED}}> · {detail}</span>}</span>
+      <span>{label ?? LABEL[status]}{detail && <span style={{fontWeight: 400, color: MUTED}}> · {detail}</span>}</span>
     </div>
   );
 }

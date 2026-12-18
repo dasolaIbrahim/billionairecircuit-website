@@ -104,8 +104,8 @@ export function MatchDay({frame, paint}: BuildProps) {
   const tag = (x: number, y: number, align: 'left' | 'right', a: string, bb: string, i: number) => (
     <div style={{position: 'absolute', left: align === 'left' ? x : undefined, right: align === 'right' ? W - x : undefined, top: y, textAlign: align, color: paint.ink,
       opacity: tagO * ramp(frame, [140 + i * 3, 150 + i * 3], [0, 1], lin), transform: `translateY(${(1 - ramp(frame, [140 + i * 3, 160 + i * 3], [0, 1], settle)) * 24}px)`}}>
-      <div style={{fontFamily: '"Archivo (video)", sans-serif', fontVariationSettings: "'wdth' 125, 'wght' 800", fontWeight: 800, fontSize: 32, textTransform: 'uppercase'}}>{a}</div>
-      <div style={{fontFamily: '"Inter Tight (video)", sans-serif', fontSize: 30, marginTop: 4}}>{bb}</div>
+      <div style={{fontFamily: '"Sora (video)", sans-serif', fontWeight: 800, fontSize: 32, textTransform: 'uppercase'}}>{a}</div>
+      <div style={{fontFamily: '"Sora (video)", sans-serif', fontSize: 30, marginTop: 4}}>{bb}</div>
     </div>
   );
   // Guides on the a: its top storey and its bowl.
@@ -138,7 +138,7 @@ export function MatchDay({frame, paint}: BuildProps) {
           })}
         </svg>
       </AbsoluteFill>
-      <div style={{position: 'absolute', left: 72, top: 1330, opacity: guideO, color: paint.ink, fontFamily: '"Inter Tight (video)", sans-serif', fontSize: 32, lineHeight: 1.4}}>
+      <div style={{position: 'absolute', left: 72, top: 1330, opacity: guideO, color: paint.ink, fontFamily: '"Sora (video)", sans-serif', fontSize: 32, lineHeight: 1.4}}>
         <div>Two storeys, like a printed a</div>
       </div>
     </AbsoluteFill>

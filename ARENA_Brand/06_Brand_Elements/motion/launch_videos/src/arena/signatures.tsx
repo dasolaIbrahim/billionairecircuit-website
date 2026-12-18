@@ -90,9 +90,9 @@ export function MatchDay({frame, paint, fade, hideFirst}: SigProps) {
     const p = ramp(frame, [at, at + 22], [0, 1], settle);
     return (
       <div style={{position: 'absolute', left: align === 'left' ? x : undefined, right: align === 'right' ? W - x : undefined, top: y, textAlign: align,
-        fontFamily: '"Inter Tight (video)", sans-serif', fontWeight: 500, fontSize: 30, lineHeight: 1.3, color: paint.ink,
+        fontFamily: '"Sora (video)", sans-serif', fontWeight: 400, fontSize: 30, lineHeight: 1.3, color: paint.ink,
         opacity: ramp(frame, [at, at + 8], [0, 1]) * fade, transform: `translateY(${(1 - p) * 30}px)`}}>
-        <div style={{fontFamily: '"Archivo (video)", sans-serif', fontVariationSettings: "'wdth' 125, 'wght' 800", fontWeight: 800, textTransform: 'uppercase'}}>{a}</div><div>{bb}</div>
+        <div style={{fontFamily: '"Sora (video)", sans-serif', fontWeight: 800, textTransform: 'uppercase'}}>{a}</div><div>{bb}</div>
       </div>
     );
   };

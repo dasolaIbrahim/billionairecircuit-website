@@ -78,8 +78,8 @@ swaps in the people photo and the product end card. The archived per-direction f
 
 ## Look
 
-- Display type is Archivo at width 125, weight 800, in capitals. Interface and supporting text is Inter Tight. Both
-  load from `public/fonts` (SIL Open Font License; the licences sit next to the fonts).
+- Sora is the only typeface. Display type is Sora 800 in capitals. Text is Sora 400, with 600 for labels. It loads
+  from `public/fonts/Sora.ttf` under the SIL Open Font License, and the licence sits next to the font.
 - Colours are black #0A0B0A, night #0F3B2B, pitch #1F9D63, live #22E27A and chalk #F3F1EA, with a mint ground.
   Live green is the one accent.
 - Everything that matters sits between y 260 and y 1540 and at least 60 px in from the sides, clear of the Reels and

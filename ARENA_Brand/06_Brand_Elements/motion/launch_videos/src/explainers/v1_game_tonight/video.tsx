@@ -27,9 +27,9 @@ function Hook({frame}: {frame: number}) {
       <PhotoFrame photo={PHOTOS.floodlight} w={W} h={H} focus={[0.36, 0.62]} at={[0.5, 0.56]} push={ramp(frame, [a - 10, z + 6], [1.0, 1.12], LINEAR)}>
         <Shade top={0.42} bottom={0.4}/>
       </PhotoFrame>
-      <Lines lines={['Game', 'tonight?']} from={a + 2} to={z - 6} frame={frame} size={132}/>
-      <div style={{position: 'absolute', left: M, top: CAP_Y + 296, fontFamily: TEXT, fontSize: 36, fontWeight: 500, color: MUTED, ...rise(frame, a + 12)}}>Yaba, Lagos · 7:02 pm</div>
-      <div style={{position: 'absolute', left: M, width: W - 2 * M, top: CAP_Y + 384, ...CARD, padding: 32, display: 'flex', gap: 28, alignItems: 'center',
+      <Lines lines={['Game', 'tonight?']} from={a + 2} to={z - 6} frame={frame} size={152}/>
+      <div style={{position: 'absolute', left: M, top: CAP_Y + 336, fontFamily: TEXT, fontSize: 36, fontWeight: 400, color: MUTED, ...rise(frame, a + 12)}}>Yaba, Lagos · 7:02 pm</div>
+      <div style={{position: 'absolute', left: M, width: W - 2 * M, top: CAP_Y + 424, ...CARD, padding: 32, display: 'flex', gap: 28, alignItems: 'center',
         opacity: ramp(frame, [T.NOTIFY_AT, T.NOTIFY_AT + 6], [0, 1], LINEAR), transform: `translateY(${(1 - n) * -60}px)`}}>
         <AppTile size={112} frame={frame} on={T.NOTIFY_AT + 6}/>
         <div style={{flex: 1, fontFamily: TEXT}}>
@@ -86,7 +86,7 @@ function Find({frame}: {frame: number}) {
       </AbsoluteFill>
       <Shade top={0.36} bottom={0.3}/>
       <Lines lines={['On right', 'now']} from={a + 3} to={z - 6} frame={frame}/>
-      <div style={{position: 'absolute', left: M, top: CAP_Y + 262, ...rise(frame, T.COUNT_AT - 4)}}>
+      <div style={{position: 'absolute', left: M, top: CAP_Y + 300, ...rise(frame, T.COUNT_AT - 4)}}>
         <Pill status="live" label={`${count} games on`} detail="near you" size={30}/>
       </div>
       <div style={{position: 'absolute', left: M, width: W - 2 * M, top: 1196 + (1 - sheet) * 760, ...CARD, background: 'rgba(15,59,43,0.96)', padding: 32}}>
@@ -201,10 +201,10 @@ function Play({frame}: {frame: number}) {
           <div style={{fontWeight: 600, fontSize: 36, color: C.chalk}}>Bibs v Skins</div>
           <div style={{fontSize: 28, color: MUTED, marginTop: 6}}>Yaba Court · first to 11</div>
         </div>
-        <div style={{...WIDE, fontSize: 88, display: 'flex', alignItems: 'flex-end', fontVariantNumeric: 'tabular-nums', color: C.chalk}}>
-          <Roll frame={frame} values={[9, 9, 10]} ticks={T.TICKS} size={88} color={flash(T.TICKS[1]) > 0 ? `color-mix(in oklab, ${C.live} ${flash(T.TICKS[1]) * 100}%, ${C.chalk})` : C.chalk}/>
+        <div style={{...WIDE, fontSize: 100, display: 'flex', alignItems: 'flex-end', fontVariantNumeric: 'tabular-nums', color: C.chalk}}>
+          <Roll frame={frame} values={[9, 9, 10]} ticks={T.TICKS} size={100} color={flash(T.TICKS[1]) > 0 ? `color-mix(in oklab, ${C.live} ${flash(T.TICKS[1]) * 100}%, ${C.chalk})` : C.chalk}/>
           <span style={{margin: '0 0.16em', lineHeight: '1.08em'}}>–</span>
-          <Roll frame={frame} values={[8, 9, 9]} ticks={T.TICKS} size={88} color={flash(T.TICKS[0]) > 0 ? `color-mix(in oklab, ${C.live} ${flash(T.TICKS[0]) * 100}%, ${C.chalk})` : C.chalk}/>
+          <Roll frame={frame} values={[8, 9, 9]} ticks={T.TICKS} size={100} color={flash(T.TICKS[0]) > 0 ? `color-mix(in oklab, ${C.live} ${flash(T.TICKS[0]) * 100}%, ${C.chalk})` : C.chalk}/>
         </div>
       </div>
     </AbsoluteFill>
@@ -227,11 +227,11 @@ function Final({frame}: {frame: number}) {
         <Shade top={0.3} bottom={0.5}/>
       </PhotoFrame>
       <div style={{position: 'absolute', left: M, top: CAP_Y + 40, fontFamily: TEXT, fontSize: 40, fontWeight: 600, color: MUTED, ...rise(frame, a)}}>Final · Bibs v Skins</div>
-      <div style={{position: 'absolute', left: M - 8, top: CAP_Y + 96, ...WIDE, fontSize: 280, lineHeight: 1, color: C.chalk, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', ...rise(frame, a + 1, 40)}}>
+      <div style={{position: 'absolute', left: M - 8, top: CAP_Y + 96, ...WIDE, fontSize: 320, lineHeight: 1, color: C.chalk, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', ...rise(frame, a + 1, 40)}}>
         {score}–{them}
       </div>
-      <div style={{position: 'absolute', left: M, top: CAP_Y + 420, fontFamily: TEXT, fontSize: 48, fontWeight: 600, color: C.chalk, ...rise(frame, a + 8)}}>Bibs win at Yaba Court</div>
-      <div style={{position: 'absolute', left: M, top: CAP_Y + 500, ...rise(frame, T.SAVED_AT)}}><Pill status="booked" label="Saved to your games" size={30}/></div>
+      <div style={{position: 'absolute', left: M, top: CAP_Y + 460, fontFamily: TEXT, fontSize: 48, fontWeight: 600, color: C.chalk, ...rise(frame, a + 8)}}>Bibs win at Yaba Court</div>
+      <div style={{position: 'absolute', left: M, top: CAP_Y + 540, ...rise(frame, T.SAVED_AT)}}><Pill status="booked" label="Saved to your games" size={30}/></div>
       <div style={{position: 'absolute', left: M, right: M, top: 1348, height: 112, borderRadius: 999, background: C.live, display: 'flex', alignItems: 'center', justifyContent: 'center',
         fontFamily: TEXT, fontWeight: 600, fontSize: 36, color: C.black, transform: `scale(${1 - 0.03 * p})`, ...rise(frame, a + 14, 24)}}>Share the result</div>
       <Finger frame={frame} x={fx} y={fy} at={T.SHARE_AT} opacity={fo}/>
@@ -266,8 +266,8 @@ function Story({frame}: {frame: number}) {
         <AppTile size={84}/><span style={{fontWeight: 600}}>Yaba Court</span><span style={{color: MUTED}}>now</span>
       </div>
       <div style={{position: 'absolute', left: 72, top: 1330, fontFamily: TEXT, fontSize: 52, fontWeight: 600, color: MUTED}}>Final</div>
-      <div style={{position: 'absolute', left: 64, top: 1400, ...WIDE, fontSize: 280, lineHeight: 1, color: C.chalk}}>11–9</div>
-      <div style={{position: 'absolute', left: 72, top: 1720, fontFamily: TEXT, fontSize: 60, fontWeight: 600, color: C.chalk}}>Bibs win at Yaba Court</div>
+      <div style={{position: 'absolute', left: 64, top: 1380, ...WIDE, fontSize: 320, lineHeight: 1, color: C.chalk}}>11–9</div>
+      <div style={{position: 'absolute', left: 72, top: 1730, fontFamily: TEXT, fontSize: 60, fontWeight: 600, color: C.chalk}}>Bibs win at Yaba Court</div>
       <div style={{position: 'absolute', left: 72, right: 72, top: 1900, height: 150, borderRadius: 999, background: C.live, display: 'flex', alignItems: 'center', justifyContent: 'center',
         gap: 24, fontFamily: TEXT, fontWeight: 600, fontSize: 52, color: C.black}}>
         Tap in · Thursday 7 pm

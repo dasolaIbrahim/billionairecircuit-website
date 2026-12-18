@@ -19,7 +19,7 @@ export const THEME: VideoTheme = resolve(themeJson as Parameters<typeof resolve>
 const T = THEME;
 export const settle = bezier(T.motion.ease.settle), glide = bezier(T.motion.ease.glide), exitE = bezier(T.motion.ease.exit);
 export const TEXT = stack(T.font.text), DISPLAY = stack(T.font.display);
-export const WIDE: React.CSSProperties = {fontFamily: DISPLAY, fontVariationSettings: "'wdth' 125, 'wght' 800", fontWeight: 800, letterSpacing: 0};
+export const WIDE: React.CSSProperties = {fontFamily: DISPLAY, fontWeight: 800, letterSpacing: 0};
 export const M = 72; // side margin, inside the 60 px safe edge
 export const CAP_Y = 304; // below the ~220 px that Reels and TikTok cover with their top UI
 

@@ -32,7 +32,7 @@ export type Manifest = {
 
 const T = THEME;
 const W = 1080, H = 1920, CX = 540;
-const HEAD = 84; // headline size
+const HEAD = 94; // headline size
 const UI = {white: '#FFFFFF', gray: '#5C625E', hair: 'rgba(10,11,10,0.08)', shadow: '0 12px 32px rgba(10,11,10,0.12)', shadowSm: '0 4px 12px rgba(10,11,10,0.08)'};
 const rise = (frame: number, t: number, px = 24): React.CSSProperties => ({
   opacity: ramp(frame, [t, t + 6], [0, 1], LINEAR), transform: `translateY(${(1 - ramp(frame, [t, t + 16], [0, 1], settle)) * px}px)`,
@@ -174,7 +174,7 @@ function Hook({frame, dir, tm}: {frame: number; dir: Direction; tm: Tm}) {
       <PhotoFrame photo={PHOTOS.hoopNight} w={W} h={H} focus={[0.55, 0.45]} at={[0.56, 0.47]} push={ramp(frame, [a - 10, z + 6], [1.0, 1.1], LINEAR)}>
         <Shade top={0.4} bottom={0.42}/>
       </PhotoFrame>
-      <Lines lines={['Game', 'tonight?']} from={a + 2} to={z - 6} frame={frame} color={C.chalk} size={128}/>
+      <Lines lines={['Game', 'tonight?']} from={a + 2} to={z - 6} frame={frame} color={C.chalk} size={140}/>
       <div style={{position: 'absolute', left: M, top: CAP_Y + 300, fontFamily: TEXT, fontSize: 40, color: C.chalk, ...rise(frame, a + 14)}}>There's one near you in Lagos</div>
       <div style={{position: 'absolute', left: M, width: W - 2 * M, top: 1250, opacity: ramp(frame, [tm.NOTIFY_AT, tm.NOTIFY_AT + 6], [0, 1], LINEAR), transform: `translateY(${(1 - n) * 80}px)`,
         background: 'rgba(243,241,234,0.96)', borderRadius: 48, padding: 32, boxSizing: 'border-box', display: 'flex', gap: 28, alignItems: 'center', boxShadow: UI.shadow}}>
@@ -278,7 +278,7 @@ function Who({frame, dir, tm}: {frame: number; dir: Direction; tm: Tm}) {
           </PhotoFrame>
         </div>
         <div style={{...card, left: M + 480, top: 852, width: W - 2 * M - 480, height: 288, background: C.live, padding: 36, ...pop(frame, at + 12)}}>
-          <div style={{...WIDE, fontSize: 112, lineHeight: 1, color: C.black, fontVariantNumeric: 'tabular-nums'}}>{Math.round(ramp(frame, [at + 12, at + 44], [3, 14], glide))}</div>
+          <div style={{...WIDE, fontSize: 128, lineHeight: 1, color: C.black, fontVariantNumeric: 'tabular-nums'}}>{Math.round(ramp(frame, [at + 12, at + 44], [3, 14], glide))}</div>
           <div style={{fontFamily: TEXT, fontSize: 30, color: C.black, marginTop: 18, lineHeight: 1.3}}>games on near you right now</div>
         </div>
         {/* The rest of Lagos tonight. */}
@@ -403,7 +403,7 @@ function Play({frame, dir, tm}: {frame: number; dir: Direction; tm: Tm}) {
           <div style={{fontWeight: 600, fontSize: 32, color: C.black}}>Bibs v Skins</div>
           <div style={{fontSize: 26, color: UI.gray, marginTop: 4}}>Yaba Court · first to 7</div>
         </div>
-        <div style={{...WIDE, fontSize: 88, color: C.black, display: 'flex', fontVariantNumeric: 'tabular-nums'}}>
+        <div style={{...WIDE, fontSize: 100, color: C.black, display: 'flex', fontVariantNumeric: 'tabular-nums'}}>
           <span style={{display: 'inline-block', position: 'relative', width: '0.9em', height: '1.1em', overflow: 'hidden', color: flash > 0 ? `color-mix(in srgb, ${C.pitch} ${flash * 100}%, ${C.black})` : C.black}}>
             <span style={{position: 'absolute', right: 0, transform: `translateY(${-goal * 100}%)`, opacity: 1 - goal}}>3</span>
             <span style={{position: 'absolute', right: 0, transform: `translateY(${(1 - goal) * 100}%)`, opacity: goal}}>4</span>
@@ -434,7 +434,7 @@ function Share({frame, dir, tm}: {frame: number; dir: Direction; tm: Tm}) {
           ...pop(frame, a + 8)}}>
           <Lockup dir={dir} dark x={44} y={44} h={44} maxW={260}/>
           <div style={{position: 'absolute', left: 44, top: 132, fontFamily: TEXT, fontSize: 28, color: C.chalk, opacity: 0.7}}>Final</div>
-          <div style={{position: 'absolute', left: 44, top: 170, ...WIDE, fontSize: 150, lineHeight: 1, color: C.chalk}}>7–5</div>
+          <div style={{position: 'absolute', left: 44, top: 170, ...WIDE, fontSize: 172, lineHeight: 1, color: C.chalk}}>7–5</div>
           <div style={{position: 'absolute', left: 44, top: 340, fontFamily: TEXT, fontWeight: 600, fontSize: 34, color: C.chalk}}>Bibs win at Yaba Court</div>
           <div style={{position: 'absolute', left: 44, top: 388, fontFamily: TEXT, fontSize: 26, color: C.chalk, opacity: 0.7}}>Tuesday, 7 pm · 10 played</div>
           <div style={{position: 'absolute', left: 44, bottom: 36}}><Avatars n={6} size={60} ring={dark} from={1}/></div>

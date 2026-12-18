@@ -43,8 +43,8 @@ signature move change, so the founding team compares like with like.
 
 ## Every word on screen
 
-Display type (captions, titles, the direction's name, the poster's first lines) is set in capitals in Archivo
-Expanded; the words below are written in sentence case for reading.
+Display type (captions, titles, the direction's name, the poster's first lines) is set in capitals in Sora
+800; the words below are written in sentence case for reading.
 
 1. You want a game tonight (caption, 0 to b2.6)
 2. There's one on near you (caption, b3 to b5.5)
@@ -67,7 +67,7 @@ thump (end card). Nobody listened: the track is checked by measurement only (`np
 
 ## Before posting
 
-- Fonts: Archivo Expanded (display: wdth 125, wght 800) and Inter Tight (text), both SIL OFL (licences in `public/fonts/`).
+- Font: Sora (display at 800 in capitals, text at 400 and 600), SIL OFL (licence in `public/fonts/`).
 - Photo: "Basketball Court" by Nick Jio, CC0 1.0 (stocksnap.io), graded to the brand greens.
 - Remotion licence: free for individuals and companies of up to 3 people; larger companies need a company licence.
 - The sound was never heard by a person, only measured.
