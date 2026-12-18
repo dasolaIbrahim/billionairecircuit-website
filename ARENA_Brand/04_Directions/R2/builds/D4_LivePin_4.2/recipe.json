@@ -2,7 +2,7 @@
  "name": "ARENA",
  "title": "4.2 Live Pin",
  "kind": "symbol",
- "idea": "There's a game near you, and it's on now: a pin whose head is a stadium, the pitch inside, the live light at its shoulder.",
+ "idea": "There's a game near you and it's on now. The pin's head is a stadium with the pitch inside, and the live light sits at its shoulder.",
  "grid": 48,
  "mark": [
   {

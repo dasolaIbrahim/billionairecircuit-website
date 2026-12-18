@@ -57,7 +57,7 @@
   "Familjen Grotesk": "/root/.cache/make-logo/fonts/familjengrotesk/OFL.txt"
  },
  "title": "3.1 Pixel Scoreboard",
- "idea": "A location pin drawn in scoreboard pixels; its face is a smaller pin, and it has a face for every app status.",
+ "idea": "A map pin made of scoreboard pixels. Its face is a tiny pin, and it changes face for each status in the app.",
  "palette": {
   "ink": "#0A0B0A",
   "paper": "#F3F1EA",

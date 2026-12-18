@@ -11,3 +11,13 @@
 | potrace, ImageMagick, ffmpeg, yt-dlp | apt / PyPI | GPL/Apache/LGPL/Unlicense | Yes | yt-dlp fetched reel captions; video CDN blocked. |
 | Playwright + Chromium | preinstalled | Apache-2.0 | Yes | Pinterest capture, book rendering, PDF. |
 | Inkscape, svgo | — | — | Not installed yet | Needed at export (Phase 9); svgo via npx. |
+
+## Round 2 copy (2026-12-18)
+
+| Skill | Source | Licence | Used for |
+|---|---|---|---|
+| humanizer | github.com/blader/humanizer | MIT | Removing signs of AI-generated writing from every line in the R2 deck |
+| copywriting | github.com/coreyhaines31/marketingskills (skills/copywriting, incl. references/ai-tells.md) | MIT | Clear, specific, human copy for the deck: plain verbs, concrete nouns, no filler |
+| unslop | github.com/heydamir/unslop | CC BY 4.0 (credit: Damir Sokolovsky) | Deck polish: quiet chrome, sentence case, one focal point, spacing rhythm |
+| refactoring-ui | github.com/s0xDk/refactoring-ui-skill | MIT | Fixed type and spacing scales, hierarchy by weight and colour, "add weight to fix low contrast" (crest stroke) |
+| apple-taste | github.com/sankalpaacharya/apple-human-interface-skills | see repo | Apple-look checklist: restraint, whitespace, soft consistent corners |

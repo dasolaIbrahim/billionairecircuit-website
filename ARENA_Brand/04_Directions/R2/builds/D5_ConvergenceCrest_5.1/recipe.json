@@ -2,7 +2,7 @@
  "name": "ARENA",
  "title": "5.1 Convergence Crest",
  "kind": "symbol",
- "idea": "A tournament bracket read left to right: four teams, two semi-finals, one winner in green.",
+ "idea": "A tournament bracket that reads left to right. Four teams play two semi-finals, and the winner lights up green.",
  "grid": 48,
  "mark": [
   {
@@ -15,8 +15,8 @@
     16,
     8
    ],
-   "w": 4.6,
-   "extend": 2.3
+   "w": 5.2,
+   "extend": 2.6
   },
   {
    "shape": "stroke",
@@ -28,8 +28,8 @@
     16,
     18
    ],
-   "w": 4.6,
-   "extend": 2.3
+   "w": 5.2,
+   "extend": 2.6
   },
   {
    "shape": "stroke",
@@ -41,8 +41,8 @@
     16,
     30
    ],
-   "w": 4.6,
-   "extend": 2.3
+   "w": 5.2,
+   "extend": 2.6
   },
   {
    "shape": "stroke",
@@ -54,8 +54,8 @@
     16,
     40
    ],
-   "w": 4.6,
-   "extend": 2.3
+   "w": 5.2,
+   "extend": 2.6
   },
   {
    "shape": "stroke",
@@ -67,8 +67,8 @@
     16,
     18
    ],
-   "w": 4.6,
-   "extend": 2.3
+   "w": 5.2,
+   "extend": 2.6
   },
   {
    "shape": "stroke",
@@ -80,8 +80,8 @@
     16,
     40
    ],
-   "w": 4.6,
-   "extend": 2.3
+   "w": 5.2,
+   "extend": 2.6
   },
   {
    "shape": "stroke",
@@ -93,8 +93,8 @@
     28,
     13
    ],
-   "w": 4.6,
-   "extend": 2.3
+   "w": 5.2,
+   "extend": 2.6
   },
   {
    "shape": "stroke",
@@ -106,8 +106,8 @@
     28,
     35
    ],
-   "w": 4.6,
-   "extend": 2.3
+   "w": 5.2,
+   "extend": 2.6
   },
   {
    "shape": "stroke",
@@ -119,8 +119,8 @@
     28,
     35
    ],
-   "w": 4.6,
-   "extend": 2.3
+   "w": 5.2,
+   "extend": 2.6
   },
   {
    "shape": "stroke",
@@ -132,8 +132,8 @@
     37,
     24
    ],
-   "w": 4.6,
-   "extend": 2.3
+   "w": 5.2,
+   "extend": 2.6
   }
  ],
  "accent": [

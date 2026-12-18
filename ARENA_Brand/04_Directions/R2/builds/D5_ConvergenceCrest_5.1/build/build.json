@@ -2,10 +2,10 @@
  "name": "ARENA",
  "grid": 48,
  "mark_box": [
-  1.7,
-  5.7,
+  1.4,
+  5.4,
   47.0,
-  42.3
+  42.6
  ],
  "guides": {
   "x": [],
@@ -24,7 +24,7 @@
   "Archivo": "/root/.cache/make-logo/fonts/archivo/OFL.txt"
  },
  "title": "5.1 Convergence Crest",
- "idea": "A tournament bracket read left to right: four teams, two semi-finals, one winner in green.",
+ "idea": "A tournament bracket that reads left to right. Four teams play two semi-finals, and the winner lights up green.",
  "palette": {
   "ink": "#0A0B0A",
   "paper": "#F3F1EA",

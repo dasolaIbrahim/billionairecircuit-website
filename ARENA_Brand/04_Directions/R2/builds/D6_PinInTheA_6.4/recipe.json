@@ -2,7 +2,7 @@
  "name": "ARENA",
  "title": "6.4 Pin in the A",
  "kind": "integrated",
- "idea": "Find it, then it's on: the first A holds a location pin, the last A points up and holds the live light.",
+ "idea": "The first A holds a map pin to find a game. The last A points up and holds the live light to show it's on.",
  "grid": 48,
  "mark": [
   {

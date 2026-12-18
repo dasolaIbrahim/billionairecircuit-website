@@ -26,7 +26,7 @@ OUT = os.path.join(BR, "05_Logo_Book", "r2_src")
 FINAL = os.path.join(BR, "05_Logo_Book", "ARENA_Logo_Book_R2.pdf")
 ML = os.path.join(BR, "..", ".claude", "skills", "make-logo", "scripts")
 os.makedirs(OUT, exist_ok=True)
-UNB = os.path.expanduser("~/.cache/make-logo/fonts/unbounded/Unbounded[wght].ttf")
+UNB = os.path.expanduser("~/.cache/make-logo/fonts/outfit/Outfit[wght].ttf")  # display face: Outfit (SIL OFL), candidate official display font
 shutil.copy(os.path.join(BOOK, "fonts", "book.ttf"), os.path.join(OUT, "book.ttf"))
 shutil.copy(UNB, os.path.join(OUT, "display.ttf"))
 
@@ -57,18 +57,18 @@ CSS = f"""
 body {{ font-family: "Book"; color: {INK}; -webkit-font-smoothing: antialiased; }}
 .pg {{ width: 1600px; height: 900px; position: relative; overflow: hidden; break-after: page; background: {PAPER}; }}
 .dark, .dk {{ background: {DARK}; color: #E9E9E4; }}
-.mega {{ font-family: "Display"; font-weight: 600; letter-spacing: -0.035em; line-height: .92; color: {GREEN}; }}
-.kicker {{ font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: #8E8E88; }}
+.mega {{ font-family: "Display"; font-weight: 600; letter-spacing: -0.04em; line-height: .92; color: {GREEN}; }}
+.kicker {{ font-size: 14px; color: #8E8E88; }}
 .h {{ position: absolute; left: 64px; top: 58px; font-family: "Display"; font-size: 60px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: {INK}; }}
-h1 {{ position: absolute; font-family: "Display"; font-size: 44px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.04; color: {INK}; max-width: 860px; }}
+h1 {{ position: absolute; font-family: "Display"; font-size: 48px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.04; color: {INK}; max-width: 860px; }}
 .sub {{ position: absolute; left: 68px; top: 140px; font-size: 18px; color: {MUTED}; }}
 p {{ font-size: 18px; line-height: 1.5; }}
 .a {{ position: absolute; }}
-.panel {{ position: absolute; border-radius: 22px; overflow: hidden; background: #FFFFFF; }}
-.tile {{ border-radius: 14px; overflow: hidden; background: #FFFFFF; position: relative; }}
+.panel {{ position: absolute; border-radius: 24px; overflow: hidden; background: #FFFFFF; }}
+.tile {{ border-radius: 16px; overflow: hidden; background: #FFFFFF; position: relative; }}
 .disp {{ font-family: "Display"; font-weight: 600; letter-spacing: -0.035em; line-height: 1; }}
-.lede {{ font-size: 19px; line-height: 1.45; color: {MUTED}; }}
-.small {{ font-size: 13.5px; line-height: 1.45; color: {MUTED}; }}
+.lede {{ font-size: 18px; line-height: 1.45; color: {MUTED}; }}
+.small {{ font-size: 14px; line-height: 1.45; color: {MUTED}; }}
 .dk .small {{ color: #A3A8A5; }}
 .id {{ font-family: "Display"; font-weight: 600; font-size: 20px; letter-spacing: -0.02em; }}
 .center {{ display: flex; align-items: center; justify-content: center; }}
@@ -94,7 +94,7 @@ def front():
     return f"""<section class="pg dark">
       <div class="kicker" style="position:absolute;left:64px;top:60px">Brand identity design, round 2</div>
       <div class="kicker" style="position:absolute;right:64px;top:60px">December 2026</div>
-      <p style="position:absolute;right:64px;top:250px;width:430px;color:#B8B8B2;font-size:20px">Seven logo directions for ARENA, the home of local sport, revised with every note from the team review: green and black, a new status system, and each idea explained before its options.</p>
+      <p style="position:absolute;right:64px;top:250px;width:430px;color:#B8B8B2;font-size:20px">Seven logo directions for ARENA, the home of local sport, reworked after our review call. Everything is now green and black, the status system is new, and each idea is explained before you see its options.</p>
       <div class="mega" style="position:absolute;left:58px;bottom:150px;font-size:230px">ARENA</div>
       <div style="position:absolute;left:64px;bottom:58px;display:flex;align-items:center;gap:10px;font-size:14px;color:#9A9A94"><span>Designed by</span>{logo("#9A9A94", 10)}</div>
       <div style="position:absolute;right:64px;bottom:44px;display:flex;gap:14px">{strip}</div></section>"""
@@ -104,7 +104,7 @@ def thanks():
     return f"""<section class="pg dark">
       <div class="kicker" style="position:absolute;left:64px;top:60px">Brand identity design, round 2</div>
       <div class="kicker" style="position:absolute;right:64px;top:60px">ARENA</div>
-      <p style="position:absolute;right:64px;top:250px;width:430px;color:#B8B8B2;font-size:20px">Your vote picks the final direction. Next, it's packaged with its colours, type, icons, status system and app assets at every size.</p>
+      <p style="position:absolute;right:64px;top:250px;width:430px;color:#B8B8B2;font-size:20px">Your vote picks the final direction. We'll then package it with its colours, type, icons, status system and app assets in every size.</p>
       <div class="mega" style="position:absolute;left:60px;bottom:150px;font-size:118px;line-height:1">Thank you<br><span style="color:#5DA57E">for your time.</span></div>
       <div style="position:absolute;left:64px;bottom:58px;display:flex;align-items:center;gap:10px;font-size:14px;color:#9A9A94"><span>Designed by</span>{logo("#9A9A94", 10)}</div>
       <div class="kicker" style="position:absolute;right:64px;bottom:60px">December 2026</div></section>"""
@@ -128,7 +128,7 @@ def contents(toc):
                         f'<span style="flex:1;font-size:22px;letter-spacing:-.02em">{esc(name)}</span>'
                         f'<span style="font-size:15px;color:{MUTED};font-variant-numeric:tabular-nums">{page:02d}</span></div>')
     return f"""<section class="pg"><div class="h" style="font-size:96px;top:60px">Contents</div>
-      <p style="position:absolute;left:68px;top:250px;width:420px;color:{MUTED};font-size:18px">What changed first, then colour and status, the sketches, the seven directions (each explained before its options), and your vote.</p>
+      <p style="position:absolute;left:68px;top:250px;width:420px;color:{MUTED};font-size:18px">We start with what changed since the call, then colour, status and sketches. After that come the seven directions, and the vote at the end.</p>
       <div style="position:absolute;left:640px;right:64px;top:34px">{''.join(rows)}</div></section>"""
 
 
@@ -173,18 +173,19 @@ def main():
 
     own(front(), foot=False, dark=True)
     own("__TOC__")
-    marks["Every option, at a glance"] = len(seq) + 1; ownb(RB.glance)
     marks["What you said, what changed"] = len(seq) + 1; own("__CHANGES__")
     marks["Green and black"] = len(seq) + 1
-    own(title("Foundations", "Colour and status", "Green and black only. Status colours live inside the status system and nowhere else."), dark=True)
+    own(title("Foundations", "Colour and status", "The brand is green and black. The status colours appear in the status system and nowhere else."), dark=True)
     ownb(RB.colour); ownb(RB.status)
     marks["Sketches"] = len(seq) + 1
-    own(title("Foundations", "Sketches", "Thumbnails drawn fast in black before any option was chosen: 54 pins, 54 brackets, 18 type settings, 12 A counters."), dark=True)
-    for f, h in [("LivePin_silhouettes", "Live Pin silhouettes"), ("ConvergenceCrest_brackets", "Brackets"),
-                 ("MatchDay_type", "Match Day type"), ("PinInTheA_counters", "Pin in the A counters")]:
-        own(picture(h, "Sketches", os.path.join(BR, "03_Sketches", "R2", f + "_contact_sheet.png")))
+    own(title("Foundations", "Sketches", "Quick black thumbnails we drew before choosing any option: 54 pins, 54 brackets, 18 type settings, 12 ideas for the A."), dark=True)
+    for f, h, s in [("LivePin_silhouettes", "Live Pin silhouettes", "54 pin shapes, drawn quickly in black"),
+                    ("ConvergenceCrest_brackets", "Brackets", "54 ways to draw the bracket"),
+                    ("MatchDay_type", "Match Day type", "18 ways to set the word"),
+                    ("PinInTheA_counters", "Pin in the A counters", "12 ideas for the shape inside each A")]:
+        own(picture(h, s, os.path.join(BR, "03_Sketches", "R2", f + "_contact_sheet.png")))
     marks["Seven directions"] = len(seq) + 1
-    own(title("Directions", "Seven directions", "Each opens with what it means, then its options, then the lead option in use and its sizes."), dark=True)
+    own(title("Directions", "Seven directions", "Each one starts with the idea, then its options, then the lead option in use and at every size."), dark=True)
     extra = {1: [RB.court_lines_page], 2: [RB.match_day_page], 3: [RB.pixel_page], 4: [RB.live_pin_pages]}
     for d in RB.DIRS:
         i = d["n"]
@@ -196,7 +197,7 @@ def main():
             ml(f"d{i}-{part}")
     marks["The A's, side by side"] = len(seq) + 1; ownb(RB.a_system)
     marks["Side by side"] = len(seq) + 1
-    own(title("Close", "Side by side", "Every lead option large and at 16 px, with its checks."), dark=True)
+    own(title("Close", "Side by side", "Each lead option shown large and at 16 px, next to its checks."), dark=True)
     for k in ("compare-1", "compare-2", "compare-3"):
         ml(k)
     marks["One icon, one language"] = len(seq) + 1; ownb(RB.phones)
@@ -209,7 +210,7 @@ def main():
     for k, v in marks.items():
         if "|" in k:
             pages[f"Direction {k.split('|')[0]}"] = v
-    toc = [("Start", [("", "Every option, at a glance", marks["Every option, at a glance"]), ("", "What you said, what changed", marks["What you said, what changed"]),
+    toc = [("Start", [("", "What you said, what changed", marks["What you said, what changed"]),
                       ("", "Colour and status", marks["Green and black"]), ("", "Sketches", marks["Sketches"])]),
            ("Directions", [(k.split("|")[0], k.split("|")[1], v) for k, v in marks.items() if "|" in k]),
            ("Close", [("", "The A's, side by side", marks["The A's, side by side"]), ("", "Side by side", marks["Side by side"]),

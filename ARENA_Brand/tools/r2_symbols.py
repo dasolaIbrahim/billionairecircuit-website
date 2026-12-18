@@ -45,7 +45,7 @@ def tile(layers, bg, path, size=1024, pad=12, radius=0):
 # ------------------------------------------------------------------------------------------------ crest
 def crest():
     out = os.path.join(ROOT, "D5_ConvergenceCrest")
-    w = 4.6
+    w = 5.2
     lines = [S([4, 8], [16, 8]), S([4, 18], [16, 18]), S([4, 30], [16, 30]), S([4, 40], [16, 40]),   # four entrants
              S([16, 8], [16, 18]), S([16, 30], [16, 40]),                                              # pairs meet
              S([16, 13], [28, 13]), S([16, 35], [28, 35]),                                             # two semi-finalists

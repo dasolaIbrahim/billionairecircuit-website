@@ -2,7 +2,7 @@
  "name": "ARENA",
  "title": "3.1 Pixel Scoreboard",
  "kind": "symbol",
- "idea": "A location pin drawn in scoreboard pixels; its face is a smaller pin, and it has a face for every app status.",
+ "idea": "A map pin made of scoreboard pixels. Its face is a tiny pin, and it changes face for each status in the app.",
  "grid": 48,
  "mark": [
   {

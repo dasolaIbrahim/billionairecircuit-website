@@ -21,11 +21,11 @@ CLOSED = "#E5484D"     # red: ONLY for an arena that is closed / not functioning
 
 STATUS = [  # key, label, fill, glyph, outline-only?, meaning
     ("live", "Live", LIVE, "pulse", False, "People are playing now"),
-    ("available", "Available", PITCH, None, True, "Slots free"),
+    ("available", "Available", PITCH, None, True, "You can book a slot"),
     ("booked", "Booked", PITCH, "tick", False, "Your slot is confirmed"),
     ("full", "Full", FULL, "bars", False, "No slots left today"),
-    ("ask", "Ask", STONE, "ask", False, "Message the host"),
-    ("closed", "Closed", CLOSED, "closed", False, "Arena not operating"),
+    ("ask", "Ask", STONE, "ask", False, "Ask the venue owner"),
+    ("closed", "Closed", CLOSED, "closed", False, "This arena is closed"),
 ]
 
 

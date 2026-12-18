@@ -2,7 +2,7 @@
  "name": "ARENA",
  "title": "7.1 Centre Light",
  "kind": "symbol",
- "idea": "The centre circle seen from the floodlights: two halves split by the halfway line, the centre spot lit green.",
+ "idea": "The centre circle seen from the floodlights, split into two halves by the halfway line, with the centre spot lit green.",
  "grid": 48,
  "mark": [
   {
