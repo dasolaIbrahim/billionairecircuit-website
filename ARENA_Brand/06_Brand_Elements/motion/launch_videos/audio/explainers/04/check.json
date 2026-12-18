@@ -7,16 +7,16 @@
  },
  "loudness": {
   "lufs": -14.0,
-  "truePeakDbtp": -2.4,
+  "truePeakDbtp": -2.5,
   "lra": 2.6
  },
  "clipping": {
   "samplesAtFullScale": 0,
-  "samplePeakDbfs": -2.45
+  "samplePeakDbfs": -2.46
  },
  "whisper": {
   "model": "whisper base (transformers, openai/whisper-base)",
-  "words": 65,
+  "words": 64,
   "heard": 64,
   "lines": [
    {
@@ -45,11 +45,9 @@
    },
    {
     "id": "l5",
-    "said": "Get verified, and put the sign up at your gate.",
-    "heard": "Get verified and put the sign up of your gate.",
-    "missing": [
-     "at"
-    ]
+    "said": "Get verified, and put the sign on your gate.",
+    "heard": "Get verified and put the sign on your gate.",
+    "missing": []
    },
    {
     "id": "l6",
@@ -64,9 +62,9 @@
     "missing": []
    }
   ],
-  "wholeTrack": "Do you own a court still empty at 8 p.m.? List it on Arena in minutes, add photos, sports, and prices. Your court shows on the map with live slots players can see. Bookings come in 7-8-9 p.m. all booked. Get verified and put the sign up at your gate. Players all over Lagos can find you. Arena for venues, launching in Lagos."
+  "wholeTrack": "Do you own a court still empty at 8 p.m.? List it on Arena in minutes, add photos, sports, and prices. Your court shows on the map with live slots players can see. Bookings come in 7-8-9 p.m. all booked. Get verified and put the sign on your gate. Players all over Lagos can find you. Arena for venues, launching in Lagos."
  },
  "strip": "out/arena-final/explainers/04_strip.png",
  "jumps": "810 frames, 0 jumps",
- "energy": "810 frames\nFAIL visible motion in 34% of frames (bar 40%)\nok   1.00% of pixels moving in the median frame (bar 1%)\nFAIL dead time:\n       frames 124-163, 1.30 s with nothing moving\n       frames 451-490, 1.30 s with nothing moving\n       frames 699-733, 1.13 s with nothing moving\n  scene 0-100: motion in 26% of frames, 1.45% of pixels moving   <- under the bar\n  scene 100-233: motion in 35% of frames, 0.57% of pixels moving   <- under the bar\n  scene 233-367: motion in 40% of frames, 1.42% of pixels moving\n  scene 367-500: motion in 38% of frames, 0.44% of pixels moving   <- under the bar\n  scene 500-583: motion in 32% of frames, 0.96% of pixels moving   <- under the bar\n  scene 583-667: motion in 44% of frames, 1.17% of pixels moving\n  scene 667-810: motion in 16% of frames, 0.20% of pixels moving   <- under the bar"
+ "energy": "810 frames\nFAIL visible motion in 40% of frames (bar 40%)\nok   1.42% of pixels moving in the median frame (bar 1%)\nok   no stretch over 1 s with nothing moving\n  scene 0-100: motion in 27% of frames, 1.48% of pixels moving   <- under the bar\n  scene 100-233: motion in 57% of frames, 2.48% of pixels moving\n  scene 233-367: motion in 40% of frames, 1.42% of pixels moving\n  scene 367-500: motion in 47% of frames, 1.91% of pixels moving\n  scene 500-583: motion in 33% of frames, 0.93% of pixels moving   <- under the bar\n  scene 583-667: motion in 44% of frames, 1.10% of pixels moving\n  scene 667-810: motion in 18% of frames, 0.24% of pixels moving   <- under the bar"
 }
