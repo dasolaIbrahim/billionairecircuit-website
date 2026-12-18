@@ -64,9 +64,14 @@ def crest():
     word, _ = glyphs(arch, "ARENA", 20)
     wx0, wy0, wx1, wy1 = word.bounds
     sc = 40 / (wx1 - wx0)
-    word = shift(word, 4 - wx0 * sc, -2 - wy1 * sc, sc)
+    word = shift(word, 4 - wx0 * sc, -5 - wy1 * sc, sc)
     box = A.build_shapes([{"shape": "rect", "x": 0, "y": 2, "w": 48, "h": 48, "r": 11}], 48)
-    save(os.path.join(out, "lockup_name_on_top.svg"), [(word, T.BLACK), (box, T.NIGHT), (shift(bracket, 0, 2), T.CHALK), (shift(winner, 0, 2), T.LIVE)])
+    # the mark sits inside a safe area of ~70% of the tile (about 15% padding each side), centred on its ink box
+    both = A.union(bracket, winner)
+    bx0, by0, bx1, by1 = both.bounds
+    sc = (48 * .70) / max(bx1 - bx0, by1 - by0)
+    dx, dy = 24 - (bx0 + bx1) / 2 * sc, 26 - (by0 + by1) / 2 * sc
+    save(os.path.join(out, "lockup_name_on_top.svg"), [(word, T.BLACK), (box, T.NIGHT), (shift(bracket, dx, dy, sc), T.CHALK), (shift(winner, dx, dy, sc), T.LIVE)])
     # with live status dots on the match nodes (shows why the contained version exists)
     for f in ["bracket_black", "bracket_colour"]:
         png(os.path.join(out, f + ".svg"), os.path.join(out, f + ".png"), 512)
@@ -105,7 +110,7 @@ def pixel():
         body, acc = A.build_shapes(s, 48), (A.build_shapes(a, 48) if key != "closed" else A.pathops.Path())
         save(os.path.join(out, f"pose_{key}.svg"), [(body, col), (acc, "#B8FF2C")], box=(0, -1, 48, 49))
     s, a = PX.pose("idle")
-    tile([(A.build_shapes(s, 48), "#B8FF2C")], "#0B0D0E", os.path.join(out, "appicon.svg"), pad=10, radius=0)
+    tile([(A.build_shapes(s, 48), "#B8FF2C")], "#0B0D0E", os.path.join(out, "appicon.svg"), pad=14, radius=0)
 
 
 if __name__ == "__main__":
