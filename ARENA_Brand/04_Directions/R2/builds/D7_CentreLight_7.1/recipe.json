@@ -1,0 +1,53 @@
+{
+ "name": "ARENA",
+ "title": "7.1 Centre Light",
+ "kind": "symbol",
+ "idea": "The centre circle seen from the floodlights: two halves split by the halfway line, the centre spot lit green.",
+ "grid": 48,
+ "mark": [
+  {
+   "shape": "ring",
+   "cx": 24,
+   "cy": 24,
+   "r": 21.5,
+   "width": 10
+  },
+  {
+   "shape": "rect",
+   "x": 21,
+   "y": 0,
+   "w": 6,
+   "h": 48,
+   "op": "cut"
+  }
+ ],
+ "accent": [
+  {
+   "shape": "circle",
+   "cx": 24,
+   "cy": 24,
+   "r": 5
+  }
+ ],
+ "wordmark": {
+  "text": "ARENA",
+  "font": "Archivo",
+  "weight": 800,
+  "axes": {
+   "wght": 800,
+   "wdth": 125
+  },
+  "tracking": 30
+ },
+ "lockup": {
+  "mark_scale": 1.6,
+  "gap": 0.6
+ },
+ "palette": {
+  "ink": "#0A0B0A",
+  "paper": "#F3F1EA",
+  "accent": "#0F3B2B",
+  "neutral": "#1F9D63",
+  "tint": "#DDEFE4"
+ }
+}

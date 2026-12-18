@@ -1,0 +1,33 @@
+{
+ "name": "ARENA",
+ "grid": 48,
+ "mark_box": [
+  7.2,
+  3.5,
+  40.8,
+  43.5
+ ],
+ "guides": {
+  "x": [],
+  "y": []
+ },
+ "kind": "wordmark",
+ "wordmark": {
+  "text": "ARENA",
+  "font": "custom-constructed",
+  "weight": 0,
+  "cap": 100,
+  "licence": "original drawing (no font outlines)",
+  "reserved_names": []
+ },
+ "fonts": {},
+ "title": "1.1 Court Lines",
+ "idea": "ARENA drawn with the lines painted on a court: the A is the key under the hoop, the E's middle arm a lane line.",
+ "palette": {
+  "ink": "#0A0B0A",
+  "paper": "#F3F1EA",
+  "accent": "#0F3B2B",
+  "neutral": "#1F9D63",
+  "tint": "#DDEFE4"
+ }
+}

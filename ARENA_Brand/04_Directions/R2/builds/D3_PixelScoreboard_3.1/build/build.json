@@ -1,0 +1,68 @@
+{
+ "name": "ARENA",
+ "grid": 48,
+ "mark_box": [
+  2.75,
+  2.75,
+  41.25,
+  46.75
+ ],
+ "guides": {
+  "x": [
+   2.75,
+   5.5,
+   8.25,
+   11.0,
+   13.75,
+   16.5,
+   19.25,
+   24.75,
+   27.5,
+   30.25,
+   33.0,
+   35.75,
+   38.5,
+   41.25
+  ],
+  "y": [
+   2.75,
+   5.5,
+   8.25,
+   11.0,
+   13.75,
+   16.5,
+   19.25,
+   22.0,
+   24.75,
+   27.5,
+   30.25,
+   33.0,
+   35.75,
+   38.5,
+   41.25,
+   44.0,
+   46.75
+  ]
+ },
+ "kind": "symbol",
+ "wordmark": {
+  "text": "arena",
+  "font": "Familjen Grotesk",
+  "weight": 700,
+  "cap": 780,
+  "licence": "/root/.cache/make-logo/fonts/familjengrotesk/OFL.txt",
+  "reserved_names": []
+ },
+ "fonts": {
+  "Familjen Grotesk": "/root/.cache/make-logo/fonts/familjengrotesk/OFL.txt"
+ },
+ "title": "3.1 Pixel Scoreboard",
+ "idea": "A location pin drawn in scoreboard pixels; its face is a smaller pin, and it has a face for every app status.",
+ "palette": {
+  "ink": "#0A0B0A",
+  "paper": "#F3F1EA",
+  "accent": "#B8FF2C",
+  "neutral": "#1F9D63",
+  "tint": "#DDEFE4"
+ }
+}

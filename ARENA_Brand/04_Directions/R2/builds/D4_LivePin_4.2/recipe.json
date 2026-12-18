@@ -1,0 +1,92 @@
+{
+ "name": "ARENA",
+ "title": "4.2 Live Pin",
+ "kind": "symbol",
+ "idea": "There's a game near you, and it's on now: a pin whose head is a stadium, the pitch inside, the live light at its shoulder.",
+ "grid": 48,
+ "mark": [
+  {
+   "shape": "rect",
+   "x": 6.0,
+   "y": 4,
+   "w": 36,
+   "h": 27,
+   "op": "add",
+   "r": 13.5
+  },
+  {
+   "shape": "polygon",
+   "points": [
+    [
+     8.60718544570939,
+     25.474747086010606
+    ],
+    [
+     19.5,
+     17.5
+    ],
+    [
+     28.5,
+     17.5
+    ],
+    [
+     39.39281455429061,
+     25.47474708601061
+    ],
+    [
+     24,
+     46.5
+    ]
+   ],
+   "op": "add"
+  },
+  {
+   "shape": "rect",
+   "x": 12,
+   "y": 10.5,
+   "w": 24,
+   "h": 14,
+   "op": "cut",
+   "r": 7
+  },
+  {
+   "shape": "rect",
+   "x": 16.5,
+   "y": 15.0,
+   "w": 15,
+   "h": 5,
+   "op": "add",
+   "r": 2.5
+  }
+ ],
+ "accent": [
+  {
+   "shape": "circle",
+   "cx": 40.5,
+   "cy": 5.5,
+   "r": 4.25
+  }
+ ],
+ "accent_halo": 2.25,
+ "wordmark": {
+  "text": "ARENA",
+  "font": "Archivo",
+  "weight": 800,
+  "axes": {
+   "wght": 800,
+   "wdth": 125
+  },
+  "tracking": 30
+ },
+ "lockup": {
+  "mark_scale": 1.75,
+  "gap": 0.55
+ },
+ "palette": {
+  "ink": "#0A0B0A",
+  "paper": "#F3F1EA",
+  "accent": "#0F3B2B",
+  "neutral": "#1F9D63",
+  "tint": "#DDEFE4"
+ }
+}

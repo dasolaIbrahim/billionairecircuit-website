@@ -1,0 +1,181 @@
+{
+ "name": "ARENA",
+ "title": "5.1 Convergence Crest",
+ "kind": "symbol",
+ "idea": "A tournament bracket read left to right: four teams, two semi-finals, one winner in green.",
+ "grid": 48,
+ "mark": [
+  {
+   "shape": "stroke",
+   "a": [
+    4,
+    8
+   ],
+   "b": [
+    16,
+    8
+   ],
+   "w": 4.6,
+   "extend": 2.3
+  },
+  {
+   "shape": "stroke",
+   "a": [
+    4,
+    18
+   ],
+   "b": [
+    16,
+    18
+   ],
+   "w": 4.6,
+   "extend": 2.3
+  },
+  {
+   "shape": "stroke",
+   "a": [
+    4,
+    30
+   ],
+   "b": [
+    16,
+    30
+   ],
+   "w": 4.6,
+   "extend": 2.3
+  },
+  {
+   "shape": "stroke",
+   "a": [
+    4,
+    40
+   ],
+   "b": [
+    16,
+    40
+   ],
+   "w": 4.6,
+   "extend": 2.3
+  },
+  {
+   "shape": "stroke",
+   "a": [
+    16,
+    8
+   ],
+   "b": [
+    16,
+    18
+   ],
+   "w": 4.6,
+   "extend": 2.3
+  },
+  {
+   "shape": "stroke",
+   "a": [
+    16,
+    30
+   ],
+   "b": [
+    16,
+    40
+   ],
+   "w": 4.6,
+   "extend": 2.3
+  },
+  {
+   "shape": "stroke",
+   "a": [
+    16,
+    13
+   ],
+   "b": [
+    28,
+    13
+   ],
+   "w": 4.6,
+   "extend": 2.3
+  },
+  {
+   "shape": "stroke",
+   "a": [
+    16,
+    35
+   ],
+   "b": [
+    28,
+    35
+   ],
+   "w": 4.6,
+   "extend": 2.3
+  },
+  {
+   "shape": "stroke",
+   "a": [
+    28,
+    13
+   ],
+   "b": [
+    28,
+    35
+   ],
+   "w": 4.6,
+   "extend": 2.3
+  },
+  {
+   "shape": "stroke",
+   "a": [
+    28,
+    24
+   ],
+   "b": [
+    37,
+    24
+   ],
+   "w": 4.6,
+   "extend": 2.3
+  }
+ ],
+ "accent": [
+  {
+   "shape": "circle",
+   "cx": 42,
+   "cy": 24,
+   "r": 5
+  }
+ ],
+ "keylines": [
+  {
+   "shape": "keyline",
+   "a": [
+    0,
+    24
+   ],
+   "b": [
+    48,
+    24
+   ]
+  }
+ ],
+ "wordmark": {
+  "text": "ARENA",
+  "font": "Archivo",
+  "weight": 800,
+  "axes": {
+   "wght": 800,
+   "wdth": 125
+  },
+  "tracking": 30
+ },
+ "lockup": {
+  "mark_scale": 1.7,
+  "gap": 0.6
+ },
+ "palette": {
+  "ink": "#0A0B0A",
+  "paper": "#F3F1EA",
+  "accent": "#0F3B2B",
+  "neutral": "#1F9D63",
+  "tint": "#DDEFE4"
+ }
+}

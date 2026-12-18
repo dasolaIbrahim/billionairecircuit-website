@@ -1,0 +1,33 @@
+{
+ "name": "ARENA",
+ "grid": 48,
+ "mark_box": [
+  8.0,
+  2.5,
+  40.0,
+  43.5
+ ],
+ "guides": {
+  "x": [],
+  "y": []
+ },
+ "kind": "integrated",
+ "wordmark": {
+  "text": "ARENA",
+  "font": "custom-constructed",
+  "weight": 0,
+  "cap": 100,
+  "licence": "original drawing (no font outlines)",
+  "reserved_names": []
+ },
+ "fonts": {},
+ "title": "6.4 Pin in the A",
+ "idea": "Find it, then it's on: the first A holds a location pin, the last A points up and holds the live light.",
+ "palette": {
+  "ink": "#0A0B0A",
+  "paper": "#F3F1EA",
+  "accent": "#0F3B2B",
+  "neutral": "#1F9D63",
+  "tint": "#DDEFE4"
+ }
+}

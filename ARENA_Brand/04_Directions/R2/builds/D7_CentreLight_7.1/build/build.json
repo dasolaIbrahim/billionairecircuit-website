@@ -1,0 +1,47 @@
+{
+ "name": "ARENA",
+ "grid": 48,
+ "mark_box": [
+  2.5,
+  2.708,
+  45.5,
+  45.292
+ ],
+ "guides": {
+  "x": [
+   2.5,
+   21.0,
+   24.0,
+   27.0,
+   45.5
+  ],
+  "y": [
+   0.0,
+   2.5,
+   24.0,
+   45.5,
+   48.0
+  ]
+ },
+ "kind": "symbol",
+ "wordmark": {
+  "text": "ARENA",
+  "font": "Archivo",
+  "weight": 800,
+  "cap": 686,
+  "licence": "/root/.cache/make-logo/fonts/archivo/OFL.txt",
+  "reserved_names": []
+ },
+ "fonts": {
+  "Archivo": "/root/.cache/make-logo/fonts/archivo/OFL.txt"
+ },
+ "title": "7.1 Centre Light",
+ "idea": "The centre circle seen from the floodlights: two halves split by the halfway line, the centre spot lit green.",
+ "palette": {
+  "ink": "#0A0B0A",
+  "paper": "#F3F1EA",
+  "accent": "#0F3B2B",
+  "neutral": "#1F9D63",
+  "tint": "#DDEFE4"
+ }
+}

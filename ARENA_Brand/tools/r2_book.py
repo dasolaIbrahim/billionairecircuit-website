@@ -131,7 +131,7 @@ DIRS = [
     {"n": 2, "name": "Match Day", "kind": "Wordmark",
      "say": "ARENA set like a match-day poster: wide, loud and friendly.",
      "parts": [("The type", "An extended, very heavy face that reads from across a street."),
-               ("The a", "Round 1's a didn't read as an a. Four new options, three with the double-storey a."),
+               ("The a", "Round 1's a didn't read as an a. Five new options, four with the double-storey a."),
                ("The full stop", "Optional. Shown with and without, in pitch green.")],
      "why": "The poster voice for social, tournaments and kit. Keeps the green you loved."},
     {"n": 3, "name": "Pixel Scoreboard", "kind": "Symbol with a character",
@@ -157,7 +157,7 @@ DIRS = [
      "parts": [("First A", "Its counter is a location pin (find)."),
                ("Last A", "Its counter points up like an A's apex and holds the live light (play)."),
                ("Alignment", "The round tops now overshoot the cap line, so the A's sit level with R, E and N.")],
-     "why": "Your shortlist (1, 3, 4, 5), refined. The two A's are different, as agreed on page 48."},
+     "why": "Your shortlist (1, 3, 4, 5), refined. The two A's are different, as agreed on round 1, page 48."},
     {"n": 7, "name": "Centre Light", "kind": "Symbol",
      "say": "The centre of the pitch, seen from the floodlights: where every game starts.",
      "parts": [("The ring", "The centre circle, split by the halfway line into two halves: two teams."),
@@ -239,7 +239,7 @@ def changes(b, pages):
     items = [("Colours were all over the place", "Green and black only: dark green, bright green, black, chalk. Blue, gold and orange are gone.", "Colour"),
              ("Live should always be green; red only for closed", "New status system: live, available and booked are green; full is amber; ask is gray; red only for closed. No more X.", "Status"),
              ("Convergence Crest and Centre Light needed explaining", "Every direction now opens with a plain-words page before any options.", "Each opener"),
-             ("Match Day's lowercase a isn't giving", "Four new options, three with the double-storey a; full stop shown with and without.", "Direction 2"),
+             ("Match Day's lowercase a isn't giving", "Five new options, four with the double-storey a; full stop shown with and without.", "Direction 2"),
              ("Pins per type of court; pin looks like a map pin", "A stadium-head pin that's ownable in black, plus a pin for each of seven sports.", "Direction 4"),
              ("Crest looked like a coat of arms; gold isn't ours", "Redrawn as a left-to-right bracket in green and black; ARENA on top.", "Direction 5"),
              ("Different A's; last A looked like a spaceship; letters not level", "Options 1, 3, 4, 5 refined: the last A has an apex, round tops overshoot.", "Direction 6"),
@@ -295,7 +295,7 @@ def opener(b, d):
     return b.add(f"""
       <div class="a disp" style="left:{ML-6}px;top:40px;font-size:230px;color:{T.LIVE};line-height:1">{d["n"]}</div>
       <div class="a small" style="left:{ML}px;top:300px">{esc(d["kind"])}</div>
-      <div class="a disp" style="left:{ML}px;top:330px;font-size:76px;color:{T.CHALK}">{esc(d["name"])}</div>
+      <div class="a disp" style="left:{ML}px;top:330px;font-size:{76 if len(d["name"]) <= 12 else 56}px;color:{T.CHALK}">{esc(d["name"])}</div>
       <p class="a lede" style="left:{ML}px;top:430px;width:{SP(6):.0f}px;color:{T.CHALK};font-size:26px;line-height:1.3">{esc(d["say"])}</p>
       <ul class="clean a" style="left:{ML}px;top:560px;width:{SP(6):.0f}px;color:#C9CCC9">{parts}</ul>
       <div class="panel center" style="left:{X(8):.0f}px;top:{MT}px;width:{SP(5):.0f}px;height:{H-MT-MB-40}px;background:#141615">
@@ -336,7 +336,7 @@ def match_day_page(b):
     p = lambda f: os.path.join(R2, "D2_MatchDay", f)
     opts = options_for(2)
     html = f'<h1 class="a" style="left:{ML}px;top:{MT}px">Match Day: the a, five ways</h1>'
-    html += f'<p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">Each shown with the green full stop. Page {{dotpage}} shows them without it.</p>'
+    html += f'<p class="a lede" style="left:{X(8):.0f}px;top:{MT+6}px;width:{SP(5):.0f}px">Each shown with the green full stop. Page {{dotpage}} compares 2.1 to 2.4 with and without it.</p>'
     tw, th = (SP(12) - G) / 2, 186
     for i, (oid, label, path, _) in enumerate(opts):
         r, c = divmod(i, 2)
@@ -428,7 +428,7 @@ def phones(b):
                 f'<div style="font-size:13px;opacity:.9;margin-top:2px;line-height:1.35">{esc(body)}</div></div></div>')
     ios = (f'<div style="width:300px;height:590px;border-radius:50px;background:{T.BLACK};padding:10px">'
            f'<div style="width:100%;height:100%;border-radius:44px;background:linear-gradient(180deg,{T.NIGHT},#08211A);padding:26px 16px;position:relative;color:{T.CHALK}">'
-           f'<div style="text-align:center;font-size:15px;opacity:.85;margin-top:30px">Thursday 18 December</div>'
+           f'<div style="text-align:center;font-size:15px;opacity:.85;margin-top:30px">Friday 18 December</div>'
            f'<div class="disp" style="text-align:center;font-size:84px;font-weight:400;margin-bottom:40px">9:41</div>'
            f'{note("Live now", "5-a-side at Legends Court, 2.1 km away. 8 playing.", "live")}'
            f'{note("Booked", "Thursday, 7 pm, Pitch 2. See you there.", "booked")}</div></div>')
@@ -476,7 +476,7 @@ def vote(b):
           ("Match Day: full stop?", "With · Without"),
           ("Live Pin silhouette?", "4.1 Round head · 4.2 Stadium head · 4.3 Open bowl"),
           ("Full status colour?", "A Amber · B Tangerine · C Sun"),
-          ("Convergence Crest colours?", "Green and black (recommended) · Silver alternative"),
+          ("Convergence Crest colours?", "Green and black (recommended) · Something else: ______"),
           ("Sports list correct?", "Football, basketball, tennis, volleyball, padel, track and field, swimming · Add: ______"),
           ("Pin in the A: same or different A's?", "Different (agreed) · Same")]
     rows = "".join(f'<li style="display:grid;grid-template-columns:28px {SP(4):.0f}px 1fr;gap:18px;align-items:baseline">'

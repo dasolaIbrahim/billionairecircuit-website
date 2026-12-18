@@ -1,0 +1,56 @@
+{
+ "direction": "5.1 Convergence Crest",
+ "checks": [
+  {
+   "check": "stroke at 16 px",
+   "value": "1.62 px",
+   "pass_at": ">= 1.5 px",
+   "ok": true
+  },
+  {
+   "check": "counters at 16 px",
+   "value": "0 of 0",
+   "pass_at": "same as at 512 px",
+   "ok": true
+  },
+  {
+   "check": "ink on paper",
+   "value": "17.44:1",
+   "pass_at": ">= 4.5:1",
+   "ok": true
+  },
+  {
+   "check": "accent against paper or ink",
+   "value": "11.06:1",
+   "pass_at": ">= 3:1",
+   "ok": true
+  },
+  {
+   "check": "nearest reference",
+   "value": "0.113",
+   "pass_at": "< 0.791",
+   "ok": true
+  }
+ ],
+ "nearest": [
+  {
+   "score": 0.113,
+   "ref": "/tmp/claude-0/-home-user-billionairecircuit-website/1f5040fb-3d73-5c1d-8813-8783f8070ea5/scratchpad/work/refs/world/sport-logos/21740117.jpg"
+  },
+  {
+   "score": 0.0523,
+   "ref": "/tmp/claude-0/-home-user-billionairecircuit-website/1f5040fb-3d73-5c1d-8813-8783f8070ea5/scratchpad/work/refs/arena/logotype-logomark/37810233.png"
+  },
+  {
+   "score": 0.0449,
+   "ref": "/tmp/claude-0/-home-user-billionairecircuit-website/1f5040fb-3d73-5c1d-8813-8783f8070ea5/scratchpad/work/refs/arena/gd-logos-marks-symbols/21883505.png"
+  }
+ ],
+ "ink_share_by_size": {
+  "16": 0.3676,
+  "32": 0.3609,
+  "64": 0.3599,
+  "512": 0.3611
+ },
+ "ok": true
+}

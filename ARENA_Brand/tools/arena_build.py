@@ -229,7 +229,7 @@ def build(spec, out):
     else:
         wm = spec["wordmark"]
         info = F.fetch(wm["font"], FONTS)
-        font = F.load(info, wm.get("weight", 500))
+        font = F.load(info, wm.get("weight", 500)) if not wm.get("axes") else __import__("r2_type").font(wm["font"], **wm["axes"])
         text = wm["text"]
         if wm.get("mirror_last"):
             # Set all but the last letter, then the last letter reflected about its own ink box
