@@ -142,7 +142,7 @@ def art_billboard():
     W, H = 2400, 1200
     body = f"""
 <div class="abs" style="inset:0;background:{LIVE}"></div>
-<div class="abs" style="left:1300px;top:0;width:1100px;height:{H}px;background:url('{photo_url('ball_beach')}') 42% 46%/cover"></div>
+<div class="abs" style="left:1300px;top:0;width:1100px;height:{H}px;background:url('{photo_url('ball_shore')}') 85% 50%/cover"></div>
 <div class="abs d" style="left:120px;top:150px;width:1120px;font-size:168px;color:{BLACK}">There's a game on near you</div>
 <div class="abs" style="left:120px;bottom:130px">{ring_mark('lockup', h=110)}</div>
 <div class="abs" style="left:780px;bottom:138px;font-size:44px;font-weight:600;color:{BLACK};line-height:1.25">Find, book and play<br>near you</div>"""

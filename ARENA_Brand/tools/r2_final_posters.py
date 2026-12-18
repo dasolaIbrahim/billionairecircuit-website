@@ -218,11 +218,11 @@ def free_at_6(m):
       {copy("Your court is<br>free at 6", 112, m.fg, "Book a half-court in Yaba by the hour and split it with your team", m.fg2, 960)}{m.footer()}"""
 
 
-@layout("Game on in Surulere", "Beach football in a rounded rectangle, a 'Live now' pill beside the lockup", "Match Day poster 2", T.NIGHT, photos=["ball_beach.jpg"])
+@layout("Game on in Surulere", "Beach football in a rounded rectangle, a 'Live now' pill beside the lockup", "Match Day poster 2", T.NIGHT, photos=["ball_shore.jpg"])
 def game_on(m):
     fw, fh, fy = W - 2 * M, 880, 220
     return f"""
-      {framed(photo("ball_beach.jpg"), M, fy, fw, fh, rect(fw, fh), "50% 42%")}
+      {framed(photo("ball_shore.jpg"), M, fy, fw, fh, rect(fw, fh), "60% 50%")}
       <div class="a" style="left:{M}px;top:{M}px;width:{fw}px;display:flex;justify-content:space-between;align-items:center">
         {m.lockup()}{pill("live", "Live now", *m.chip, 64)}</div>
       {copy("Game on in<br>Surulere", 112, m.fg, "Find a 5-a-side near you and join in one tap", m.fg2, 820)}{m.footer()}"""
