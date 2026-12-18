@@ -37,14 +37,14 @@
  "kind": "symbol",
  "wordmark": {
   "text": "ARENA",
-  "font": "Archivo",
+  "font": "Sora",
   "weight": 800,
-  "cap": 686,
-  "licence": "/root/.cache/make-logo/fonts/archivo/OFL.txt",
+  "cap": 730,
+  "licence": "/root/.cache/make-logo/fonts/sora/OFL.txt",
   "reserved_names": []
  },
  "fonts": {
-  "Archivo": "/root/.cache/make-logo/fonts/archivo/OFL.txt"
+  "Sora": "/root/.cache/make-logo/fonts/sora/OFL.txt"
  },
  "title": "4.2 Live Pin",
  "idea": "There's a game near you and it's on now. The pin's head is a stadium with the pitch inside, and the live light sits at its shoulder.",

@@ -20,6 +20,8 @@ from directions import scale_shapes  # noqa: E402
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "04_Directions", "R2", "builds")
 PAL = {"ink": T.BLACK, "paper": T.CHALK, "accent": T.NIGHT, "neutral": T.PITCH, "tint": T.MINT}
 WORD = {"text": "ARENA", "font": "Archivo", "weight": 800, "axes": {"wght": 800, "wdth": 125}, "tracking": 30}
+# The final Live Pin wordmark is set in Sora ExtraBold (the brand typeface from the final edition on)
+WORD_SORA = {"text": "ARENA", "font": "Sora", "weight": 800, "axes": {"wght": 800}, "tracking": 40}
 
 
 def centred(shapes, w, h, cap=40, grid=48):
@@ -68,7 +70,7 @@ SPECS["D4_LivePin_4.2"] = {"name": "ARENA", "title": "4.2 Live Pin", "kind": "sy
     "idea": "There's a game near you and it's on now. The pin's head is a stadium with the pitch inside, and the live light sits at its shoulder.",
     "grid": 48, "mark": _p + [LP.R(_cx - 12, _cy - 7, 24, 14, 7, "cut"), LP.R(_cx - 7.5, _cy - 2.5, 15, 5, 2.5)],
     "accent": [{"shape": "circle", "cx": 40.5, "cy": 5.5, "r": 4.25}], "accent_halo": 2.25,
-    "wordmark": WORD, "lockup": {"mark_scale": 1.75, "gap": 0.55}, "palette": dict(PAL)}
+    "wordmark": WORD_SORA, "lockup": {"mark_scale": 1.75, "gap": 0.55}, "palette": dict(PAL)}
 
 # 5.1 Convergence Crest (bracket)
 w = 5.2
@@ -109,7 +111,10 @@ SPECS["D7_CentreLight_7.1"] = {"name": "ARENA", "title": "7.1 Centre Light", "ki
 
 
 if __name__ == "__main__":
+    only = sys.argv[1:]
     for k, spec in SPECS.items():
+        if only and k not in only:
+            continue
         d = os.path.join(OUT, k)
         os.makedirs(d, exist_ok=True)
         json.dump(spec, open(os.path.join(d, "recipe.json"), "w"), indent=1)

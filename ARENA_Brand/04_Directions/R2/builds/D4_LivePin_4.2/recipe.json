@@ -70,13 +70,12 @@
  "accent_halo": 2.25,
  "wordmark": {
   "text": "ARENA",
-  "font": "Archivo",
+  "font": "Sora",
   "weight": 800,
   "axes": {
-   "wght": 800,
-   "wdth": 125
+   "wght": 800
   },
-  "tracking": 30
+  "tracking": 40
  },
  "lockup": {
   "mark_scale": 1.75,
