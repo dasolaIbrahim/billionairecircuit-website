@@ -1,0 +1,5 @@
+out/
+music.wav
+sfx.wav
+vo/*.wav
+__pycache__/

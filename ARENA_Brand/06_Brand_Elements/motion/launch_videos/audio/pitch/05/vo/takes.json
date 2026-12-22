@@ -1,0 +1,106 @@
+{
+ "voice": "kokoro:am_puck",
+ "fps": 30,
+ "words": 118,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Do you own a pitch or a court in Lagos?",
+   "start": 10,
+   "max_frames": 80,
+   "seconds": 1.886,
+   "frames": 57,
+   "tempo": 1.0,
+   "phonemes": "dˈuː juː ˈoʊn ɐ pˈɪtʃ ɔːɹ ɐ kˈɔːɹt ɪn lˈeɪɡɑːs?",
+   "speed": 1.0
+  },
+  {
+   "id": "l2",
+   "text": "Most weeknights, it sits empty after eight.",
+   "start": 110,
+   "max_frames": 80,
+   "seconds": 2.007,
+   "frames": 61,
+   "tempo": 1.0,
+   "phonemes": "mˈoʊst wˈiːknaɪts, ɪt sˈɪts ˈɛmpti ˈæftɚɹ ˈeɪt.",
+   "speed": 1.0
+  },
+  {
+   "id": "l3",
+   "text": "And the bookings you do get come through calls, messages and cash at the gate.",
+   "start": 212,
+   "max_frames": 132,
+   "seconds": 3.85,
+   "frames": 116,
+   "tempo": 1.0,
+   "phonemes": "ænd ðə bˈʊkɪŋz juː dˈuː ɡɛt kˈʌm θɹuː kˈɔːlz, mˈɛsɪdʒᵻz ænd kˈæʃ æt ðə ɡˈeɪt.",
+   "speed": 1.0
+  },
+  {
+   "id": "l4",
+   "text": "ARENA puts your arena on the map, where players nearby are looking for a game.",
+   "start": 379,
+   "max_frames": 128,
+   "seconds": 3.88,
+   "frames": 117,
+   "tempo": 1.0,
+   "phonemes": "ɚɹˈiːnə pˌʊts jʊɹ ɚɹˈiːnə ɔnðə mˈæp, wˌɛɹ plˈeɪɚz nˈɪɹbaɪ ɑːɹ lˈʊkɪŋ fɚɹə ɡˈeɪm.",
+   "speed": 1.0
+  },
+  {
+   "id": "l5",
+   "text": "List it in a few minutes. Add your pitches, sports, prices and opening hours.",
+   "start": 529,
+   "max_frames": 136,
+   "seconds": 4.095,
+   "frames": 123,
+   "tempo": 1.0,
+   "phonemes": "lˈɪst ɪɾ ɪn ɐ fjˈuː mˈɪnɪts. ˈæd jʊɹ pˈɪtʃᵻz, spˈɔːɹts, pɹˈaɪsᵻz ænd ˈoʊpənɪŋ ˈaʊɚz.",
+   "speed": 1.0
+  },
+  {
+   "id": "l6",
+   "text": "Players book and pay by card, transfer or USSD, and you're paid out every week.",
+   "start": 695,
+   "max_frames": 160,
+   "seconds": 5.145,
+   "frames": 155,
+   "tempo": 1.0,
+   "phonemes": "plˈeɪɚz bˈʊk ænd pˈeɪ baɪ kˈɑːɹd, tɹˈænsfɜːɹ ɔːɹ jˈuː ˈɛs ˈɛs dˈiː, ænd jʊɹ pˈeɪd ˈaʊt ˈɛvɹi wˈiːk.",
+   "speed": 1.0
+  },
+  {
+   "id": "l7",
+   "text": "Phone bookings go in the same calendar, and Today shows who's playing and who's late.",
+   "start": 879,
+   "max_frames": 150,
+   "seconds": 4.419,
+   "frames": 133,
+   "tempo": 1.0,
+   "phonemes": "fˈoʊn bˈʊkɪŋz ɡˌoʊ ɪnðə sˈeɪm kˈæləndɚ, ænd tədˈeɪ ʃˈoʊz hˌuːz plˈeɪɪŋ ænd hˌuːz lˈeɪt.",
+   "speed": 1.0
+  },
+  {
+   "id": "l8",
+   "text": "Get verified, so players know your arena is the real thing.",
+   "start": 1060,
+   "max_frames": 110,
+   "seconds": 3.258,
+   "frames": 98,
+   "tempo": 1.0,
+   "phonemes": "ɡɛt vˈɛɹᵻfˌaɪd, sˌoʊ plˈeɪɚz nˈoʊ jʊɹ ɚɹˈiːnə ɪz ðə ɹˈiːəl θˈɪŋ.",
+   "speed": 1.0
+  },
+  {
+   "id": "l9",
+   "text": "Fill your arenas, even while you sleep. Reply to our message, and we'll set you up.",
+   "start": 1195,
+   "max_frames": 150,
+   "seconds": 4.363,
+   "frames": 131,
+   "tempo": 1.0,
+   "phonemes": "fˈɪl jʊɹ ɚɹˈiːnəz, ˈiːvən wˌaɪl juː slˈiːp. ɹᵻplˈaɪ tʊ ˌaʊɚ mˈɛsɪdʒ, ænd wiːl sˈɛt juː ˈʌp.",
+   "speed": 1.0
+  }
+ ]
+}

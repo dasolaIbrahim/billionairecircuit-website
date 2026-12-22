@@ -1,0 +1,9 @@
+{
+ "note": "Images used in pitch 05 (ARENA for court owners, the cold-outreach film). Every photo is reused from explainers 04 and 01 and read from their folders, credited here again; nothing new was added. The app screens are rebuilt in React from the latest ARENA build, not screenshots. People photos are read from public/arena/people (credits.json there).",
+ "items": [
+  {"file": "../../explainers/04/court_dusk.jpg", "shows": "Empty basketball court at dusk, palms (line 1)", "creator": "Nick Jio", "licence": "CC0 1.0", "source": "https://stocksnap.io/photo/basketball-court-BTIEX3RTYY"},
+  {"file": "../../explainers/01/court_empty.jpg", "shows": "An empty court at night (line 2)", "creator": "Kellen Riggin", "licence": "Unsplash License"},
+  {"file": "../../explainers/01/court_floodlight.jpg", "shows": "Players under a floodlight (the arena photo on the map card, booking screen and arena list)", "creator": "MChe Lee", "licence": "Unsplash License"}
+ ],
+ "people": ["hoop_hold.jpg (Ben Iwara)", "phone_smile.jpg (Abraham George)", "phone_wall.jpg (Emmanuel Ikwuegbu)"]
+}

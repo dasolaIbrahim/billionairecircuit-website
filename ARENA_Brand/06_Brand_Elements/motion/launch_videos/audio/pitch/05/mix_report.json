@@ -1,0 +1,101 @@
+{
+ "video": "pitch-05",
+ "voice": "kokoro:am_puck",
+ "lufs": -14.02,
+ "truePeakDbtp": -2.5,
+ "ceilingDbtp": -2.5,
+ "limiterMaxDb": 0.95,
+ "masterGainDb": 2.97,
+ "clipped": 0,
+ "duckDb": -10.0,
+ "voLufsEachLine": -16.0,
+ "seconds": 48.0,
+ "words": 118,
+ "voiceLines": {
+  "issues": [],
+  "smallestGapFrames": 29,
+  "lines": [
+   {
+    "id": "l1",
+    "start": 10,
+    "frames": 57,
+    "max": 80
+   },
+   {
+    "id": "l2",
+    "start": 110,
+    "frames": 61,
+    "max": 80
+   },
+   {
+    "id": "l3",
+    "start": 212,
+    "frames": 116,
+    "max": 132
+   },
+   {
+    "id": "l4",
+    "start": 379,
+    "frames": 117,
+    "max": 128
+   },
+   {
+    "id": "l5",
+    "start": 529,
+    "frames": 123,
+    "max": 136
+   },
+   {
+    "id": "l6",
+    "start": 695,
+    "frames": 155,
+    "max": 160
+   },
+   {
+    "id": "l7",
+    "start": 879,
+    "frames": 133,
+    "max": 150
+   },
+   {
+    "id": "l8",
+    "start": 1060,
+    "frames": 98,
+    "max": 110
+   },
+   {
+    "id": "l9",
+    "start": 1195,
+    "frames": 131,
+    "max": 150
+   }
+  ]
+ },
+ "voiceOverBedDb": {
+  "perLine": [
+   23.6,
+   23.0,
+   21.9,
+   22.6,
+   22.8,
+   20.6,
+   20.7,
+   18.4,
+   22.1
+  ],
+  "lowest": 18.4,
+  "median": 22.1,
+  "worst50msP10": 15.0
+ },
+ "duckMeasuredDb": 10.0,
+ "sub30Dbfs": -60.3,
+ "over5kDbfs": -29.9,
+ "ending": {
+  "hitOverBreakDb": 16.7,
+  "tailDbfs": -112.3
+ },
+ "kickGrid": {
+  "kicks": 60,
+  "worstMs": 0.84
+ }
+}

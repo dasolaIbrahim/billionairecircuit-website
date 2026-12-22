@@ -1,0 +1,41 @@
+{
+ "bpm": 108,
+ "key": "D flat major",
+ "seconds": 48.0,
+ "musicLufs": -24.0,
+ "musicPeakDbtp": -9.61,
+ "drop": 367,
+ "end": 1183,
+ "button": 1367,
+ "harmony": [
+  "Bbm",
+  "Gb",
+  "Bbm",
+  "Gb",
+  "Ebm",
+  "Db",
+  "Bbm",
+  "Gb",
+  "Ab",
+  "Db",
+  "Bbm",
+  "Gb",
+  "Ebm",
+  "Db",
+  "Bbm",
+  "Gb",
+  "Ab",
+  "Db",
+  "Gb",
+  "V"
+ ],
+ "sfx": [
+  "pin",
+  "tap-start",
+  "tap-pay",
+  "booked-1",
+  "tap-save",
+  "booked-2",
+  "verified"
+ ]
+}

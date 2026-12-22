@@ -1,0 +1,61 @@
+{
+ "voice": "kokoro:am_puck",
+ "fps": 30,
+ "lines": [
+  {
+   "id": "l1",
+   "text": "Do you own a pitch or a court in Lagos?",
+   "start": 10,
+   "max_frames": 80
+  },
+  {
+   "id": "l2",
+   "text": "Most weeknights, it sits empty after eight.",
+   "start": 110,
+   "max_frames": 80
+  },
+  {
+   "id": "l3",
+   "text": "And the bookings you do get come through calls, messages and cash at the gate.",
+   "start": 212,
+   "max_frames": 132
+  },
+  {
+   "id": "l4",
+   "text": "ARENA puts your arena on the map, where players nearby are looking for a game.",
+   "start": 379,
+   "max_frames": 128
+  },
+  {
+   "id": "l5",
+   "text": "List it in a few minutes. Add your pitches, sports, prices and opening hours.",
+   "start": 529,
+   "max_frames": 136
+  },
+  {
+   "id": "l6",
+   "text": "Players book and pay by card, transfer or USSD, and you're paid out every week.",
+   "say": "Players book and pay by card, transfer or U S S D, and you're paid out every week.",
+   "start": 695,
+   "max_frames": 160
+  },
+  {
+   "id": "l7",
+   "text": "Phone bookings go in the same calendar, and Today shows who's playing and who's late.",
+   "start": 879,
+   "max_frames": 150
+  },
+  {
+   "id": "l8",
+   "text": "Get verified, so players know your arena is the real thing.",
+   "start": 1060,
+   "max_frames": 110
+  },
+  {
+   "id": "l9",
+   "text": "Fill your arenas, even while you sleep. Reply to our message, and we'll set you up.",
+   "start": 1195,
+   "max_frames": 150
+  }
+ ]
+}
